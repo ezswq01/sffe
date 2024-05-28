@@ -1,0 +1,72 @@
+import { Navigate, RouterProvider, createBrowserRouter } from "react-router-dom";
+
+// AUTH
+import { Login } from "./pages/Login";
+import { Auth } from "./layouts/Auth";
+
+// TEMPLATE
+import { Layout } from "./layouts/Layout";
+import { ErrorElement } from "./pages/ErrorElement";
+import { Toaster } from "react-hot-toast";
+
+// ADMIN
+import { AdminLayout } from "./layouts/AdminLayout";
+import { Dashboard } from "./pages/admin/Dashboard";
+import { ChangePassword } from "./pages/admin/ChangePassword";
+import { Lead } from "./pages/admin/Lead";
+
+const router = createBrowserRouter([
+    {
+        errorElement: <ErrorElement />,
+        children: [
+            {
+                path: "/",
+                element: <Navigate to="/auth/login" replace={true} />
+            },
+            {
+                element: <Layout />,
+                children: [
+                    {
+                        path: "admin",
+                        element: <AdminLayout />,
+                        children: [
+                            {
+                                path: "dashboard",
+                                element: <Dashboard />
+                            },
+                            {
+                                path: "change-password",
+                                element: <ChangePassword />
+                            },
+                            {
+                                path: "lead",
+                                element: <Lead />
+                            },
+                        ]
+                    }
+                ]
+            },
+            {
+                path: "/auth",
+                element: <Auth />,
+                children: [
+                    {
+                        path: "login",
+                        element: <Login />
+                    }
+                ]
+            }
+        ]
+    }
+]);
+
+function App() {
+    return (
+        <>
+            <Toaster />
+            <RouterProvider router={router} />
+        </>
+    );
+}
+
+export default App;
