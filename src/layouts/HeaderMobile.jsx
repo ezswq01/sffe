@@ -11,8 +11,7 @@ export const HeaderMobile = () => {
             <div className="flex h-full max-h-screen flex-col gap-2">
                 <div className="flex h-14 items-center border-b px-4 lg:min-h-[60px] lg:px-6">
                     <div className="flex items-center gap-2 font-semibold">
-                        <img src={logo} alt="Alfa Digimedika, Logo." className="h-[40px]" />
-                        <span className="font-bold">SALES-FORCE</span>
+                        <img src={logo} className="h-[40px]" />
                     </div>
                 </div>
                 <div className="flex-1">

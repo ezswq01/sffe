@@ -24,8 +24,7 @@ export const SidebarSheet = () => {
             <SheetContent onOpenAutoFocus={(e) => e.preventDefault()} side="left" className="flex flex-col">
                 <nav className="grid gap-2 text-md font-medium">
                     <div className="flex items-center gap-2 font-semibold mb-5">
-                        <img src={logo} alt="Alfa Digimedika, Logo." className="h-[40px]" />
-                        <span className="font-bold">SALES-FORCE</span>
+                        <img src={logo} className="h-[40px]" />
                     </div>
                     {menu.map((item, index) => (
                         <Fragment key={index}>

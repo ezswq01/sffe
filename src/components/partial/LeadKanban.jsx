@@ -51,7 +51,7 @@ export const LeadKanban = () => {
                 <div className="flex items-start gap-5">
                     <SortableContext items={data} strategy={horizontalListSortingStrategy}>
                         {data.map((item) => (
-                            <SortableItem id={item.id} key={item.id} className="h-full">
+                            <SortableItem id={item.id} key={item.id} className="h-full mb-5">
                                 <Card
                                     className={cx(
                                         "min-w-[200px] md:min-w-[275px] lg:min-w-[350px]",
@@ -60,7 +60,7 @@ export const LeadKanban = () => {
                                     <CardHeader>
                                         <CardTitle>
                                             <div className="flex items-center justify-between gap-4 h-[30px]">
-                                                <div>{item.name}</div>
+                                                <div className="text-lg">{item.name}</div>
                                             </div>
                                         </CardTitle>
                                     </CardHeader>
@@ -122,42 +122,26 @@ export const LeadKanban = () => {
         return (
             <Card
                 onClick={() => console.log("clicked")}
-                className={cx(
-                    "p-4 cursor-pointer", "flex flex-col gap-2"
+                className={cx(+
+                    "transition-all",
+                    "p-4 cursor-pointer", 
+                    "flex flex-col gap-2",
+                    "border-dashed border border-muted-foreground/30",
+                    "hover:bg-muted/30"
                 )}>
-                <h3 className="font-medium text-sm line-clamp-2">{lead.name}</h3>
-                <div className="flex flex-wrap gap-1">
+                <h3 className="font-medium text-md line-clamp-2">{lead.name}</h3>
+                <div className="flex flex-col gap-1 text-xs text-muted-foreground">
+                    <div className="flex flex-row gap-1 flex-col sm:flex-row">
+                        <span>Published On</span>
+                        <span>30 May, 2024</span>
+                    </div>
+                </div>
+                <div className="flex flex-wrap gap-1 mt-5">
                     <div className="bg-blue-100/70 font-medium text-blue-500 px-3 py-1 text-xs rounded-md">
                         Gina Roberts
                     </div>
                     <div className="bg-green-100/70 font-medium text-green-500 px-3 py-1 text-xs rounded-md">
                         Rp 45.000.000
-                    </div>
-                </div>
-                <div className="flex flex-col gap-1 text-muted-foreground text-xs p-2 bg-muted rounded-md">
-                    <div className="flex flex-col">
-                        <span className="text-primary font-medium">Telephone:</span>
-                        <span>+1 123 456 7890</span>
-                    </div>
-                    <div className="flex flex-col">
-                        <span className="text-primary font-medium">Email:</span>
-                        <span>sales@sales.com</span>
-                    </div>
-                    <div className="flex flex-col">
-                        <span className="text-primary font-medium">Content Type:</span>
-                        <span>Unknown</span>
-                    </div>
-                    <div className="flex flex-col">
-                        <span className="text-primary font-medium">Created at:</span>
-                        <span>30 May, 2024</span>
-                    </div>
-                    <div className="flex flex-col">
-                        <span className="text-primary font-medium">Contacted Date:</span>
-                        <span>30 May, 2024</span>
-                    </div>
-                    <div className="flex flex-col">
-                        <span className="text-primary font-medium">Target Date:</span>
-                        <span>30 May, 2024</span>
                     </div>
                 </div>
             </Card>
