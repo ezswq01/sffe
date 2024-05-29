@@ -12,7 +12,7 @@ export const useAuth = create((set) => ({
         try {
             const res = await axios({
                 method: "POST",
-                url: `${import.meta.env.VITE_BASE_URL}/api/auth/login-supplier`,
+                url: `${import.meta.env.VITE_BASE_URL}/api/login`,
                 data: {
                     ...data,
                     remember: true
@@ -27,7 +27,7 @@ export const useAuth = create((set) => ({
                     ...res.data.data,
                     user: {
                         ...res.data.data.user,
-                        role: res.data.data.user.roles.name == "Supplier" ? "supplier" : ""
+                        role: res.data.data.user?.roles?.name == "Admin" ? "admin" : ""
                     }
                 };
                 set({ data: user });
@@ -51,7 +51,7 @@ export const useAuth = create((set) => ({
         try {
             const res = await axios({
                 method: "POST",
-                url: `${import.meta.env.VITE_BASE_URL}/api/auth/change-password`,
+                url: `${import.meta.env.VITE_BASE_URL}/api/change-password`,
                 data: data,
                 headers: {
                     "Accept": "application/json",

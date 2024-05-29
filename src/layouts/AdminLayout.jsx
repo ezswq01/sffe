@@ -10,7 +10,7 @@ export function AdminLayout() {
     //     return <Navigate to="/auth/login" />;
     // }
 
-    // if (user && user.user.role !== "admin") {
+    // if (user && user?.user?.role !== "admin") {
     //     toast.error("You don't have permission to access this page.");
     //     return <Navigate to="/auth/login" />;
     // }

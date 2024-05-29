@@ -39,14 +39,11 @@ export function Login() {
         <div className="w-full lg:grid lg:grid-cols-2 min-h-screen">
             <div className="relative hidden h-full flex-col bg-muted p-10 text-white lg:flex dark:border-r">
                 <div className="absolute inset-0 bg-zinc-900" />
-                <div className="relative z-20 flex items-center text-lg font-medium">ALFA DIGIMEDIKA</div>
                 <div className="relative z-20 mt-auto">
                     <blockquote className="space-y-2">
                         <p className="text-lg">
-                            Alfa Digimedika adalah marketplace berbasis online digital platform milik PT. Alfa Digimedika Utama yang
-                            memberikan <span className="italic font-bold">One Stop Solution & Services</span>.
+                            Software House Indonesia, <span className="italic font-bold">DIRAIT</span>.
                         </p>
-                        <footer className="text-sm">- Rocky Valentino</footer>
                     </blockquote>
                 </div>
             </div>
@@ -100,7 +97,7 @@ export function Login() {
                             }}>
                             {postLoading ? <CircleDashed className="animate-spin" /> : "Login"}
                         </Button>
-                        <span className="text-muted-foreground text-sm text-center mt-5">Copyright 2023, Alfa Digimedika.</span>
+                        <span className="text-muted-foreground text-sm text-center mt-5">Copyright 2023, DIRAIT.</span>
                     </div>
                 </div>
             </div>
