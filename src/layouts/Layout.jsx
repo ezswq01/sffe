@@ -17,8 +17,8 @@ export function Layout() {
             <HeaderMobile />
             <div className="flex flex-col w-full overflow-x-auto">
                 <HeaderDesktop />
-                <div className="bg-muted/40 lg:h-[calc(100vh-60px)] h-[calc(100vh-14px)] overflow-y-auto">
-                    <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 mx-auto h-full">
+                <div className="bg-muted/40 lg:h-[calc(100vh-60px)] h-[calc(100vh-14px)]">
+                    <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 mx-auto h-full overflow-y-auto">
                         <Outlet />
                     </main>
                 </div>

@@ -51,7 +51,7 @@ export const LeadKanban = () => {
                 <div className="flex items-start gap-5">
                     <SortableContext items={data} strategy={horizontalListSortingStrategy}>
                         {data.map((item) => (
-                            <SortableItem id={item.id} key={item.id} className="h-full mb-5">
+                            <SortableItem id={item.id} key={item.id} className="h-full">
                                 <Card
                                     className={cx(
                                         "min-w-[200px] md:min-w-[275px] lg:min-w-[350px]",

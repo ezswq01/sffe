@@ -14,6 +14,7 @@ import { AdminLayout } from "./layouts/AdminLayout";
 import { Dashboard } from "./pages/admin/Dashboard";
 import { ChangePassword } from "./pages/admin/ChangePassword";
 import { Lead } from "./pages/admin/Lead";
+import { Modal } from "./components/ui/modal";
 
 const router = createBrowserRouter([
     {
@@ -64,6 +65,7 @@ function App() {
     return (
         <>
             <Toaster />
+            <Modal />
             <RouterProvider router={router} />
         </>
     );
