@@ -7,7 +7,7 @@ export function DashboardBarChart({ data }) {
     const open = useModal((state) => state.open);
 
     return (
-        <Card>
+        <Card className="xl:col-span-12">
             <CardHeader>
                 <CardTitle>Product Quantity</CardTitle>
                 <CardDescription>Displaying your products quantity flow</CardDescription>
@@ -17,6 +17,25 @@ export function DashboardBarChart({ data }) {
                     width="100%"
                     height={350}>
                     <BarChart data={dashboardBar}>
+                        <defs>
+                            <linearGradient
+                                id="barColor"
+                                x1="0"
+                                y1="0"
+                                x2="0"
+                                y2="2">
+                                <stop
+                                    offset="5%"
+                                    stopColor="#8884d8"
+                                    stopOpacity={0.8}
+                                />
+                                <stop
+                                    offset="95%"
+                                    stopColor="#8884d8"
+                                    stopOpacity={0}
+                                />
+                            </linearGradient>
+                        </defs>
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis
                             dataKey="name"
@@ -36,8 +55,7 @@ export function DashboardBarChart({ data }) {
                             onClick={handleClick}
                             dataKey="total"
                             radius={[4, 4, 0, 0]}
-                            fill="currentColor"
-                            className="fill-primary"
+                            fill="url(#barColor)"
                         />
                         <Tooltip
                             cursor={{ fill: "rgba(0, 0, 0, 0.1)" }}

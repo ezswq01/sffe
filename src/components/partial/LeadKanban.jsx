@@ -165,7 +165,7 @@ export const LeadKanban = () => {
                             size="md"
                             className="flex items-center gap-1 py-2 px-4">
                             <Plus className="w-[12px] md:w-[14px] aspect-square" />
-                            Add Status
+                            Add New Lead
                         </Button>
                     </div>
                 </DialogTrigger>
