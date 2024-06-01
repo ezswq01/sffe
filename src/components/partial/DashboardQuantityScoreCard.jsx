@@ -3,16 +3,9 @@ import { Fragment } from "react";
 
 export const DashboardQuantityScoreCard = () => {
     return (
-        <Card className="xl:col-span-12">
-            <CardHeader>
-                <CardTitle>Quantity Score Cards</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <div className="grid md:grid-cols-4 gap-4">
-                    <ScoreCardProduct />
-                </div>
-            </CardContent>
-        </Card>
+        <div className="grid md:grid-cols-4 gap-4 xl:col-span-12">
+            <ScoreCardProduct />
+        </div>
     );
 
     function ScoreCardProduct() {

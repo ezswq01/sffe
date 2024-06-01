@@ -5,7 +5,7 @@ import { Login } from "./pages/Login";
 import { Auth } from "./layouts/Auth";
 
 // TEMPLATE
-import { Layout } from "./layouts/Layout";
+import { LayoutWithNavbar } from "./layouts/Layout";
 import { ErrorElement } from "./pages/ErrorElement";
 import { Toaster } from "react-hot-toast";
 
@@ -25,7 +25,7 @@ const router = createBrowserRouter([
                 element: <Navigate to="/auth/login" replace={true} />
             },
             {
-                element: <Layout />,
+                element: <LayoutWithNavbar />,
                 children: [
                     {
                         path: "admin",

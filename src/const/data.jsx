@@ -83,6 +83,16 @@ export const dummyLead = [
         id: "3",
         name: "Hot-Prospect",
         leads: []
+    },
+    {
+        id: "4",
+        name: "Disqualified",
+        leads: []
+    },
+    {
+        id: "5",
+        name: "Account",
+        leads: []
     }
 ];
 

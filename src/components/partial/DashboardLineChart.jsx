@@ -8,7 +8,7 @@ export function DashboardLineChart({ data }) {
     const open = useModal((state) => state.open);
 
     return (
-        <Card className="xl:col-span-12">
+        <Card className="xl:col-span-6">
             <CardHeader>
                 <CardTitle>Value This Month</CardTitle>
             </CardHeader>
