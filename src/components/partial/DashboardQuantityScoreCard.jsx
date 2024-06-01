@@ -1,4 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { dashboardBar } from "@/const/data";
 import { Fragment } from "react";
 
 export const DashboardQuantityScoreCard = () => {
@@ -11,34 +12,15 @@ export const DashboardQuantityScoreCard = () => {
     function ScoreCardProduct() {
         return (
             <Fragment>
-                <Card>
-                    <CardHeader className="pb-2">
-                        <CardDescription>STC</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">1,329</CardTitle>
-                    </CardHeader>
-                    <CardContent></CardContent>
-                </Card>
-                <Card>
-                    <CardHeader className="pb-2">
-                        <CardDescription>ATM</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">1,329</CardTitle>
-                    </CardHeader>
-                    <CardContent></CardContent>
-                </Card>
-                <Card>
-                    <CardHeader className="pb-2">
-                        <CardDescription>COS</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">1,329</CardTitle>
-                    </CardHeader>
-                    <CardContent></CardContent>
-                </Card>
-                <Card>
-                    <CardHeader className="pb-2">
-                        <CardDescription>CDM</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">1,329</CardTitle>
-                    </CardHeader>
-                    <CardContent></CardContent>
-                </Card>
+                {dashboardBar.map((item, index) => (
+                    <Card key={index}>
+                        <CardHeader className="pb-2">
+                            <CardDescription>{item.name}</CardDescription>
+                            <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{item.total}</CardTitle>
+                        </CardHeader>
+                        <CardContent></CardContent>
+                    </Card>
+                ))}
             </Fragment>
         );
     }

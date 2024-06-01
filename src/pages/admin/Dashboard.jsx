@@ -2,7 +2,9 @@ import { DashboardAreaChart } from "@/components/partial/DashboardAreaChart";
 import { DashboardBarChart } from "@/components/partial/DashboardBarChart";
 import { DashboardFilter } from "@/components/partial/DashboardFilter";
 import { DashboardLineChart } from "@/components/partial/DashboardLineChart";
+import { DashboardPotentialValue } from "@/components/partial/DashboardPotentialValue";
 import { DashboardQuantityScoreCard } from "@/components/partial/DashboardQuantityScoreCard";
+import { DashboardSecureLogistic } from "@/components/partial/DashboardSecureLogistic";
 import { addDays } from "date-fns";
 import { useState } from "react";
 
@@ -15,6 +17,8 @@ export function Dashboard() {
             <DashboardQuantityScoreCard />
             <DashboardBarChart />
             <DashboardLineChart />
+            <DashboardPotentialValue />
+            <DashboardSecureLogistic />
         </div>
     );
 
