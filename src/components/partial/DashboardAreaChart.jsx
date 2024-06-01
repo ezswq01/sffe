@@ -11,7 +11,6 @@ export function DashboardAreaChart({ data }) {
         <Card className="xl:col-span-12">
             <CardHeader>
                 <CardTitle>Leads</CardTitle>
-                <CardDescription>Displaying Leads</CardDescription>
             </CardHeader>
             <CardContent>
                 <ResponsiveContainer
@@ -19,23 +18,6 @@ export function DashboardAreaChart({ data }) {
                     height={350}>
                     <AreaChart data={dashboardLine}>
                         <defs>
-                            <linearGradient
-                                id="colorUv"
-                                x1="0"
-                                y1="0"
-                                x2="0"
-                                y2="1">
-                                <stop
-                                    offset="5%"
-                                    stopColor="#8884d8"
-                                    stopOpacity={0.8}
-                                />
-                                <stop
-                                    offset="95%"
-                                    stopColor="#8884d8"
-                                    stopOpacity={0}
-                                />
-                            </linearGradient>
                             <linearGradient
                                 id="colorPv"
                                 x1="0"
@@ -62,19 +44,7 @@ export function DashboardAreaChart({ data }) {
                         <Area
                             isAnimationActive={false}
                             type="monotone"
-                            dataKey="pv"
-                            stroke="#8884d8"
-                            fill="url(#colorUv)"
-                            dot={<DotValue />}
-                            activeDot={{
-                                r: 8,
-                                onClick: handleClick
-                            }}
-                        />
-                        <Area
-                            isAnimationActive={false}
-                            type="monotone"
-                            dataKey="uv"
+                            dataKey="value"
                             stroke="#82ca9d"
                             fill="url(#colorPv)"
                             dot={<DotValue />}

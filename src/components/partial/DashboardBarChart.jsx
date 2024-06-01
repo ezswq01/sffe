@@ -10,7 +10,6 @@ export function DashboardBarChart({ data }) {
         <Card className="xl:col-span-12">
             <CardHeader>
                 <CardTitle>Product Quantity</CardTitle>
-                <CardDescription>Displaying your products quantity flow</CardDescription>
             </CardHeader>
             <CardContent>
                 <ResponsiveContainer
@@ -49,7 +48,7 @@ export function DashboardBarChart({ data }) {
                             fontSize={12}
                             tickLine={false}
                             axisLine={false}
-                            tickFormatter={(value) => `$${value}`}
+                            tickFormatter={(value) => `${value}`}
                         />
                         <Bar
                             onClick={handleClick}

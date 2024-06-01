@@ -19,53 +19,21 @@ export const chartMonth = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 export const dashboardBar = [
     {
-        name: "Jan",
+        name: "STC",
         total: Math.floor(Math.random() * 5000) + 1000
     },
     {
-        name: "Feb",
+        name: "COS",
         total: Math.floor(Math.random() * 5000) + 1000
     },
     {
-        name: "Mar",
+        name: "ATM",
         total: Math.floor(Math.random() * 5000) + 1000
     },
     {
-        name: "Apr",
+        name: "CDM",
         total: Math.floor(Math.random() * 5000) + 1000
     },
-    {
-        name: "May",
-        total: Math.floor(Math.random() * 5000) + 1000
-    },
-    {
-        name: "Jun",
-        total: Math.floor(Math.random() * 5000) + 1000
-    },
-    {
-        name: "Jul",
-        total: Math.floor(Math.random() * 5000) + 1000
-    },
-    {
-        name: "Aug",
-        total: Math.floor(Math.random() * 5000) + 1000
-    },
-    {
-        name: "Sep",
-        total: Math.floor(Math.random() * 5000) + 1000
-    },
-    {
-        name: "Oct",
-        total: Math.floor(Math.random() * 5000) + 1000
-    },
-    {
-        name: "Nov",
-        total: Math.floor(Math.random() * 5000) + 1000
-    },
-    {
-        name: "Dec",
-        total: Math.floor(Math.random() * 5000) + 1000
-    }
 ];
 
 export const dummyLead = [
@@ -120,45 +88,19 @@ export const dummyLead = [
 
 export const dashboardLine = [
     {
-        name: "Page A",
-        uv: Math.floor(Math.random() * 5000) + 1000,
-        pv: Math.floor(Math.random() * 5000) + 1000,
-        amt: Math.floor(Math.random() * 5000) + 1000
+        name: "Week 1",
+        value: Math.floor(Math.random() * 5000) + 1000,
     },
     {
-        name: "Page B",
-        uv: Math.floor(Math.random() * 5000) + 1000,
-        pv: Math.floor(Math.random() * 5000) + 1000,
-        amt: Math.floor(Math.random() * 5000) + 1000
+        name: "Week 2",
+        value: Math.floor(Math.random() * 5000) + 1000,
     },
     {
-        name: "Page C",
-        uv: Math.floor(Math.random() * 5000) + 1000,
-        pv: Math.floor(Math.random() * 5000) + 1000,
-        amt: Math.floor(Math.random() * 5000) + 1000
+        name: "Week 3",
+        value: Math.floor(Math.random() * 5000) + 1000,
     },
     {
-        name: "Page D",
-        uv: Math.floor(Math.random() * 5000) + 1000,
-        pv: Math.floor(Math.random() * 5000) + 1000,
-        amt: Math.floor(Math.random() * 5000) + 1000
+        name: "Week 4",
+        value: Math.floor(Math.random() * 5000) + 1000,
     },
-    {
-        name: "Page E",
-        uv: Math.floor(Math.random() * 5000) + 1000,
-        pv: Math.floor(Math.random() * 5000) + 1000,
-        amt: Math.floor(Math.random() * 5000) + 1000
-    },
-    {
-        name: "Page F",
-        uv: Math.floor(Math.random() * 5000) + 1000,
-        pv: Math.floor(Math.random() * 5000) + 1000,
-        amt: Math.floor(Math.random() * 5000) + 1000
-    },
-    {
-        name: "Page G",
-        uv: Math.floor(Math.random() * 5000) + 1000,
-        pv: Math.floor(Math.random() * 5000) + 1000,
-        amt: Math.floor(Math.random() * 5000) + 1000
-    }
 ];

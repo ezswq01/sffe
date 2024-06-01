@@ -10,8 +10,7 @@ export function DashboardLineChart({ data }) {
     return (
         <Card className="xl:col-span-12">
             <CardHeader>
-                <CardTitle>Value per week</CardTitle>
-                <CardDescription>Displaying value per week</CardDescription>
+                <CardTitle>Value This Month</CardTitle>
             </CardHeader>
             <CardContent>
                 <ResponsiveContainer
@@ -26,19 +25,8 @@ export function DashboardLineChart({ data }) {
                         <Line
                             isAnimationActive={false}
                             type="monotone"
-                            dataKey="pv"
+                            dataKey="value"
                             stroke="#8884d8"
-                            dot={<DotValue />}
-                            activeDot={{
-                                r: 8,
-                                onClick: handleClick
-                            }}
-                        />
-                        <Line
-                            isAnimationActive={false}
-                            type="monotone"
-                            dataKey="uv"
-                            stroke="#82ca9d"
                             dot={<DotValue />}
                             activeDot={{
                                 r: 8,

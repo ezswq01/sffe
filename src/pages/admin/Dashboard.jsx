@@ -2,7 +2,7 @@ import { DashboardAreaChart } from "@/components/partial/DashboardAreaChart";
 import { DashboardBarChart } from "@/components/partial/DashboardBarChart";
 import { DashboardFilter } from "@/components/partial/DashboardFilter";
 import { DashboardLineChart } from "@/components/partial/DashboardLineChart";
-import { DashboardScoreCard } from "@/components/partial/DashboardScoreCard";
+import { DashboardQuantityScoreCard } from "@/components/partial/DashboardQuantityScoreCard";
 import { addDays } from "date-fns";
 import { useState } from "react";
 
@@ -12,10 +12,9 @@ export function Dashboard() {
     return (
         <div className="grid xl:grid-cols-12 gap-4">
             <DashboardFilter date={date} setDate={setDate} />
-            <DashboardScoreCard />
-            <DashboardLineChart />
+            <DashboardQuantityScoreCard />
             <DashboardBarChart />
-            <DashboardAreaChart />
+            <DashboardLineChart />
         </div>
     );
 
