@@ -89,7 +89,8 @@ export function DashboardBarChart({ data }) {
             title: "Detail",
             description: "This is a detail",
             html: <div>Detail</div>,
-            state: true
+            state: true,
+            width: "768"
         });
     }
 }

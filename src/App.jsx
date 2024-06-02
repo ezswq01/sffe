@@ -15,6 +15,7 @@ import { Dashboard } from "./pages/admin/Dashboard";
 import { ChangePassword } from "./pages/admin/ChangePassword";
 import { Lead } from "./pages/admin/Lead";
 import { Modal } from "./components/ui/modal";
+import { LeadShow } from "./pages/admin/LeadShow";
 
 const router = createBrowserRouter([
     {
@@ -22,7 +23,12 @@ const router = createBrowserRouter([
         children: [
             {
                 path: "/",
-                element: <Navigate to="/auth/login" replace={true} />
+                element: (
+                    <Navigate
+                        to="/auth/login"
+                        replace={true}
+                    />
+                )
             },
             {
                 element: <LayoutWithNavbar />,
@@ -41,8 +47,17 @@ const router = createBrowserRouter([
                             },
                             {
                                 path: "lead",
-                                element: <Lead />
-                            },
+                                children: [
+                                    {
+                                        path: "",
+                                        element: <Lead />
+                                    },
+                                    {
+                                        path: ":id",
+                                        element: <LeadShow />
+                                    }
+                                ]
+                            }
                         ]
                     }
                 ]

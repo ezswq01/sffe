@@ -5,7 +5,8 @@ export const useModal = create((set, get) => ({
         html: null,
         state: false,
         title: "",
-        description: ""
+        description: "",
+        width: "1200"
     },
     open: (content) => set({ content }),
     close: () => {

@@ -21,42 +21,42 @@ export const DashboardPotentialValue = () => {
                 <Card>
                     <CardHeader className="pb-2">
                         <CardDescription>STC Reguler</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">1,329</CardTitle>
+                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
                     </CardHeader>
                     <CardContent></CardContent>
                 </Card>
                 <Card>
                     <CardHeader className="pb-2">
                         <CardDescription>STC Adhoc</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">1,329</CardTitle>
+                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
                     </CardHeader>
                     <CardContent></CardContent>
                 </Card>
                 <Card>
                     <CardHeader className="pb-2">
                         <CardDescription>ATM Reguler</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">1,329</CardTitle>
+                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
                     </CardHeader>
                     <CardContent></CardContent>
                 </Card>
                 <Card>
                     <CardHeader className="pb-2">
                         <CardDescription>CDM Reguler</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">1,329</CardTitle>
+                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
                     </CardHeader>
                     <CardContent></CardContent>
                 </Card>
                 <Card>
                     <CardHeader className="pb-2">
                         <CardDescription>COS Reguler</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">1,329</CardTitle>
+                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
                     </CardHeader>
                     <CardContent></CardContent>
                 </Card>
                 <Card>
                     <CardHeader className="pb-2">
                         <CardDescription>COS Adhoc</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">1,329</CardTitle>
+                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
                     </CardHeader>
                     <CardContent></CardContent>
                 </Card>

@@ -9,11 +9,38 @@ export const useBreadcrumb = create((set, get) => ({
     changePassword: [
         {
             label: "Dashboard",
-            link: "/supplier/dashboard",
+            link: "/admin/dashboard",
             seperator: true
         },
         {
             label: "Change Password"
         }
     ],
+    lead: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Lead"
+        }
+    ],
+    leadShow: (id) => {
+        return [
+            {
+                label: "Dashboard",
+                link: "/admin/dashboard",
+                seperator: true
+            },
+            {
+                label: "Lead",
+                link: "/admin/lead",
+                seperator: true
+            },
+            {
+                label: id
+            }
+        ];
+    }
 }));
