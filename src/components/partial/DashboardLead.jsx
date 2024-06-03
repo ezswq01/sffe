@@ -18,37 +18,37 @@ export const DashboardLead = () => {
     function ScoreCardLeads() {
         return (
             <Fragment>
-                <Card>
+                <Card className="bg-blue-300/50">
                     <CardHeader className="pb-2">
-                        <CardDescription>New</CardDescription>
+                        <CardDescription className="text-primary">New</CardDescription>
                         <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
                     </CardHeader>
                     <CardContent></CardContent>
                 </Card>
-                <Card>
+                <Card className="bg-violet-300/50">
                     <CardHeader className="pb-2">
-                        <CardDescription>Prospect</CardDescription>
+                        <CardDescription className="text-primary">Prospect</CardDescription>
                         <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
                     </CardHeader>
                     <CardContent></CardContent>
                 </Card>
-                <Card>
+                <Card className="bg-yellow-300/50">
                     <CardHeader className="pb-2">
-                        <CardDescription>Hot Prospect</CardDescription>
+                        <CardDescription className="text-primary">Hot Prospect</CardDescription>
                         <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
                     </CardHeader>
                     <CardContent></CardContent>
                 </Card>
-                <Card>
+                <Card className="bg-red-300/50">
                     <CardHeader className="pb-2">
-                        <CardDescription>Disqualified</CardDescription>
+                        <CardDescription className="text-primary">Disqualified</CardDescription>
                         <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
                     </CardHeader>
                     <CardContent></CardContent>
                 </Card>
-                <Card>
+                <Card className="bg-green-300/50">
                     <CardHeader className="pb-2">
-                        <CardDescription>Account</CardDescription>
+                        <CardDescription className="text-primary">Account</CardDescription>
                         <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
                     </CardHeader>
                     <CardContent></CardContent>
