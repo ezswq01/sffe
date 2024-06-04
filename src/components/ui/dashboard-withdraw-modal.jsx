@@ -1,26 +1,17 @@
-import {
-    Dialog,
-    DialogContent,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-    DialogDescription,
-} from "@/components/ui/dialog";
-
-import { useUserBankAccount } from "@/store/user_bank_account";
-import { Input } from "@/components/ui/input";
-import { Combobox } from "@/components/ui/combobox";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
-import { CircleDashed, Plus } from "lucide-react";
-import { useState, Fragment } from "react";
-import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import { rupiah } from "@/lib/utils";
-import { useCommisionPercentage } from "@/store/commission_percentage";
-import { useWallet } from "@/store/wallet";
-import { useLoading } from "@/store/global";
+import {Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, DialogDescription} from "@/components/ui/dialog";
+import {useUserBankAccount} from "@/store/user_bank_account";
+import {Input} from "@/components/ui/input";
+import {Combobox} from "@/components/ui/combobox";
+import {Label} from "@/components/ui/label";
+import {Button} from "@/components/ui/button";
+import {Loader, Plus} from "lucide-react";
+import {useState, Fragment} from "react";
+import {useEffect} from "react";
+import {useNavigate} from "react-router-dom";
+import {rupiah} from "@/lib/utils";
+import {useCommisionPercentage} from "@/store/commission_percentage";
+import {useWallet} from "@/store/wallet";
+import {useLoading} from "@/store/global";
 
 import toast from "react-hot-toast";
 
@@ -72,7 +63,7 @@ export const DashboardWithdrawModal = ({}) => {
                             onChange={(e) => {
                                 setData({
                                     ...data,
-                                    amount: e.target.value,
+                                    amount: e.target.value
                                 });
                             }}
                         />
@@ -102,18 +93,20 @@ export const DashboardWithdrawModal = ({}) => {
                                         onChange={(value) => {
                                             setData({
                                                 ...data,
-                                                user_bank_account_id: value,
+                                                user_bank_account_id: value
                                             });
                                         }}
-                                        options={userBankAccounts?.map((a) => ({
-                                            value: a.id,
-                                            label: a.owner_name + " / " + a.account_no,
-                                        })) || []}
+                                        options={
+                                            userBankAccounts?.map((a) => ({
+                                                value: a.id,
+                                                label: a.owner_name + " / " + a.account_no
+                                            })) || []
+                                        }
                                     />
                                 )}
                             </Fragment>
                         ) : (
-                            <CircleDashed className="animate-spin h-[24px]" />
+                            <Loader className="animate-spin h-[24px]" />
                         )}
                     </div>
                     <div className="grid items-center gap-4">
@@ -122,9 +115,7 @@ export const DashboardWithdrawModal = ({}) => {
                     </div>
                     <div className="grid items-center gap-4">
                         <Label>Final</Label>
-                        <div className="col-span-3 text-sm">
-                            {rupiah(data?.amount ? data.amount - (data.amount * commissionPercentage) / 100 : 0)}
-                        </div>
+                        <div className="col-span-3 text-sm">{rupiah(data?.amount ? data.amount - (data.amount * commissionPercentage) / 100 : 0)}</div>
                     </div>
                 </div>
                 {userBankAccounts?.length != 0 && (
@@ -141,7 +132,7 @@ export const DashboardWithdrawModal = ({}) => {
                                 return toast.success(res.data.message);
                             }}
                         >
-                            {postLoading ? <CircleDashed className="animate-spin" /> : "Submit Request"}
+                            {postLoading ? <Loader className="animate-spin w-4 h-4" /> : "Submit Request"}
                         </Button>
                     </DialogFooter>
                 )}

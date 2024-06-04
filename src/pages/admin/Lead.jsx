@@ -1,10 +1,10 @@
-import { Fragment, useState } from "react";
-import { LeadKanban } from "@/components/partial/LeadKanban";
-import { useLead } from "@/store/lead";
-import { CircleDashed } from "lucide-react";
-import { useFetch } from "@/hooks/useFetch";
-import { BreadcrumbIo } from "@/components/ui/breadcrumb-io";
-import { useBreadcrumb } from "@/store/breadcrumb";
+import {Fragment, useState} from "react";
+import {LeadKanban} from "@/components/partial/LeadKanban";
+import {useLead} from "@/store/lead";
+import {Loader} from "lucide-react";
+import {useFetch} from "@/hooks/useFetch";
+import {BreadcrumbIo} from "@/components/ui/breadcrumb-io";
+import {useBreadcrumb} from "@/store/breadcrumb";
 
 export const Lead = () => {
     const [view, setView] = useState("kanban");
@@ -12,7 +12,7 @@ export const Lead = () => {
     const get = useLead((state) => state.get);
     const breadcrumb = useBreadcrumb((state) => state.lead);
     useFetch(get);
-    if (!data) return <CircleDashed className="animate-spin" />;
+    if (!data) return <Loader className="animate-spin w-4 h-4" />;
     return (
         <Fragment>
             <BreadcrumbIo breadcrumbs={breadcrumb} />

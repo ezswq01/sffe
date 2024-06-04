@@ -32,6 +32,7 @@ export const useAuth = create((set) => ({
                 };
                 set({ data: user });
                 Cookies.set("user", JSON.stringify(user));
+                toast.success("You have been logged in.");
                 return user;
             }
             return false;

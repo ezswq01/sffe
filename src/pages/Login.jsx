@@ -1,14 +1,14 @@
 import placeholder from "@/assets/placeholder.svg";
 import toast from "react-hot-toast";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { useLoading } from "@/store/global";
-import { useAuth } from "@/store/login";
-import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { CircleDashed } from "lucide-react";
+import {Button} from "@/components/ui/button";
+import {Input} from "@/components/ui/input";
+import {Label} from "@/components/ui/label";
+import {useLoading} from "@/store/global";
+import {useAuth} from "@/store/login";
+import {useEffect, useState} from "react";
+import {useLocation, useNavigate} from "react-router-dom";
+import {Loader} from "lucide-react";
 
 export function Login() {
     const location = useLocation();
@@ -31,8 +31,7 @@ export function Login() {
     };
 
     useEffect(() => {
-        if (new URLSearchParams(location.search).get("type") == "unauthenticated")
-            toast.error("You need to login to access this page.");
+        if (new URLSearchParams(location.search).get("type") == "unauthenticated") toast.error("You need to login to access this page.");
     }, []);
 
     return (
@@ -90,12 +89,12 @@ export function Login() {
                                 postLoadingSet();
                                 const res = await postLogin(data);
                                 postLoadingUnset();
-                                if (res) toast.success("You have been logged in.");
                                 if (res && res.user.role == "supplier") return navigate("/supplier/dashboard");
                                 if (res && res.user.role == "admin") return navigate("/admin/dashboard");
                                 if (res && res.user.role == "hr") return navigate("/hr/dashboard");
-                            }}>
-                            {postLoading ? <CircleDashed className="animate-spin" /> : "Login"}
+                            }}
+                        >
+                            {postLoading ? <Loader className="animate-spin w-4 h-4" /> : "Login"}
                         </Button>
                         <span className="text-muted-foreground text-sm text-center mt-5">Copyright 2023, DIRAIT.</span>
                     </div>

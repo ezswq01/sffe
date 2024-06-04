@@ -1,10 +1,11 @@
 import * as React from "react";
-import { CaretSortIcon, CheckIcon } from "@radix-ui/react-icons";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {CaretSortIcon, CheckIcon} from "@radix-ui/react-icons";
+import {cn} from "@/lib/utils";
+import {Button} from "@/components/ui/button";
+import {Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList} from "@/components/ui/command";
+import {Popover, PopoverContent, PopoverTrigger} from "@/components/ui/popover";
 
+// prettier-ignore
 export function Combobox({ placeholder = "Select Option", options = [], onChange = () => {}, value = "", disabled = false }) {
     const [open, setOpen] = React.useState(false);
     return (
@@ -27,7 +28,7 @@ export function Combobox({ placeholder = "Select Option", options = [], onChange
                     <CaretSortIcon className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                 </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-full p-0">
+            <PopoverContent className="w-[--radix-popover-trigger-width] max-h-[--radix-popover-content-available-height]">
                 <Command>
                     <CommandInput placeholder={placeholder} className="h-9" />
                     <CommandEmpty>No item found.</CommandEmpty>

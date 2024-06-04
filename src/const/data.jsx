@@ -1,4 +1,4 @@
-import { Coins, Home } from "lucide-react";
+import {Coins, File, Home} from "lucide-react";
 
 export const menu = [
     {
@@ -8,9 +8,15 @@ export const menu = [
         permission: ["admin"]
     },
     {
-        title: "Leads",
+        title: "Lead's List",
         link: "/admin/lead",
         icon: <Coins className="h-4 w-4" />,
+        permission: ["admin"]
+    },
+    {
+        title: "Lead's Report",
+        link: "/admin/lead-report",
+        icon: <File className="h-4 w-4" />,
         permission: ["admin"]
     }
 ];
@@ -33,8 +39,14 @@ export const dashboardBar = [
     {
         name: "CDM",
         total: Math.floor(Math.random() * 5000) + 1000
-    },
+    }
 ];
+
+export const dummyShowLead = {
+    id: "1",
+    name: "Bank ATM Center Security System",
+    status_id: "1"
+};
 
 export const dummyLead = [
     {
@@ -99,18 +111,33 @@ export const dummyLead = [
 export const dashboardLine = [
     {
         name: "Week 1",
-        value: Math.floor(Math.random() * 5000) + 1000,
+        value: Math.floor(Math.random() * 5000) + 1000
     },
     {
         name: "Week 2",
-        value: Math.floor(Math.random() * 5000) + 1000,
+        value: Math.floor(Math.random() * 5000) + 1000
     },
     {
         name: "Week 3",
-        value: Math.floor(Math.random() * 5000) + 1000,
+        value: Math.floor(Math.random() * 5000) + 1000
     },
     {
         name: "Week 4",
-        value: Math.floor(Math.random() * 5000) + 1000,
+        value: Math.floor(Math.random() * 5000) + 1000
+    }
+];
+
+export const dummyUser = [
+    {
+        id: 1,
+        name: "Giofadhil"
     },
+    {
+        id: 2,
+        name: "Dafa"
+    },
+    {
+        id: 3,
+        name: "Mr. Elan"
+    }
 ];
