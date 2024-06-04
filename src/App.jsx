@@ -1,22 +1,23 @@
-import {Navigate, RouterProvider, createBrowserRouter} from "react-router-dom";
+import { Navigate, RouterProvider, createBrowserRouter } from "react-router-dom";
 
 // AUTH
-import {Login} from "./pages/Login";
-import {Auth} from "./layouts/Auth";
+import { Login } from "./pages/Login";
+import { Auth } from "./layouts/Auth";
 
 // TEMPLATE
-import {LayoutWithNavbar} from "./layouts/Layout";
-import {ErrorElement} from "./pages/ErrorElement";
-import {Toaster} from "react-hot-toast";
+import { LayoutWithNavbar } from "./layouts/Layout";
+import { ErrorElement } from "./pages/ErrorElement";
+import { Toaster } from "react-hot-toast";
 
 // ADMIN
-import {AdminLayout} from "./layouts/AdminLayout";
-import {Dashboard} from "./pages/admin/Dashboard";
-import {ChangePassword} from "./pages/admin/ChangePassword";
-import {Lead} from "./pages/admin/Lead";
-import {Modal} from "./components/ui/modal";
-import {LeadShow} from "./pages/admin/LeadShow";
-import {LeadReport} from "./pages/admin/LeadReport";
+import { AdminLayout } from "./layouts/AdminLayout";
+import { Dashboard } from "./pages/admin/Dashboard";
+import { ChangePassword } from "./pages/admin/ChangePassword";
+import { Lead } from "./pages/admin/Lead";
+import { Modal } from "./components/ui/modal";
+import { LeadShow } from "./pages/admin/LeadShow";
+import { LeadReport } from "./pages/admin/LeadReport";
+import { LeadCreate } from "./pages/admin/LeadCreate";
 
 const router = createBrowserRouter([
     {
@@ -51,6 +52,10 @@ const router = createBrowserRouter([
                                     {
                                         path: ":id",
                                         element: <LeadShow />
+                                    },
+                                    {
+                                        path: "create",
+                                        element: <LeadCreate />
                                     }
                                 ]
                             },

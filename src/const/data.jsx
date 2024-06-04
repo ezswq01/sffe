@@ -141,3 +141,18 @@ export const dummyUser = [
         name: "Mr. Elan"
     }
 ];
+
+export const dummyContentType = [
+    {
+        id: 1,
+        name: "Blog"
+    },
+    {
+        id: 2,
+        name: "News"
+    },
+    {
+        id: 3,
+        name: "Event"
+    }
+];

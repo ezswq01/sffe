@@ -26,6 +26,17 @@ export const useLead = create((set, get) => ({
             set({detail: false});
         }
     },
+    store: async (data) => {
+        try {
+            await new Promise((resolve) => setTimeout(() => resolve(dummyShowLead), 1000));
+            toast.success("Lead created successfully.");
+            await get().show();
+            return true;
+        } catch (error) {
+            apiError(error);
+            return false;
+        }
+    },
 
     // form
     storeAssignUser: async (data) => {
@@ -49,5 +60,5 @@ export const useLead = create((set, get) => ({
             apiError(error);
             return false;
         }
-    }
+    },
 }));
