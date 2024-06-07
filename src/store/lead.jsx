@@ -61,4 +61,15 @@ export const useLead = create((set, get) => ({
             return false;
         }
     },
+    moveStatus: async (id, data) => {
+        try {
+            await new Promise((resolve) => setTimeout(() => resolve(dummyShowLead), 1000));
+            toast.success("Lead moved successfully.");
+            await get().get();
+            return true;
+        } catch (error) {
+            apiError(error);
+            return false;
+        }
+    },
 }));

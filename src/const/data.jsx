@@ -21,6 +21,34 @@ export const menu = [
     }
 ];
 
+export const winProbability = [
+    {
+        id: 1,
+        name: "20%",
+        value: 20
+    },
+    {
+        id: 2,
+        name: "40%",
+        value: 40
+    },
+    {
+        id: 3,
+        name: "60%",
+        value: 60
+    },
+    {
+        id: 4,
+        name: "80%",
+        value: 80
+    },
+    {
+        id: 5,
+        name: "100%",
+        value: 100
+    }
+]
+
 export const chartMonth = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 export const dashboardBar = [

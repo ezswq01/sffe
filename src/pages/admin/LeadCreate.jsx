@@ -129,13 +129,13 @@ export function LeadCreate(item) {
                             />
                         </div>
                         <div className="grid gap-4 mx-1">
-                            <Label htmlFor="lead_value">Lead Value (Rp)</Label>
+                            <Label htmlFor="service_price">Service Price (Rp)</Label>
                             <Input
-                                id="lead_value"
-                                name="lead_value"
+                                id="service_price"
+                                name="service_price"
                                 type="number"
-                                placeholder="Enter lead value"
-                                value={inputData.lead_value || ""}
+                                placeholder="Enter Service Price"
+                                value={inputData.service_price || ""}
                                 onChange={handleChange}
                             />
                         </div>
