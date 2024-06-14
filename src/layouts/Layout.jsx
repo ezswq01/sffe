@@ -1,78 +1,68 @@
-import {Link, Outlet} from "react-router-dom";
-import {CircleUser, Menu, Search} from "lucide-react";
-import {Button} from "@/components/ui/button";
-import {Input} from "@/components/ui/input";
-import {Sheet, SheetContent, SheetTrigger} from "@/components/ui/sheet";
 import {menu} from "@/const/data";
-
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger
-} from "@/components/ui/dropdown-menu";
+import {cx} from "class-variance-authority";
+import {Link, Outlet} from "react-router-dom";
+import {Sheet, SheetContent, SheetTrigger} from "@/components/ui/sheet";
+import {Menu} from "lucide-react";
+import {Button} from "@/components/ui/button";
 
 export function LayoutWithNavbar() {
     return (
-        <div className="flex min-h-screen w-full flex-col">
-            <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-white px-4 md:px-6 z-[20]">
-                <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
+        <div className="flex flex-col min-h-screen w-full bg-muted">
+            <div className="h-[75px] bg-white flex items-center fixed top-0 left-0 w-full">
+                <div className="lg:p-8 p-4 flex gap-8">
                     {menu.map((item, index) => (
                         <Link
-                            to={item.link}
                             key={index}
-                            className="flex items-center gap-2 text-lg md:text-base whitespace-nowrap"
+                            to={item.link}
+                            className={cx(
+                                "text-muted-foreground hover:text-foreground",
+                                "whitespace-nowrap",
+                                "lg:flex hidden gap-2 items-center",
+                            )}
                         >
-                            <span className="text-muted-foreground hover:text-foreground">
-                                {item.title}
-                            </span>
+                            <span>{item.icon}</span>
+                            {item.title}
                         </Link>
                     ))}
-                </nav>
-                <Sheet>
-                    <SheetTrigger asChild>
-                        <Button variant="outline" size="icon" className="shrink-0 md:hidden">
-                            <Menu className="h-5 w-5" />
-                            <span className="sr-only">Toggle navigation menu</span>
-                        </Button>
-                    </SheetTrigger>
-                    <SheetContent side="left">
-                        <nav className="grid gap-6 text-lg font-medium">
-                            {menu.map((item, index) => (
-                                <Link
-                                    key={index}
-                                    to={item.link}
-                                    className="text-muted-foreground hover:text-foreground whitespace-nowrap"
-                                >
-                                    {item.title}
-                                </Link>
-                            ))}
-                        </nav>
-                    </SheetContent>
-                </Sheet>
-                <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
-                    <div className="ml-auto">
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <Button variant="secondary" size="icon" className="rounded-full">
-                                    <CircleUser className="h-5 w-5" />
-                                    <span className="sr-only">Toggle user menu</span>
-                                </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                                <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                                <DropdownMenuSeparator />
-                                <DropdownMenuItem>Logout</DropdownMenuItem>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
+                    <Sheet>
+                        <SheetTrigger asChild>
+                            <Button
+                                size="icon"
+                                variant="outline"
+                                className="shrink-0 md:hidden"
+                            >
+                                <Menu className="h-5 w-5" />
+                                <span className="sr-only">Toggle navigation menu</span>
+                            </Button>
+                        </SheetTrigger>
+                        <SheetContent side="left">
+                            <nav className="grid gap-6 text-lg font-medium">
+                                {menu.map((item, index) => (
+                                    <Link
+                                        key={index}
+                                        to={item.link}
+                                        className={cx(
+                                            "text-muted-foreground hover:text-foreground",
+                                            "whitespace-nowrap",
+                                            "flex gap-2 items-center",
+                                        )}
+                                    >
+                                        <span>{item.icon}</span>
+                                        {item.title}
+                                    </Link>
+                                ))}
+                            </nav>
+                        </SheetContent>
+                    </Sheet>
+                </div>
+            </div>
+            <div className="mt-[75px] h-[calc(100vh-75px)] overflow-y-auto overflow-x-hidden">
+                <div className="lg:p-8 p-4">
+                    <div className="flex flex-col gap-4">
+                        <Outlet />
                     </div>
                 </div>
-            </header>
-            <main className="flex min-h-[calc(100vh_-_theme(spacing.16))] flex-1 flex-col gap-4 bg-muted/40 p-4 md:gap-8 md:p-10">
-                <Outlet />
-            </main>
+            </div>
         </div>
     );
 }

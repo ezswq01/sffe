@@ -1,4 +1,4 @@
-import {dummyLead, dummyShowLead} from "@/const/data";
+import {dummyLeadStatusWithLeads, dummyShowLead} from "@/const/data";
 import {create} from "zustand";
 import {apiError} from "./global";
 import toast from "react-hot-toast";
@@ -8,7 +8,8 @@ export const useLead = create((set, get) => ({
     set: (data) => set({data}),
     get: async () => {
         try {
-            const dummy = await new Promise((resolve) => setTimeout(() => resolve(dummyLead), 1000));
+            set({data: false});
+            const dummy = await new Promise((resolve) => setTimeout(() => resolve(dummyLeadStatusWithLeads), 1000));
             set({data: dummy});
         } catch (error) {
             apiError(error);
@@ -41,7 +42,7 @@ export const useLead = create((set, get) => ({
     // form
     storeAssignUser: async (data) => {
         try {
-            await new Promise((resolve) => setTimeout(() => resolve(dummyLead), 1000));
+            await new Promise((resolve) => setTimeout(() => resolve(dummyLeadStatusWithLeads), 1000));
             toast.success("User assigned successfully.");
             await get().show();
             return true;

@@ -14,7 +14,7 @@ export const menu = [
         permission: ["admin"]
     },
     {
-        title: "Lead's Report",
+        title: "Report",
         link: "/admin/lead-report",
         icon: <File className="h-4 w-4" />,
         permission: ["admin"]
@@ -47,7 +47,7 @@ export const winProbability = [
         name: "100%",
         value: 100
     }
-]
+];
 
 export const chartMonth = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
@@ -76,7 +76,7 @@ export const dummyShowLead = {
     status_id: "1"
 };
 
-export const dummyLead = [
+export const dummyLeadStatusWithLeads = [
     {
         id: "1",
         name: "New",
@@ -182,5 +182,192 @@ export const dummyContentType = [
     {
         id: 3,
         name: "Event"
+    }
+];
+
+export const dummyProducts = [
+    {
+        id: 1,
+        name: "STC"
+    },
+    {
+        id: 2,
+        name: "QOS"
+    },
+    {
+        id: 3,
+        name: "ATM"
+    },
+    {
+        id: 4,
+        name: "CDM"
+    }
+];
+
+export const dummyLead = [
+    {
+        id: 1,
+        product_id: 1,
+        adhoc: 10000000,
+        reguler: 50000000,
+        qty: 100,
+        client: "PT. Bank Rakyat Indonesia",
+        sales_budget: 45000000,
+        deployment_date: "2022-12-31",
+        win_probability: 100,
+        loss_probability: 0,
+        est_margin: 0,
+        segment: "Corporate",
+        remarks: "Lorem ipsum dolor sit amet"
+    },
+    {
+        id: 2,
+        product_id: 3,
+        adhoc: 7500000,
+        reguler: 30000000,
+        qty: 80,
+        client: "PT. Toyota Motor Manufacturing Indonesia",
+        sales_budget: 28000000,
+        deployment_date: "2023-05-15",
+        win_probability: 80,
+        loss_probability: 20,
+        est_margin: 15000000,
+        segment: "Automotive",
+        remarks: "Sed vehicula dolor nec lacus fermentum, non aliquam sapien gravida"
+    },
+    {
+        id: 3,
+        product_id: 2,
+        adhoc: 5000000,
+        reguler: 45000000,
+        qty: 120,
+        client: "PT. Telkom Indonesia",
+        sales_budget: 50000000,
+        deployment_date: "2023-07-20",
+        win_probability: 90,
+        loss_probability: 10,
+        est_margin: 25000000,
+        segment: "Telecommunication",
+        remarks: "Nullam convallis risus vel mi molestie fringilla"
+    },
+    {
+        id: 4,
+        product_id: 4,
+        adhoc: 20000000,
+        reguler: 60000000,
+        qty: 150,
+        client: "PT. Garuda Indonesia",
+        sales_budget: 55000000,
+        deployment_date: "2023-09-10",
+        win_probability: 70,
+        loss_probability: 30,
+        est_margin: 30000000,
+        segment: "Aviation",
+        remarks: "Praesent pharetra libero eu nulla fermentum faucibus"
+    },
+    {
+        id: 5,
+        product_id: 1,
+        adhoc: 12000000,
+        reguler: 48000000,
+        qty: 90,
+        client: "PT. Unilever Indonesia",
+        sales_budget: 45000000,
+        deployment_date: "2023-10-25",
+        win_probability: 95,
+        loss_probability: 5,
+        est_margin: 20000000,
+        segment: "Consumer Goods",
+        remarks: "Vestibulum euismod justo et metus sagittis, sit amet vehicula ex convallis"
+    },
+    {
+        id: 6,
+        product_id: 3,
+        adhoc: 10000000,
+        reguler: 40000000,
+        qty: 100,
+        client: "PT. Indofood Sukses Makmur",
+        sales_budget: 38000000,
+        deployment_date: "2024-01-05",
+        win_probability: 85,
+        loss_probability: 15,
+        est_margin: 18000000,
+        segment: "Food & Beverage",
+        remarks: "Cras eget nisl at urna tristique venenatis"
+    },
+    {
+        id: 7,
+        product_id: 2,
+        adhoc: 8000000,
+        reguler: 35000000,
+        qty: 70,
+        client: "PT. Samsung Electronics Indonesia",
+        sales_budget: 32000000,
+        deployment_date: "2024-03-18",
+        win_probability: 75,
+        loss_probability: 25,
+        est_margin: 13000000,
+        segment: "Electronics",
+        remarks: "Morbi id est vel mi varius pellentesque"
+    },
+    {
+        id: 8,
+        product_id: 4,
+        adhoc: 15000000,
+        reguler: 55000000,
+        qty: 130,
+        client: "PT. Astra International",
+        sales_budget: 60000000,
+        deployment_date: "2024-05-02",
+        win_probability: 60,
+        loss_probability: 40,
+        est_margin: 25000000,
+        segment: "Automotive",
+        remarks: "Duis eu mi non lorem efficitur eleifend"
+    },
+    {
+        id: 9,
+        product_id: 1,
+        adhoc: 9000000,
+        reguler: 42000000,
+        qty: 110,
+        client: "PT. Matahari Department Store",
+        sales_budget: 40000000,
+        deployment_date: "2024-06-20",
+        win_probability: 92,
+        loss_probability: 8,
+        est_margin: 22000000,
+        segment: "Retail",
+        remarks: "Fusce eget dolor sed orci dictum vehicula"
+    },
+    {
+        id: 10,
+        product_id: 2,
+        adhoc: 6000000,
+        reguler: 50000000,
+        qty: 95,
+        client: "PT. Honda Prospect Motor",
+        sales_budget: 48000000,
+        deployment_date: "2024-08-11",
+        win_probability: 88,
+        loss_probability: 12,
+        est_margin: 19000000,
+        segment: "Automotive",
+        remarks: "Integer bibendum enim vel leo placerat fringilla"
+    },
+    {
+        id: 11,
+        product_id: 3,
+        adhoc: 11000000,
+        reguler: 38000000,
+        qty: 85,
+        client: "PT. XL Axiata Tbk",
+        sales_budget: 36000000,
+        deployment_date: "2024-10-30",
+        win_probability: 82,
+        loss_probability: 18,
+        est_margin: 17000000,
+        segment: "Telecommunication",
+        remarks: "Aliquam erat volutpat. Curabitur ullamcorper interdum nibh in pulvinar"
     }
 ];

@@ -58,4 +58,19 @@ export const useBreadcrumb = create((set, get) => ({
             label: "Create"
         }
     ],
+    leadReport: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Lead",
+            link: "/admin/lead",
+            seperator: true
+        },
+        {
+            label: "Report"
+        }
+    ],
 }));
