@@ -19,6 +19,8 @@ import {Button} from "@/components/ui/button";
 import {useLoading} from "@/store/global";
 import {useLead} from "@/store/lead";
 import {useNavigate} from "react-router-dom";
+import { useProduct } from "@/store/product";
+import { useSegment } from "@/store/segment";
 
 export function LeadCreate(item) {
     const [inputData, setInputData] = useState({});
@@ -28,8 +30,15 @@ export function LeadCreate(item) {
     const getUser = useUser((state) => state.get);
     const contentType = useContentType((state) => state.data);
     const getContentType = useContentType((state) => state.get);
+    const product = useProduct((state) => state.data);
+    const getProduct = useProduct((state) => state.get);
+    const segment = useSegment(state=>state.data);
+    const getSegment = useSegment(state=>state.get);
+
     useFetch(getUser);
     useFetch(getContentType);
+    useFetch(getProduct);
+    useFetch(getSegment);
 
     const postLoading = useLoading((state) => state.postLoading);
     const postLoadingSet = useLoading((state) => state.postLoadingSet);
@@ -50,7 +59,7 @@ export function LeadCreate(item) {
         if (res) return navigate("/admin/lead");
     };
 
-    if (!user || !contentType) return <Loader className="w-3 h-3 animate-spin" />;
+    if (!user || !contentType || !product || !segment) return <Loader className="w-3 h-3 animate-spin" />;
 
     return (
         <div className="max-w-[768px] mx-auto w-full grid gap-4 md:gap-8">
@@ -219,6 +228,38 @@ export function LeadCreate(item) {
                                     setInputData({
                                         ...inputData,
                                         content_type: value
+                                    });
+                                }}
+                            />
+                        </div>
+                        <div className="grid gap-4 mx-1">
+                            <Label htmlFor="">Product</Label>
+                            <CustomSelect
+                                options={toSelect(product)}
+                                value={inputData.product_id}
+                                isClearable
+                                placeholder="Select product"
+                                menuPlacement="auto"
+                                onChange={(value) => {
+                                    setInputData({
+                                        ...inputData,
+                                        product_id: value
+                                    });
+                                }}
+                            />
+                        </div>
+                        <div className="grid gap-4 mx-1">
+                            <Label htmlFor="">Segment</Label>
+                            <CustomSelect
+                                options={toSelect(segment)}
+                                value={inputData.product_id}
+                                isClearable
+                                placeholder="Select segment"
+                                menuPlacement="auto"
+                                onChange={(value) => {
+                                    setInputData({
+                                        ...inputData,
+                                        segment_id: value
                                     });
                                 }}
                             />

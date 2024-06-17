@@ -60,7 +60,8 @@ export const CustomSelect = ({ size = "sm", ...props }) => {
                     border 
                     !border-input 
                     !rounded-lg !shadow-0
-                    !min-h-fit
+                    !h-[36px]
+                    !items-center
                     ${cxClass}
                 `} 
             />
@@ -76,13 +77,13 @@ export const CustomSelect = ({ size = "sm", ...props }) => {
     const DropdownIndicator = (props) => {
         return (
             <components.DropdownIndicator {...props}>
-                <ChevronDown strokeWidth="1" className="text-primary" />
+                <ChevronDown strokeWidth="1" className="text-primary h-[16px]" />
             </components.DropdownIndicator>
         );
     };
     const ClearIndicator = (props) => {
         return (
-            <X strokeWidth="1" className="text-primary" onClick={() => {
+            <X strokeWidth="1" className="text-primary h-[16px]" onClick={() => {
                 props.clearValue();
             }} /> // NOT USING DEFAULT COMPONENTS BECAUSE IT'S TRIGGER CLICKING BODY
         )

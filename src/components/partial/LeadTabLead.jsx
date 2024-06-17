@@ -7,6 +7,7 @@ import {useState} from "react";
 import {useParams} from "react-router-dom";
 import {Separator} from "../ui/separator";
 import {Input} from "../ui/input";
+import { InputFile } from "../ui/input-file";
 
 export const LeadTabLead = () => {
     const postLoading = useLoading((state) => state.postLoading);
@@ -47,10 +48,17 @@ export const LeadTabLead = () => {
                 <h4 className="text-md font-bold">File Attachments</h4>
                 <div className="text-sm text-muted-foreground flex gap-1">No file uploaded yet</div>
                 <div className="flex">
-                    <Input
-                        className="max-w-[300px]"
-                        id="picture"
-                        type="file"
+                    <InputFile
+                        id="app_image"
+                        name="app_image"
+                        placeholder="Click to upload file"
+                        required
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                app_image: e.target.files[0]
+                            });
+                        }}
                     />
                 </div>
             </div>

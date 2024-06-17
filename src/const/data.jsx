@@ -1,4 +1,4 @@
-import {Coins, File, Home} from "lucide-react";
+import {Coins, File, Home, Wrench} from "lucide-react";
 
 export const menu = [
     {
@@ -18,8 +18,19 @@ export const menu = [
         link: "/admin/lead-report",
         icon: <File className="h-4 w-4" />,
         permission: ["admin"]
+    },
+    {
+        title: "Setting",
+        link: "/admin/setting",
+        icon: <Wrench className="h-4 w-4" />,
+        permission: ["admin"]
     }
 ];
+
+export const dummySetting = {
+    app_name: "SALES FORCE",
+    app_image: "https://logoipsum.com/artwork/321",
+}
 
 export const winProbability = [
     {
@@ -184,6 +195,21 @@ export const dummyContentType = [
         name: "Event"
     }
 ];
+
+export const dummySegments = [
+    {
+        id: 1,
+        name: "Corporate"
+    },
+    {
+        id: 2,
+        name: "Automotive"
+    },
+    {
+        id: 3,
+        name: "Telecommunication"
+    }
+]
 
 export const dummyProducts = [
     {

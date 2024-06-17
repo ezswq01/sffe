@@ -18,6 +18,7 @@ import { Modal } from "./components/ui/modal";
 import { LeadShow } from "./pages/admin/LeadShow";
 import { LeadReport } from "./pages/admin/LeadReport";
 import { LeadCreate } from "./pages/admin/LeadCreate";
+import { Setting } from "./pages/admin/Setting";
 
 const router = createBrowserRouter([
     {
@@ -65,6 +66,15 @@ const router = createBrowserRouter([
                                     {
                                         path: "",
                                         element: <LeadReport />
+                                    }
+                                ]
+                            },
+                            {
+                                path: "setting",
+                                children: [
+                                    {
+                                        path: "",
+                                        element: <Setting />
                                     }
                                 ]
                             }

@@ -1,14 +1,14 @@
-import {cx} from "class-variance-authority";
-import {useModal} from "@/store/modal";
-import {useNavigate} from "react-router-dom";
-import {Card} from "@/components/ui/card";
-import {Button} from "../ui/button";
-import {ChevronRight, Loader} from "lucide-react";
-import {Fragment, useState} from "react";
-import {useLoading} from "@/store/global";
-import {Combobox} from "../ui/combobox";
-import {dummyLead, winProbability} from "@/const/data";
-import {toSelect} from "@/lib/utils";
+import { cx } from "class-variance-authority";
+import { useModal } from "@/store/modal";
+import { useNavigate } from "react-router-dom";
+import { Card } from "@/components/ui/card";
+import { Button } from "../ui/button";
+import { ChevronRight, Loader } from "lucide-react";
+import { Fragment, useState } from "react";
+import { useLoading } from "@/store/global";
+import { Combobox } from "../ui/combobox";
+import { dummyLeadStatusWithLeads, winProbability } from "@/const/data";
+import { toSelect } from "@/lib/utils";
 import { Label } from "../ui/label";
 import { useLead } from "@/store/lead";
 import { Input } from "../ui/input";
@@ -102,7 +102,7 @@ export function StatusMove({id}) {
                 <Combobox
                     placeholder="Select New Status"
                     value={data?.lead_status_id || ""}
-                    options={toSelect(dummyLead, "id", "name")}
+                    options={toSelect(dummyLeadStatusWithLeads, "id", "name")}
                     onChange={(value) => {
                         setData({
                             ...data,

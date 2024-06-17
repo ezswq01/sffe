@@ -1,7 +1,8 @@
+import { LeadReportFilter } from "@/components/partial/LeadReportFilter";
 import { LeadReportTableBody } from "@/components/partial/LeadReportTableBody";
 import { LeadReportTableHead } from "@/components/partial/LeadReportTableHead";
 import { BreadcrumbIo } from "@/components/ui/breadcrumb-io";
-import { dummyProducts } from "@/const/data";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useFetch } from "@/hooks/useFetch";
 import { useBreadcrumb } from "@/store/breadcrumb";
 import { useLeadReport } from "@/store/lead-report";
@@ -21,12 +22,25 @@ export const LeadReport = () => {
     return (
         <Fragment>
             <BreadcrumbIo breadcrumbs={breadcrumb} />
-            <div className="p-3 bg-white overflow-x-auto whitespace-nowrap">
-                <table className="w-full border-collapse border border-muted-foreground/50">
-                    <LeadReportTableHead products={products} />
-                    <LeadReportTableBody data={leadReport} products={products} />
-                </table>
-            </div>
+            <Card>
+                <CardHeader>
+                    <CardTitle>Filter</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <LeadReportFilter />
+                </CardContent>
+            </Card>
+            <Card className="whitespace-nowrap">
+                <CardHeader>
+                    <CardTitle>Lead Report</CardTitle>
+                </CardHeader>
+                <CardContent className="overflow-x-auto">
+                    <table className="w-full border-collapse border border-muted-foreground/50">
+                        <LeadReportTableHead products={products} />
+                        <LeadReportTableBody data={leadReport} products={products} />
+                    </table>
+                </CardContent>
+            </Card>
         </Fragment>
     );
 };
