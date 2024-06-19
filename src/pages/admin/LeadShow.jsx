@@ -1,15 +1,16 @@
-import {Fragment} from "react";
-import {BreadcrumbIo} from "@/components/ui/breadcrumb-io";
-import {useBreadcrumb} from "@/store/breadcrumb";
-import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs";
-import {useParams} from "react-router-dom";
-import {LeadAssignedUser} from "@/components/partial/LeadAssignedUser";
-import {LeadDetails} from "@/components/partial/LeadDetails";
-import {LeadInformation} from "@/components/partial/LeadInformation";
-import {LeadTabLead} from "@/components/partial/LeadTabLead";
-import {useLead} from "@/store/lead";
-import {useFetch} from "@/hooks/useFetch";
-import {Loader} from "lucide-react";
+import { Fragment } from "react";
+import { BreadcrumbIo } from "@/components/ui/breadcrumb-io";
+import { useBreadcrumb } from "@/store/breadcrumb";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useParams } from "react-router-dom";
+import { LeadAssignedUser } from "@/components/partial/LeadAssignedUser";
+import { LeadDetails } from "@/components/partial/LeadDetails";
+import { LeadInformation } from "@/components/partial/LeadInformation";
+import { LeadTabLead } from "@/components/partial/LeadTabLead";
+import { useLead } from "@/store/lead";
+import { useFetch } from "@/hooks/useFetch";
+import { Loader } from "lucide-react";
+import { LeadTabAddress } from "@/components/partial/LeadTabAddress";
 
 export const LeadShow = () => {
     const breadcrumb = useBreadcrumb((state) => state.leadShow);
@@ -50,6 +51,9 @@ export const LeadShow = () => {
                         </TabsList>
                         <TabsContent value="lead">
                             <LeadTabLead />
+                        </TabsContent>
+                        <TabsContent value="address">
+                            <LeadTabAddress />
                         </TabsContent>
                     </Tabs>
                 </div>
