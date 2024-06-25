@@ -11,7 +11,10 @@ export const Lead = () => {
     const data = useLead((state) => state.data);
     const get = useLead((state) => state.get);
     const breadcrumb = useBreadcrumb((state) => state.lead);
-    useFetch(get);
+    useFetch({
+        fetchFunction: get,
+        dep: []
+    });
     if (!data) return <Loader className="animate-spin w-4 h-4" />;
     return (
         <Fragment>

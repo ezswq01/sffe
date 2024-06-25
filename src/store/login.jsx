@@ -27,7 +27,6 @@ export const useAuth = create((set) => ({
                     ...res.data.data,
                     user: {
                         ...res.data.data.user,
-                        role: res.data.data.user?.roles?.name == "Admin" ? "admin" : ""
                     }
                 };
                 set({ data: user });

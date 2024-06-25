@@ -4,12 +4,15 @@ import {Link, Outlet} from "react-router-dom";
 import {Sheet, SheetContent, SheetTrigger} from "@/components/ui/sheet";
 import {Menu} from "lucide-react";
 import {Button} from "@/components/ui/button";
+import { useSetting } from "@/store/setting";
 
 export function LayoutWithNavbar() {
+    const setting = useSetting((state) => state.data);
+
     return (
         <div className="flex flex-col min-h-screen w-full bg-muted">
             <div className="h-[75px] bg-white flex items-center fixed top-0 left-0 w-full">
-                <div className="lg:p-8 p-4 flex gap-8">
+                <div className="lg:p-8 p-4 flex gap-8 w-full">
                     {menu.map((item, index) => (
                         <Link
                             key={index}
@@ -54,6 +57,10 @@ export function LayoutWithNavbar() {
                             </nav>
                         </SheetContent>
                     </Sheet>
+                    <img 
+                        src={setting.app_logo}
+                        className="h-[35px] ml-auto" 
+                    />
                 </div>
             </div>
             <div className="mt-[75px] h-[calc(100vh-75px)] overflow-y-auto overflow-x-hidden">

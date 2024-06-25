@@ -17,7 +17,13 @@ export const LeadShow = () => {
     const params = useParams();
     const detail = useLead((state) => state.detail);
     const show = useLead((state) => state.show);
-    useFetch(() => show(params.id));
+    useFetch({
+        fetchFunction: show,
+        dep: [params.id],
+        additionalParams: { 
+            id: params.id
+        }
+    });
     if (!detail) return <Loader className="animate-spin w-4 h-4" />;
 
     return (

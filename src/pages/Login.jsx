@@ -31,7 +31,12 @@ export function Login() {
     };
 
     useEffect(() => {
-        if (new URLSearchParams(location.search).get("type") == "unauthenticated") toast.error("You need to login to access this page.");
+        if (
+            new URLSearchParams(location.search)
+            .get("type") == "unauthenticated"
+        ) {
+            toast.error("You need to login to access this page.");
+        }
     }, []);
 
     return (

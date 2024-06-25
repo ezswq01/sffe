@@ -35,10 +35,22 @@ export function LeadCreate(item) {
     const segment = useSegment(state=>state.data);
     const getSegment = useSegment(state=>state.get);
 
-    useFetch(getUser);
-    useFetch(getContentType);
-    useFetch(getProduct);
-    useFetch(getSegment);
+    useFetch({
+        fetchFunction: getUser,
+        dep: [],
+    });
+    useFetch({
+        fetchFunction: getContentType,
+        dep: [],
+    });
+    useFetch({
+        fetchFunction: getProduct,
+        dep: [],
+    });
+    useFetch({
+        fetchFunction: getSegment,
+        dep: [],
+    });
 
     const postLoading = useLoading((state) => state.postLoading);
     const postLoadingSet = useLoading((state) => state.postLoadingSet);

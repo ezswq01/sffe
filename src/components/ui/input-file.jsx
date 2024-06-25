@@ -13,7 +13,7 @@ export const InputFile = ({ placeholder = "Click to upload file", defaultValue =
     return (
         <div className="flex flex-col gap-3 overflow-hidden w-full">
             <label
-                className={`flex h-9 items-center w-fit max-w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:cursor-pointer file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring ${
+                className={`flex h-9 items-center w-fit max-w-[250px] rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:cursor-pointer file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring ${
                     props.disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"
                 }`}>
                 <input

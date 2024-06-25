@@ -1,4 +1,5 @@
 import {clsx} from "clsx";
+import Cookies from "js-cookie";
 import {twMerge} from "tailwind-merge";
 
 export function cn(...inputs) {
@@ -17,4 +18,16 @@ export function toSelect(options, value = "id", label = "name") {
         value: option[value],
         label: option[label]
     }));
+}
+
+export function apiDomain() {
+    return import.meta.env.VITE_BE_URL;
+}
+
+export function serverDomain() {
+    return import.meta.env.VITE_BASE_URL;
+}
+
+export function token() {
+    return JSON.parse(Cookies.get("user")).token;
 }

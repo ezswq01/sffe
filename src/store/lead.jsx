@@ -6,7 +6,9 @@ import toast from "react-hot-toast";
 export const useLead = create((set, get) => ({
     data: false,
     set: (data) => set({data}),
-    get: async () => {
+    get: async ({
+        cancelToken = null
+    }) => {
         try {
             set({data: false});
             const dummy = await new Promise((resolve) => setTimeout(() => resolve(dummyLeadStatusWithLeads), 1000));
@@ -17,7 +19,10 @@ export const useLead = create((set, get) => ({
         }
     },
     detail: false,
-    show: async (id) => {
+    show: async ({
+        id,
+        cancelToken = null
+    }) => {
         set({detail: false});
         try {
             const res = await new Promise((resolve) => setTimeout(() => resolve(dummyShowLead), 1000));
@@ -27,7 +32,9 @@ export const useLead = create((set, get) => ({
             set({detail: false});
         }
     },
-    store: async (data) => {
+    store: async ({
+        data
+    }) => {
         try {
             await new Promise((resolve) => setTimeout(() => resolve(dummyShowLead), 1000));
             toast.success("Lead created successfully.");
@@ -40,7 +47,9 @@ export const useLead = create((set, get) => ({
     },
 
     // form
-    storeAssignUser: async (data) => {
+    storeAssignUser: async ({
+        data
+    }) => {
         try {
             await new Promise((resolve) => setTimeout(() => resolve(dummyLeadStatusWithLeads), 1000));
             toast.success("User assigned successfully.");
@@ -51,7 +60,10 @@ export const useLead = create((set, get) => ({
             return false;
         }
     },
-    updateLead: async (id, data) => {
+    updateLead: async ({
+        data,
+        id
+    }) => {
         try {
             await new Promise((resolve) => setTimeout(() => resolve(dummyShowLead), 1000));
             toast.success("Lead updated successfully.");
@@ -62,7 +74,10 @@ export const useLead = create((set, get) => ({
             return false;
         }
     },
-    moveStatus: async (id, data) => {
+    moveStatus: async ({
+        data,
+        id
+    }) => {
         try {
             await new Promise((resolve) => setTimeout(() => resolve(dummyShowLead), 1000));
             toast.success("Lead moved successfully.");

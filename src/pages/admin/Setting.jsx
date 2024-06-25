@@ -10,21 +10,36 @@ import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/compo
 import {Button} from "@/components/ui/button";
 import {useNavigate} from "react-router-dom";
 import {useSetting} from "@/store/setting";
-import {useFetch} from "@/hooks/useFetch";
+import {useInitFunction, useFetch} from "@/hooks/useFetch";
 import {useLoading} from "@/store/global";
 import {InputFile} from "@/components/ui/input-file";
 
 export function Setting(item) {
     const [inputData, setInputData] = useState({});
     const navigate = useNavigate();
-    const breadcrumb = useBreadcrumb((state) => state.leadCreate);
+    const breadcrumb = useBreadcrumb((state) => state.setting);
     const setting = useSetting((state) => state.data);
     const getSetting = useSetting((state) => state.get);
     const postLoading = useLoading((state) => state.postLoading);
     const postLoadingSet = useLoading((state) => state.postLoadingSet);
     const postLoadingUnset = useLoading((state) => state.postLoadingUnset);
     const update = useSetting((state) => state.update);
-    useFetch(getSetting);
+
+    useFetch({
+        fetchFunction: getSetting,
+        dep: [],
+        additionalParams: {}
+    });
+
+    useInitFunction({
+        f: () => {
+            setInputData({
+                app_name: setting.app_name,
+                app_logo: setting.app_logo
+            });
+        },
+        dep: []
+    })
 
     const handleChange = (e) => {
         setInputData({
@@ -35,7 +50,7 @@ export function Setting(item) {
 
     const handleSubmit = async () => {
         postLoadingSet();
-        await update(setting.id, inputData);
+        await update(inputData);
         postLoadingUnset();
     };
 
@@ -67,16 +82,17 @@ export function Setting(item) {
                             />
                         </div>
                         <div className="grid gap-4 mx-1">
-                            <Label htmlFor="app_image">App Image</Label>
+                            <Label htmlFor="app_logo">App Image</Label>
                             <InputFile
-                                id="app_image"
-                                name="app_image"
+                                id="app_logo"
+                                name="app_logo"
                                 placeholder="Click to upload file"
                                 required
+                                defaultValue={setting.app_logo || null}
                                 onChange={(e) => {
                                     setInputData({
                                         ...inputData,
-                                        app_image: e.target.files[0]
+                                        app_logo: e.target.files[0]
                                     });
                                 }}
                             />

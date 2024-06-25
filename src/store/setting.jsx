@@ -1,28 +1,58 @@
-import { dummySetting } from "@/const/data";
 import { create } from "zustand";
 import { apiError } from "./global";
+import { apiDomain, token } from "@/lib/utils";
 import toast from "react-hot-toast";
+import axios from "axios";
 
 export const useSetting = create((set, get) => ({
     data: false,
-    get: async () => {
+    get: async ({
+        cancelToken = null
+    }) => {
+        set({
+            data: false
+        });
         try {
-            const dummy = await new Promise((resolve) => setTimeout(() => resolve(dummySetting), 1000));
-            set({data: dummy});
+            const res = await axios({
+                method: "get",
+                url: `${apiDomain()}/settings`,
+                cancelToken: cancelToken,
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "Authorization": "Bearer " + token()
+                }
+            });
+            set({
+                data: res.data.data
+            });
         } catch (error) {
             apiError(error);
-            set({data: false});
+            set({
+                data: false
+            });
         }
     },
-    update: async (id, data) => {
+    update: async (data) => {
         try {
-            await new Promise((resolve) => setTimeout(() => resolve(dummySetting), 1000));
-            toast.success("Lead created successfully.");
-            await get().get();
+            await axios({
+                method: "post",
+                url: `${apiDomain()}/settings`,
+                data: data,
+                headers: {
+                    "Content-Type": "multipart/form-data",
+                    "Accept": "application/json",
+                    "Authorization": "Bearer " + token()
+                }
+            });
+            toast.success("Setting updated successfully.");
+            await get().get({
+                cancelToken: null
+            });
             return true;
         } catch (error) {
             apiError(error);
             return false;
         }
-    },
+    }
 }));

@@ -3,7 +3,9 @@ import {create} from "zustand";
 
 export const useContentType = create((set) => ({
     data: false,
-    get: async () => {
+    get: async ({
+        cancelToken = null
+    }) => {
         const dummy = await new Promise((resolve) => setTimeout(() => resolve(dummyContentType), 1000));
         set({data: dummy});
     },

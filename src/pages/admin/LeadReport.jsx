@@ -16,8 +16,16 @@ export const LeadReport = () => {
     const leadReport = useLeadReport((state) => state.data);
     const getProducts = useProduct((state) => state.get);
     const getLeadReport = useLeadReport((state) => state.get);
-    useFetch(getProducts);
-    useFetch(getLeadReport);
+    useFetch({
+        fetchFunction: getProducts,
+        dep: [],
+        additionalParams: {}
+    });
+    useFetch({
+        fetchFunction: getLeadReport,
+        dep: [],
+        additionalParams: {}
+    });
     if (!products || !leadReport) return <Loader className="w-3 h-3 animate-spin" />;
     return (
         <Fragment>

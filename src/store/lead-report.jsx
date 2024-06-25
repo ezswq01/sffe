@@ -4,7 +4,9 @@ import { apiError } from "./global";
 
 export const useLeadReport = create((set, get) => ({
     data: false,
-    get: async () => {
+    get: async ({
+        cancelToken = null
+    }) => {
         try {
             set({data: false})
             const dummy = await new Promise((resolve) => setTimeout(() => resolve(dummyLead), 1000));

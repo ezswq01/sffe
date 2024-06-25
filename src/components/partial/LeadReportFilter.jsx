@@ -54,10 +54,26 @@ export const LeadReportFilter = ({date, setDate}) => {
     const segment = useSegment(state=>state.data);
     const getSegment = useSegment(state=>state.get);
 
-    useFetch(getUser);
-    useFetch(getContentType);
-    useFetch(getProduct);
-    useFetch(getSegment);
+    useFetch({
+        fetchFunction: getUser,
+        dep: [],
+        additionalParams: {}
+    });
+    useFetch({
+        fetchFunction: getContentType,
+        dep: [],
+        additionalParams: {}
+    });
+    useFetch({
+        fetchFunction: getProduct,
+        dep: [],
+        additionalParams: {}
+    });
+    useFetch({
+        fetchFunction: getSegment,
+        dep: [],
+        additionalParams: {}
+    });
 
     if (!user || !contentType || !product || !segment) return <Loader className="w-3 h-3 animate-spin" />;
 
