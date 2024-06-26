@@ -19,6 +19,7 @@ import { LeadShow } from "./pages/admin/LeadShow";
 import { LeadReport } from "./pages/admin/LeadReport";
 import { LeadCreate } from "./pages/admin/LeadCreate";
 import { Setting } from "./pages/admin/Setting";
+import { Calculator } from "./pages/admin/Calculator";
 
 const router = createBrowserRouter([
     {
@@ -66,6 +67,15 @@ const router = createBrowserRouter([
                                     {
                                         path: "",
                                         element: <LeadReport />
+                                    }
+                                ]
+                            },
+                            {
+                                path: "calculator",
+                                children: [
+                                    {
+                                        path: "",
+                                        element: <Calculator />
                                     }
                                 ]
                             },

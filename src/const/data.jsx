@@ -1,4 +1,4 @@
-import {Coins, File, Home, Wrench} from "lucide-react";
+import {Calculator, Coins, File, Home, Wrench} from "lucide-react";
 
 export const menu = [
     {
@@ -17,6 +17,12 @@ export const menu = [
         title: "Report",
         link: "/admin/lead-report",
         icon: <File className="h-4 w-4" />,
+        permission: ["admin"]
+    },
+    {
+        title: "Calculator",
+        link: "/admin/calculator",
+        icon: <Calculator className="h-4 w-4" />,
         permission: ["admin"]
     },
     {

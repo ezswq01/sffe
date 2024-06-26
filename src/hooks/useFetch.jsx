@@ -18,7 +18,7 @@ export const useFetch = ({
     }, [...dep]);
 };
 
-export const useInitFunction = ({
+export const useF = ({
     f,
     dep = []
 }) => {

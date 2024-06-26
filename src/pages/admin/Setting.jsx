@@ -1,22 +1,19 @@
-import ReactQuill from "react-quill";
 
-import {Label} from "@/components/ui/label";
-import {Input} from "@/components/ui/input";
-import {Fragment, useState} from "react";
-import {Loader} from "lucide-react";
-import {useBreadcrumb} from "@/store/breadcrumb";
-import {BreadcrumbIo} from "@/components/ui/breadcrumb-io";
-import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/components/ui/card";
-import {Button} from "@/components/ui/button";
-import {useNavigate} from "react-router-dom";
-import {useSetting} from "@/store/setting";
-import {useInitFunction, useFetch} from "@/hooks/useFetch";
-import {useLoading} from "@/store/global";
-import {InputFile} from "@/components/ui/input-file";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Fragment, useState } from "react";
+import { Loader } from "lucide-react";
+import { useBreadcrumb } from "@/store/breadcrumb";
+import { BreadcrumbIo } from "@/components/ui/breadcrumb-io";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { useSetting } from "@/store/setting";
+import { useF, useFetch } from "@/hooks/useFetch";
+import { useLoading } from "@/store/global";
+import { InputFile } from "@/components/ui/input-file";
 
 export function Setting(item) {
     const [inputData, setInputData] = useState({});
-    const navigate = useNavigate();
     const breadcrumb = useBreadcrumb((state) => state.setting);
     const setting = useSetting((state) => state.data);
     const getSetting = useSetting((state) => state.get);
@@ -31,14 +28,14 @@ export function Setting(item) {
         additionalParams: {}
     });
 
-    useInitFunction({
+    useF({
         f: () => {
             setInputData({
                 app_name: setting.app_name,
                 app_logo: setting.app_logo
             });
         },
-        dep: []
+        dep: [setting]
     })
 
     const handleChange = (e) => {

@@ -9,9 +9,6 @@ export const useSetting = create((set, get) => ({
     get: async ({
         cancelToken = null
     }) => {
-        set({
-            data: false
-        });
         try {
             const res = await axios({
                 method: "get",
