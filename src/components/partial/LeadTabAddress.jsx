@@ -37,35 +37,35 @@ export const LeadTabAddress = () => {
         <div className="p-6 border mt-6 rounded-lg">
             <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md font-bold">Company Name</h4>
+                    <h4 className="text-md ">Company Name</h4>
                     <Input placeholder="Enter your company name here" />
                 </div>
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md font-bold">Job Title</h4>
+                    <h4 className="text-md ">Job Title</h4>
                     <Input placeholder="Enter your job title here" />
                 </div>
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md font-bold">City</h4>
+                    <h4 className="text-md ">City</h4>
                     <Input placeholder="Enter your city here" />
                 </div>
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md font-bold">State</h4>
+                    <h4 className="text-md ">State</h4>
                     <Input placeholder="Enter your state here" />
                 </div>
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md font-bold">Zip Code</h4>
+                    <h4 className="text-md ">Zip Code</h4>
                     <Input placeholder="Enter your zip code here" />
                 </div>
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md font-bold">Country</h4>
+                    <h4 className="text-md ">Country</h4>
                     <Input placeholder="Enter your country here" />
                 </div>
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md font-bold">Website</h4>
+                    <h4 className="text-md ">Website</h4>
                     <Input placeholder="Enter your website here" />
                 </div>
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md font-bold">Street</h4>
+                    <h4 className="text-md ">Street</h4>
                     <Textarea placeholder="Enter your street here" />
                 </div>
             </div>

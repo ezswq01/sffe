@@ -95,12 +95,18 @@ export function AddUserForm() {
     const storeAssignUser = useLead((state) => state.storeAssignUser);
     const close = useModal((state) => state.close);
 
-    useFetch(getUser);
+    useFetch({
+        fetchFunction: getUser,
+        dep: []
+    });
+    
     if (!user) return <Loader className="animate-spin w-4 h-4" />;
 
     const handleSubmit = async () => {
         postLoadingSet();
-        const res = await storeAssignUser(data);
+        const res = await storeAssignUser({
+            data: data
+        });
         postLoadingUnset();
         if (res) close();
     };

@@ -1,13 +1,13 @@
-import {Loader, Plus} from "lucide-react";
-import {Textarea} from "../ui/textarea";
-import {Button} from "../ui/button";
-import {useLoading} from "@/store/global";
-import {useLead} from "@/store/lead";
-import {useState} from "react";
-import {useParams} from "react-router-dom";
-import {Separator} from "../ui/separator";
-import {Input} from "../ui/input";
+import { Loader, Plus } from "lucide-react";
+import { Textarea } from "../ui/textarea";
+import { Button } from "../ui/button";
+import { useLoading } from "@/store/global";
+import { useLead } from "@/store/lead";
+import { useState } from "react";
+import { useParams } from "react-router-dom";
+import { Separator } from "../ui/separator";
 import { InputFile } from "../ui/input-file";
+import ReactQuill from "react-quill";
 
 export const LeadTabLead = () => {
     const postLoading = useLoading((state) => state.postLoading);
@@ -32,16 +32,21 @@ export const LeadTabLead = () => {
     return (
         <div className="p-6 border mt-6 rounded-lg">
             <div className="flex flex-col gap-5">
-                <h4 className="text-md font-bold">Description</h4>
-                <Textarea
+                <h4 className="text-md ">Description</h4>
+                <ReactQuill
+                    theme="snow"
                     value={data.description}
-                    onChange={(e) => setData({...data, description: e.target.value})}
-                    placeholder="Enter your description here"
+                    onChange={(value) => {
+                        setData({
+                            ...data,
+                            description: value
+                        });
+                    }}
                 />
             </div>
             <Separator className="my-4" />
             <div className="flex flex-col gap-5">
-                <h4 className="text-md font-bold">File Attachments</h4>
+                <h4 className="text-md ">File Attachments</h4>
                 <div className="text-sm text-muted-foreground flex gap-1">No file uploaded yet</div>
                 <div className="flex">
                     <InputFile
@@ -60,7 +65,7 @@ export const LeadTabLead = () => {
             </div>
             <Separator className="my-4" />
             <div className="flex flex-col gap-5">
-                <h4 className="text-md font-bold">Comments</h4>
+                <h4 className="text-md ">Comments</h4>
                 <Textarea placeholder="Enter your comments here" />
             </div>
             <Separator className="my-4" />

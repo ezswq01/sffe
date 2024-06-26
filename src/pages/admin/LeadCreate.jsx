@@ -1,24 +1,20 @@
-import ReactQuill from "react-quill";
 
-import {Label} from "@/components/ui/label";
-import {Input} from "@/components/ui/input";
-import {Fragment, useState} from "react";
-import {useUser} from "@/store/user";
-import {useFetch} from "@/hooks/useFetch";
-import {Loader} from "lucide-react";
-import {toSelect} from "@/lib/utils";
-import {useBreadcrumb} from "@/store/breadcrumb";
-import {BreadcrumbIo} from "@/components/ui/breadcrumb-io";
-import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/components/ui/card";
-import {CustomSelect} from "@/components/ui/custom-select";
-import {Switch} from "@/components/ui/switch";
-import {Separator} from "@/components/ui/separator";
-import {CalendarIo} from "@/components/ui/calendar-io";
-import {useContentType} from "@/store/content-type";
-import {Button} from "@/components/ui/button";
-import {useLoading} from "@/store/global";
-import {useLead} from "@/store/lead";
-import {useNavigate} from "react-router-dom";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Fragment, useState } from "react";
+import { useUser } from "@/store/user";
+import { useFetch } from "@/hooks/useFetch";
+import { Loader } from "lucide-react";
+import { toSelect } from "@/lib/utils";
+import { useBreadcrumb } from "@/store/breadcrumb";
+import { BreadcrumbIo } from "@/components/ui/breadcrumb-io";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { CustomSelect } from "@/components/ui/custom-select";
+import { useContentType } from "@/store/content-type";
+import { Button } from "@/components/ui/button";
+import { useLoading } from "@/store/global";
+import { useLead } from "@/store/lead";
+import { useNavigate } from "react-router-dom";
 import { useProduct } from "@/store/product";
 import { useSegment } from "@/store/segment";
 
@@ -150,17 +146,6 @@ export function LeadCreate(item) {
                             />
                         </div>
                         <div className="grid gap-4 mx-1">
-                            <Label htmlFor="service_price">Service Price (Rp)</Label>
-                            <Input
-                                id="service_price"
-                                name="service_price"
-                                type="number"
-                                placeholder="Enter Service Price"
-                                value={inputData.service_price || ""}
-                                onChange={handleChange}
-                            />
-                        </div>
-                        <div className="grid gap-4 mx-1">
                             <Label htmlFor="">Assigned Users</Label>
                             <CustomSelect
                                 options={toSelect(user)}
@@ -175,192 +160,6 @@ export function LeadCreate(item) {
                                         assigned_user: value
                                     });
                                 }}
-                            />
-                        </div>
-                    </div>
-                </CardContent>
-            </Card>
-            <Card>
-                <CardHeader>
-                    <CardTitle>Details</CardTitle>
-                    <CardDescription>* Required</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <ReactQuill
-                        theme="snow"
-                        value={inputData.detail_text}
-                        onChange={(value) => {
-                            setInputData({
-                                ...inputData,
-                                detail_text: value
-                            });
-                        }}
-                    />
-                </CardContent>
-            </Card>
-            <Card>
-                <CardHeader>
-                    <CardTitle>More Details</CardTitle>
-                    <CardDescription>* Required</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <div className="grid gap-5">
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="total_budget">Total Budget</Label>
-                            <Input
-                                id="total_budget"
-                                name="total_budget"
-                                type="number"
-                                placeholder="Enter total budget"
-                                value={inputData.total_budget || ""}
-                                onChange={handleChange}
-                            />
-                        </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="target_date">Target Date</Label>
-                            <CalendarIo
-                                selected={inputData.target_date}
-                                onSelect={(date) => {
-                                    setInputData({
-                                        ...inputData,
-                                        target_date: date
-                                    });
-                                }}
-                            />
-                        </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="">Content Type</Label>
-                            <CustomSelect
-                                options={toSelect(contentType)}
-                                value={inputData.content_type}
-                                isClearable
-                                placeholder="Select content type"
-                                menuPlacement="auto"
-                                onChange={(value) => {
-                                    setInputData({
-                                        ...inputData,
-                                        content_type: value
-                                    });
-                                }}
-                            />
-                        </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="">Product</Label>
-                            <CustomSelect
-                                options={toSelect(product)}
-                                value={inputData.product_id}
-                                isClearable
-                                placeholder="Select product"
-                                menuPlacement="auto"
-                                onChange={(value) => {
-                                    setInputData({
-                                        ...inputData,
-                                        product_id: value
-                                    });
-                                }}
-                            />
-                        </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="">Segment</Label>
-                            <CustomSelect
-                                options={toSelect(segment)}
-                                value={inputData.product_id}
-                                isClearable
-                                placeholder="Select segment"
-                                menuPlacement="auto"
-                                onChange={(value) => {
-                                    setInputData({
-                                        ...inputData,
-                                        segment_id: value
-                                    });
-                                }}
-                            />
-                        </div>
-                    </div>
-                </CardContent>
-            </Card>
-            <Card>
-                <CardHeader>
-                    <CardTitle>Address & Organisation Details</CardTitle>
-                    <CardDescription>* Required</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <div className="grid gap-5">
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="company_name">Company Name</Label>
-                            <Input
-                                id="company_name"
-                                name="company_name"
-                                type="text"
-                                placeholder="Enter company name"
-                                value={inputData.company_name || ""}
-                                onChange={handleChange}
-                            />
-                        </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="street">Street</Label>
-                            <Input
-                                id="street"
-                                name="street"
-                                type="text"
-                                placeholder="Enter street"
-                                value={inputData.street || ""}
-                                onChange={handleChange}
-                            />
-                        </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="city">City</Label>
-                            <Input
-                                id="city"
-                                name="city"
-                                type="text"
-                                placeholder="Enter city"
-                                value={inputData.city || ""}
-                                onChange={handleChange}
-                            />
-                        </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="state">State</Label>
-                            <Input
-                                id="state"
-                                name="state"
-                                type="text"
-                                placeholder="Enter state"
-                                value={inputData.state || ""}
-                                onChange={handleChange}
-                            />
-                        </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="zip_code">Zip Code</Label>
-                            <Input
-                                id="zip_code"
-                                name="zip_code"
-                                type="text"
-                                placeholder="Enter zip code"
-                                value={inputData.zip_code || ""}
-                                onChange={handleChange}
-                            />
-                        </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="country">Country</Label>
-                            <Input
-                                id="country"
-                                name="country"
-                                type="text"
-                                placeholder="Enter country"
-                                value={inputData.country || ""}
-                                onChange={handleChange}
-                            />
-                        </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="website">Website</Label>
-                            <Input
-                                id="website"
-                                name="website"
-                                type="text"
-                                placeholder="Enter website"
-                                value={inputData.website || ""}
-                                onChange={handleChange}
                             />
                         </div>
                     </div>

@@ -32,15 +32,15 @@ export const LeadTabPIC = () => {
         <div className="p-6 border mt-6 rounded-lg">
             <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md font-bold">Name</h4>
+                    <h4 className="text-md ">Name</h4>
                     <Input placeholder="Enter your pic name here" />
                 </div>
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md font-bold">Contact</h4>
+                    <h4 className="text-md ">Contact</h4>
                     <Input placeholder="Enter your pic contact here" />
                 </div>
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md font-bold">Job Position</h4>
+                    <h4 className="text-md ">Job Position</h4>
                     <Input placeholder="Enter your job position here" />
                 </div>
             </div>

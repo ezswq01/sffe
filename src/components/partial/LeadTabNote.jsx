@@ -29,7 +29,7 @@ export const LeadTabNote = () => {
         <div className="p-6 border mt-6 rounded-lg">
             <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md font-bold">Note</h4>
+                    <h4 className="text-md ">Note</h4>
                     <Textarea placeholder="Enter your note here" />
                 </div>
             </div>
