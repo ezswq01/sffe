@@ -30,21 +30,17 @@ export const LeadTabPIC = () => {
 
     return (
         <div className="p-6 border mt-6 rounded-lg">
-            <div className="flex flex-col gap-1">
-                <h5 className="text-2xl font-bold">Mobile Development</h5>
-            </div>
-            <Separator className="my-4" />
             <div className="flex flex-col gap-6">
-                <div className="flex flex-col gap-1">
-                    <h4 className="text-md font-medium">Name</h4>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md font-bold">Name</h4>
                     <Input placeholder="Enter your pic name here" />
                 </div>
-                <div className="flex flex-col gap-1">
-                    <h4 className="text-md font-medium">Contact</h4>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md font-bold">Contact</h4>
                     <Input placeholder="Enter your pic contact here" />
                 </div>
-                <div className="flex flex-col gap-1">
-                    <h4 className="text-md font-medium">Job Position</h4>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md font-bold">Job Position</h4>
                     <Input placeholder="Enter your job position here" />
                 </div>
             </div>

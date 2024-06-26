@@ -32,10 +32,6 @@ export const LeadTabLead = () => {
     return (
         <div className="p-6 border mt-6 rounded-lg">
             <div className="flex flex-col gap-5">
-                <h5 className="text-2xl font-bold">Mobile Development</h5>
-            </div>
-            <Separator className="my-4" />
-            <div className="flex flex-col gap-5">
                 <h4 className="text-md font-bold">Description</h4>
                 <Textarea
                     value={data.description}

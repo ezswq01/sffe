@@ -35,41 +35,37 @@ export const LeadTabAddress = () => {
 
     return (
         <div className="p-6 border mt-6 rounded-lg">
-            <div className="flex flex-col gap-1">
-                <h5 className="text-2xl font-bold">Mobile Development</h5>
-            </div>
-            <Separator className="my-4" />
             <div className="flex flex-col gap-6">
-                <div className="flex flex-col gap-1">
-                    <h4 className="text-md font-medium">Company Name</h4>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md font-bold">Company Name</h4>
                     <Input placeholder="Enter your company name here" />
                 </div>
-                <div className="flex flex-col gap-1">
-                    <h4 className="text-md font-medium">Job Title</h4>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md font-bold">Job Title</h4>
                     <Input placeholder="Enter your job title here" />
                 </div>
-                <div className="flex flex-col gap-1">
-                    <h4 className="text-md font-medium">City</h4>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md font-bold">City</h4>
                     <Input placeholder="Enter your city here" />
                 </div>
-                <div className="flex flex-col gap-1">
-                    <h4 className="text-md font-medium">State</h4>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md font-bold">State</h4>
                     <Input placeholder="Enter your state here" />
                 </div>
-                <div className="flex flex-col gap-1">
-                    <h4 className="text-md font-medium">Zip Code</h4>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md font-bold">Zip Code</h4>
                     <Input placeholder="Enter your zip code here" />
                 </div>
-                <div className="flex flex-col gap-1">
-                    <h4 className="text-md font-medium">Country</h4>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md font-bold">Country</h4>
                     <Input placeholder="Enter your country here" />
                 </div>
-                <div className="flex flex-col gap-1">
-                    <h4 className="text-md font-medium">Website</h4>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md font-bold">Website</h4>
                     <Input placeholder="Enter your website here" />
                 </div>
-                <div className="flex flex-col gap-1">
-                    <h4 className="text-md font-medium">Street</h4>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md font-bold">Street</h4>
                     <Textarea placeholder="Enter your street here" />
                 </div>
             </div>

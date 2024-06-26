@@ -12,6 +12,7 @@ import { useFetch } from "@/hooks/useFetch";
 import { Loader } from "lucide-react";
 import { LeadTabAddress } from "@/components/partial/LeadTabAddress";
 import { LeadTabPIC } from "@/components/partial/LeadTabPIC";
+import { LeadTabNote } from "@/components/partial/LeadTabNote";
 
 export const LeadShow = () => {
     const breadcrumb = useBreadcrumb((state) => state.leadShow);
@@ -64,6 +65,9 @@ export const LeadShow = () => {
                         </TabsContent>
                         <TabsContent value="pic">
                             <LeadTabPIC />
+                        </TabsContent>
+                        <TabsContent value="myNotes">
+                            <LeadTabNote />
                         </TabsContent>
                     </Tabs>
                 </div>
