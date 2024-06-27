@@ -1,3 +1,4 @@
+import { settingEnv } from "@/lib/utils";
 import {Calculator, Coins, File, Home, Wrench} from "lucide-react";
 
 export const menu = [
@@ -34,7 +35,7 @@ export const menu = [
         link: "/admin/setting",
         icon: <Wrench className="h-4 w-4" />,
         permission: ["admin"],
-        isShow: false
+        isShow: settingEnv()
     }
 ];
 

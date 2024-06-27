@@ -31,3 +31,7 @@ export function serverDomain() {
 export function token() {
     return JSON.parse(Cookies.get("user")).token;
 }
+
+export function settingEnv() {
+    return import.meta.env.VITE_SETTING_SHOW == "true";
+}
