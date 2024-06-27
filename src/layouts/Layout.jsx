@@ -60,7 +60,7 @@ export function LayoutWithNavbar() {
                         </SheetContent>
                     </Sheet>
                     <img 
-                        src={setting.app_logo}
+                        src={setting?.app_logo || ""}
                         className="h-[35px] ml-auto" 
                     />
                 </div>
