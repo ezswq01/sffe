@@ -1,6 +1,6 @@
 import { dashboardBar } from "@/const/data";
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Bar, BarChart, CartesianGrid, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useModal } from "@/store/modal";
 
 export function DashboardBarChart({ data }) {
@@ -55,7 +55,15 @@ export function DashboardBarChart({ data }) {
                             dataKey="total"
                             radius={[4, 4, 0, 0]}
                             fill="url(#barColor)"
-                        />
+                        >
+                            <LabelList 
+                                dataKey="total" 
+                                position="center" 
+                                style={{
+                                    fill: "#fff",
+                                }}
+                            />
+                        </Bar>
                         <Tooltip
                             cursor={{ fill: "rgba(0, 0, 0, 0.1)" }}
                             content={({ active, payload }) => {
