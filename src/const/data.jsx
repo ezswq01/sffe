@@ -5,31 +5,36 @@ export const menu = [
         title: "Dashboard",
         link: "/admin/dashboard",
         icon: <Home className="h-4 w-4" />,
-        permission: ["admin"]
+        permission: ["admin"],
+        isShow: true
     },
     {
         title: "Lead's List",
         link: "/admin/lead",
         icon: <Coins className="h-4 w-4" />,
-        permission: ["admin"]
+        permission: ["admin"],
+        isShow: true
     },
     {
         title: "Report",
         link: "/admin/lead-report",
         icon: <File className="h-4 w-4" />,
-        permission: ["admin"]
+        permission: ["admin"],
+        isShow: true
     },
     {
         title: "Calculator",
         link: "/admin/calculator",
         icon: <Calculator className="h-4 w-4" />,
-        permission: ["admin"]
+        permission: ["admin"],
+        isShow: true
     },
     {
         title: "Setting",
         link: "/admin/setting",
         icon: <Wrench className="h-4 w-4" />,
-        permission: ["admin"]
+        permission: ["admin"],
+        isShow: false
     }
 ];
 

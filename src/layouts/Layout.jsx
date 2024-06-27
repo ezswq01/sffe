@@ -20,7 +20,8 @@ export function LayoutWithNavbar() {
                             className={cx(
                                 "text-muted-foreground hover:text-foreground",
                                 "whitespace-nowrap",
-                                "lg:flex hidden gap-2 items-center",
+                                "gap-2 items-center",
+                                item.isShow ? "lg:flex hidden" : "hidden"
                             )}
                         >
                             <span>{item.icon}</span>
@@ -48,6 +49,7 @@ export function LayoutWithNavbar() {
                                             "text-muted-foreground hover:text-foreground",
                                             "whitespace-nowrap",
                                             "flex gap-2 items-center",
+                                            item.isShow ? "flex" : "hidden"
                                         )}
                                     >
                                         <span>{item.icon}</span>
