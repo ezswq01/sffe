@@ -1,18 +1,16 @@
-import {Plus} from "lucide-react";
-import {useLead} from "@/store/lead";
-import {cx} from "class-variance-authority";
-import {Fragment} from "react";
-import {Button} from "../ui/button";
-import {SortableItem} from "@/components/ui/dnd-kit";
-import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
-import {KanbanCard} from "./KanbanCard";
-import {useNavigate} from "react-router-dom";
+import { Plus } from "lucide-react";
+import { cx } from "class-variance-authority";
+import { Fragment } from "react";
+import { Button } from "../ui/button";
+import { SortableItem } from "@/components/ui/dnd-kit";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { KanbanCard } from "./KanbanCard";
+import { useDataStore } from "@/store/data";
+import { useNavigate } from "react-router-dom";
 
 import {
     SortableContext,
-    arrayMove,
-    horizontalListSortingStrategy,
-    sortableKeyboardCoordinates,
+    arrayMove, sortableKeyboardCoordinates,
     verticalListSortingStrategy
 } from "@dnd-kit/sortable";
 
@@ -26,8 +24,6 @@ import {
 } from "@dnd-kit/core";
 
 export const LeadKanban = () => {
-    const data = useLead((state) => state.data);
-    const setData = useLead((state) => state.set);
     const navigate = useNavigate();
 
     // kanban
@@ -41,6 +37,12 @@ export const LeadKanban = () => {
             coordinateGetter: sortableKeyboardCoordinates
         })
     );
+
+    // data
+    const {
+        lead: data,
+        setLead: setData
+    } = useDataStore();
 
     return (
         <Fragment>
@@ -58,73 +60,73 @@ export const LeadKanban = () => {
                 </Button>
             </div>
             <div className="w-full overflow-x-auto pb-4">
-                    <div className="flex items-start gap-5">
-                        {data.map((item) => (
-                            <div id={item.id} key={item.id} className="h-full">
-                                <Card
-                                    className={cx(
-                                        "min-w-[200px] md:min-w-[275px] lg:min-w-[350px]",
-                                        "max-w-[200px] md:max-w-[275px] lg:max-w-[350px]"
-                                    )}
-                                >
-                                    <CardHeader>
-                                        <CardTitle>
-                                            <div className="flex items-center justify-between gap-4 h-[30px]">
-                                                <div className="text-lg">{item.name}</div>
-                                            </div>
-                                        </CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <DndContext
-                                            sensors={sensors}
-                                            collisionDetection={closestCenter}
-                                            onDragOver={(e) => {
-                                                const getIndex = (id) => {
-                                                    return item.leads.findIndex(
-                                                        (lead) => lead.id == id
-                                                    );
-                                                };
-                                                const {active, over} = e;
-                                                if (!over) return;
-                                                if (active.id === over.id) return;
-                                                const oldPosition = getIndex(active.id);
-                                                const newPosition = getIndex(over.id);
-                                                const statusId = item.id;
-                                                setData(
-                                                    data.map((status) => {
-                                                        if (status.id == statusId) {
-                                                            return {
-                                                                ...status,
-                                                                leads: arrayMove(
-                                                                    status.leads,
-                                                                    oldPosition,
-                                                                    newPosition
-                                                                )
-                                                            };
-                                                        }
-                                                        return status;
-                                                    })
+                <div className="flex items-start gap-5">
+                    {data.map((item) => (
+                        <div id={item.id} key={item.id} className="h-full">
+                            <Card
+                                className={cx(
+                                    "min-w-[200px] md:min-w-[275px] lg:min-w-[350px]",
+                                    "max-w-[200px] md:max-w-[275px] lg:max-w-[350px]"
+                                )}
+                            >
+                                <CardHeader>
+                                    <CardTitle>
+                                        <div className="flex items-center justify-between gap-4 h-[30px]">
+                                            <div className="text-lg">{item.name}</div>
+                                        </div>
+                                    </CardTitle>
+                                </CardHeader>
+                                <CardContent>
+                                    <DndContext
+                                        sensors={sensors}
+                                        collisionDetection={closestCenter}
+                                        onDragOver={(e) => {
+                                            const getIndex = (id) => {
+                                                return item.leads.findIndex(
+                                                    (lead) => lead.id == id
                                                 );
-                                            }}
-                                        >
-                                            <div className="grid gap-3">
-                                                <SortableContext
-                                                    items={item.leads}
-                                                    strategy={verticalListSortingStrategy}
-                                                >
-                                                    {item.leads.map((lead) => (
-                                                        <SortableItem id={lead.id} key={lead.id} className="h-full">
-                                                            <KanbanCard lead={lead} />
-                                                        </SortableItem>
-                                                    ))}
-                                                </SortableContext>
-                                            </div>
-                                        </DndContext>
-                                    </CardContent>
-                                </Card>
-                            </div>
-                        ))}
-                    </div>
+                                            };
+                                            const {active, over} = e;
+                                            if (!over) return;
+                                            if (active.id === over.id) return;
+                                            const oldPosition = getIndex(active.id);
+                                            const newPosition = getIndex(over.id);
+                                            const statusId = item.id;
+                                            setData(
+                                                data.map((status) => {
+                                                    if (status.id == statusId) {
+                                                        return {
+                                                            ...status,
+                                                            leads: arrayMove(
+                                                                status.leads,
+                                                                oldPosition,
+                                                                newPosition
+                                                            )
+                                                        };
+                                                    }
+                                                    return status;
+                                                })
+                                            );
+                                        }}
+                                    >
+                                        <div className="grid gap-3">
+                                            <SortableContext
+                                                items={item.leads}
+                                                strategy={verticalListSortingStrategy}
+                                            >
+                                                {item.leads.map((lead) => (
+                                                    <SortableItem id={lead.id} key={lead.id} className="h-full">
+                                                        <KanbanCard lead={lead} />
+                                                    </SortableItem>
+                                                ))}
+                                            </SortableContext>
+                                        </div>
+                                    </DndContext>
+                                </CardContent>
+                            </Card>
+                        </div>
+                    ))}
+                </div>
             </div>
         </Fragment>
     );

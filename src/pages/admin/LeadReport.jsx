@@ -26,7 +26,7 @@ export const LeadReport = () => {
         dep: [],
         additionalParams: {}
     });
-    if (!products || !leadReport) return <Loader className="w-3 h-3 animate-spin" />;
+    if (!products || !leadReport) return <Loader className="w-8 h-8 animate-spin" />;
     return (
         <Fragment>
             <BreadcrumbIo breadcrumbs={breadcrumb} />

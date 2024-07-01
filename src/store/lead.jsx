@@ -2,6 +2,8 @@ import {dummyLeadStatusWithLeads, dummyShowLead} from "@/const/data";
 import {create} from "zustand";
 import {apiError} from "./global";
 import toast from "react-hot-toast";
+import axios from "axios";
+import { useAuth } from "./login";
 
 export const useLead = create((set, get) => ({
     data: false,
@@ -11,8 +13,17 @@ export const useLead = create((set, get) => ({
     }) => {
         try {
             set({data: false});
-            const dummy = await new Promise((resolve) => setTimeout(() => resolve(dummyLeadStatusWithLeads), 1000));
-            set({data: dummy});
+            const dummy = await axios({
+                method: "GET",
+                url: `${import.meta.env.VITE_BASE_URL}/api/leads/search`,
+                cancelToken: cancelToken,
+                headers: {
+                    "Accept": "application/json",
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + useAuth.getState().data.token,
+                }
+            });
+            set({data: dummy.data.data});
         } catch (error) {
             apiError(error);
             set({data: false});

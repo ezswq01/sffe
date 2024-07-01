@@ -2,7 +2,6 @@
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Fragment, useState } from "react";
-import { useUser } from "@/store/user";
 import { useFetch } from "@/hooks/useFetch";
 import { Loader } from "lucide-react";
 import { toSelect } from "@/lib/utils";
@@ -10,48 +9,82 @@ import { useBreadcrumb } from "@/store/breadcrumb";
 import { BreadcrumbIo } from "@/components/ui/breadcrumb-io";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CustomSelect } from "@/components/ui/custom-select";
-import { useContentType } from "@/store/content-type";
 import { Button } from "@/components/ui/button";
 import { useLoading } from "@/store/global";
-import { useLead } from "@/store/lead";
 import { useNavigate } from "react-router-dom";
-import { useProduct } from "@/store/product";
-import { useSegment } from "@/store/segment";
+import { useDataStore } from "@/store/data";
+import { fetchApi } from "@/helpers/h";
+import { Checkbox } from "@/components/ui/checkbox";
 
 export function LeadCreate(item) {
-    const [inputData, setInputData] = useState({});
+
     const navigate = useNavigate();
     const breadcrumb = useBreadcrumb((state) => state.leadCreate);
-    const user = useUser((state) => state.data);
-    const getUser = useUser((state) => state.get);
-    const contentType = useContentType((state) => state.data);
-    const getContentType = useContentType((state) => state.get);
-    const product = useProduct((state) => state.data);
-    const getProduct = useProduct((state) => state.get);
-    const segment = useSegment(state=>state.data);
-    const getSegment = useSegment(state=>state.get);
 
-    useFetch({
-        fetchFunction: getUser,
-        dep: [],
-    });
-    useFetch({
-        fetchFunction: getContentType,
-        dep: [],
-    });
-    useFetch({
-        fetchFunction: getProduct,
-        dep: [],
-    });
-    useFetch({
-        fetchFunction: getSegment,
-        dep: [],
+    const [
+        inputData, 
+        setInputData
+    ] = useState({
+        title: "",
+        first_name: "",
+        last_name: "",
+        email: "",
+        product_id: null,
+        segment_id: null,
+        assigned_user: null,
+        is_published: false
     });
 
-    const postLoading = useLoading((state) => state.postLoading);
-    const postLoadingSet = useLoading((state) => state.postLoadingSet);
-    const postLoadingUnset = useLoading((state) => state.postLoadingUnset);
-    const store = useLead((state) => state.store);
+    const {
+        user,
+        setUser,
+        setLead,
+        setTriggerLead,
+        triggerLead,
+        segment,
+        setSegment,
+        product,
+        setProduct
+    } = useDataStore();
+
+    const {
+        postLoading,
+        postLoadingSet,
+        postLoadingUnset
+    } = useLoading();
+
+    useFetch({
+        method: "GET",
+        url: "/users/list?",
+        condition: !user,
+        f: (d) => {
+            if (!user) {
+                setUser(d);
+            }
+        }
+    });
+
+    useFetch({
+        method: "GET",
+        url: "/segments/list?",
+        condition: !segment,
+        f: (d) => {
+            if (!segment) {
+                setSegment(d);
+            }
+        }
+    });
+
+    useFetch({
+        method: "GET",
+        url: "/products/list?",
+        condition: !product,
+        f: (d) => {
+            if (!product) {
+                setProduct(d);
+            }
+        }
+    });
 
     const handleChange = (e) => {
         setInputData({
@@ -62,12 +95,25 @@ export function LeadCreate(item) {
 
     const handleSubmit = async () => {
         postLoadingSet();
-        const res = await store(inputData);
+        const res = await fetchApi({
+            url: "/leads",
+            method: "POST",
+            data: {
+                ...inputData,
+                lead_status_id: 1
+            }
+        })
         postLoadingUnset();
-        if (res) return navigate("/admin/lead");
+        if (res?.data?.success) {
+            setLead(false);
+            setTriggerLead(!triggerLead);
+            navigate("/admin/lead");
+        };
     };
 
-    if (!user || !contentType || !product || !segment) return <Loader className="w-3 h-3 animate-spin" />;
+    if (
+        !user 
+    ) return <Loader className="w-8 h-8 animate-spin" />;
 
     return (
         <div className="max-w-[768px] mx-auto w-full grid gap-4 md:gap-8">
@@ -81,16 +127,16 @@ export function LeadCreate(item) {
                     <div className="grid gap-5">
                         <div className="grid gap-4 mx-1">
                             <Label
-                                htmlFor="name"
+                                htmlFor="title"
                                 className="required"
                             >
-                                Lead Name
+                                Lead Title
                             </Label>
                             <Input
-                                id="name"
-                                name="name"
-                                placeholder="Enter lead name"
-                                value={inputData.name || ""}
+                                id="title"
+                                name="title"
+                                placeholder="Enter lead title"
+                                value={inputData.title || ""}
                                 onChange={handleChange}
                             />
                         </div>
@@ -125,16 +171,6 @@ export function LeadCreate(item) {
                             />
                         </div>
                         <div className="grid gap-4 mx-1">
-                            <Label htmlFor="telephone">Telephone</Label>
-                            <Input
-                                id="telephone"
-                                name="telephone"
-                                placeholder="Enter telephone"
-                                value={inputData.telephone || ""}
-                                onChange={handleChange}
-                            />
-                        </div>
-                        <div className="grid gap-4 mx-1">
                             <Label htmlFor="email">Email</Label>
                             <Input
                                 id="email"
@@ -146,6 +182,46 @@ export function LeadCreate(item) {
                             />
                         </div>
                         <div className="grid gap-4 mx-1">
+                            <Label htmlFor="">Product</Label>
+                            <CustomSelect
+                                options={toSelect(product)}
+                                isClearable
+                                placeholder="Select product"
+                                menuPlacement="auto"
+                                value={
+                                    product ? toSelect(product)?.find((s) => {
+                                        return s.value == inputData.product_id
+                                    }) : null
+                                }
+                                onChange={(v) => {
+                                    setInputData({
+                                        ...inputData,
+                                        product_id: v.value
+                                    });
+                                }}
+                            />
+                        </div>
+                        <div className="grid gap-4 mx-1">
+                            <Label htmlFor="">Segment</Label>
+                            <CustomSelect
+                                options={toSelect(segment)}
+                                isClearable
+                                placeholder="Select segment"
+                                menuPlacement="auto"
+                                value={
+                                    segment ? toSelect(segment)?.find((s) => {
+                                        return s.value == inputData.segment_id
+                                    }) : null
+                                }
+                                onChange={(v) => {
+                                    setInputData({
+                                        ...inputData,
+                                        segment_id: v.value
+                                    });
+                                }}
+                            />
+                        </div>
+                        <div className="grid gap-4 mx-1">
                             <Label htmlFor="">Assigned Users</Label>
                             <CustomSelect
                                 options={toSelect(user)}
@@ -154,10 +230,22 @@ export function LeadCreate(item) {
                                 isMulti
                                 placeholder="Select user"
                                 menuPlacement="auto"
-                                onChange={(value) => {
+                                onChange={(v) => {
                                     setInputData({
                                         ...inputData,
-                                        assigned_user: value
+                                        assigned_user: v
+                                    });
+                                }}
+                            />
+                        </div>
+                        <div className="grid gap-4 mx-1">
+                            <Label htmlFor="">Is Published</Label>
+                            <Checkbox
+                                checked={inputData.is_published}
+                                onCheckedChange={(v) => {
+                                    setInputData({
+                                        ...inputData,
+                                        is_published: v
                                     });
                                 }}
                             />
@@ -174,7 +262,7 @@ export function LeadCreate(item) {
                 >
                     {postLoading ? (
                         <Fragment>
-                            <Loader className="w-3 h-3 animate-spin" />
+                            <Loader className="w-8 h-8 animate-spin" />
                         </Fragment>
                     ) : (
                         "Save"

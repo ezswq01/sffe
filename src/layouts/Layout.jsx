@@ -1,13 +1,13 @@
-import {menu} from "@/const/data";
-import {cx} from "class-variance-authority";
-import {Link, Outlet} from "react-router-dom";
-import {Sheet, SheetContent, SheetTrigger} from "@/components/ui/sheet";
-import {Menu} from "lucide-react";
-import {Button} from "@/components/ui/button";
-import { useSetting } from "@/store/setting";
+import { menu } from "@/const/data";
+import { cx } from "class-variance-authority";
+import { Link, Outlet } from "react-router-dom";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Menu } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useDataStore } from "@/store/data";
 
 export function LayoutWithNavbar() {
-    const setting = useSetting((state) => state.data);
+    const setting = useDataStore((state) => state.setting);
 
     return (
         <div className="flex flex-col min-h-screen w-full bg-muted">

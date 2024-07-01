@@ -8,10 +8,14 @@ import { Fragment, useState } from "react";
 import { useLoading } from "@/store/global";
 import { Combobox } from "../ui/combobox";
 import { dummyLeadStatusWithLeads, winProbability } from "@/const/data";
-import { toSelect } from "@/lib/utils";
+import { rupiah, toSelect } from "@/lib/utils";
 import { Label } from "../ui/label";
 import { useLead } from "@/store/lead";
 import { Input } from "../ui/input";
+import moment from "moment";
+import { useDataStore } from "@/store/data";
+import { useFetch } from "@/hooks/useFetch";
+import { fetchApi } from "@/helpers/h";
 
 export function KanbanCard({lead}) {
     const open = useModal((state) => state.open);
@@ -29,19 +33,21 @@ export function KanbanCard({lead}) {
                 "hover:bg-muted/30"
             )}
         >
-            <h3 className="font-medium text-md line-clamp-2">{lead.name}</h3>
+            <h3 className="font-bold text-md line-clamp-2">{lead.title}</h3>
             <div className="flex flex-col gap-1 text-xs text-muted-foreground">
                 <div className="flex flex-row gap-1 flex-col sm:flex-row">
                     <span>Published On</span>
-                    <span>30 May, 2024</span>
+                    <span>
+                    {moment(lead.created_at).format("DD MMM, YYYY")}
+                    </span>
                 </div>
             </div>
             <div className="flex flex-wrap gap-1 mt-5">
                 <div className="bg-blue-100/70 font-medium text-blue-500 px-3 py-1 text-xs rounded-md">
-                    Gina Roberts
+                    {lead.first_name} {lead.last_name}
                 </div>
                 <div className="bg-green-100/70 font-medium text-green-500 px-3 py-1 text-xs rounded-md">
-                    Rp 45.000.000
+                    {rupiah(lead.value_price)}
                 </div>
             </div>
             <div className="mt-5">
@@ -73,8 +79,16 @@ export function StatusMove({id}) {
     const postLoading = useLoading((state) => state.postLoading);
     const postLoadingSet = useLoading((state) => state.postLoadingSet);
     const postLoadingUnset = useLoading((state) => state.postLoadingUnset);
-    const moveStatus = useLead((state) => state.moveStatus);
     const close = useModal((state) => state.close);
+
+    const {
+        leadStatus,
+        setLeadStatus,
+        lead,
+        setLead,
+        setTriggerLead,
+        triggerLead
+    } = useDataStore();
 
     const handleChange = (e) => {
         setData({
@@ -85,10 +99,31 @@ export function StatusMove({id}) {
 
     const handleSubmit = async () => {
         postLoadingSet();
-        const res = await moveStatus(id, data);
+        const res = await fetchApi({
+            url: "/leads/" + id + "/status",
+            method: "PUT",
+            data: data
+        })
         postLoadingUnset();
-        if (res) close();
+        if (res?.data?.success) {
+            setLead(false);
+            setTriggerLead(!triggerLead);
+            close();
+        };
     };
+
+    useFetch({
+        method: "GET",
+        url: "/lead-statuses/list",
+        condition: !leadStatus,
+        f: (d) => {
+            if (!leadStatus) {
+                setLeadStatus(d);
+            }
+        }
+    });
+
+    if (!leadStatus) return <Loader className="animate-spin w-8 h-8" />;
 
     return (
         <div className="flex flex-col gap-6">
@@ -102,7 +137,7 @@ export function StatusMove({id}) {
                 <Combobox
                     placeholder="Select New Status"
                     value={data?.lead_status_id || ""}
-                    options={toSelect(dummyLeadStatusWithLeads, "id", "name")}
+                    options={toSelect(leadStatus, "id", "name")}
                     onChange={(value) => {
                         setData({
                             ...data,

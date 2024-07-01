@@ -5,17 +5,35 @@ import {Loader} from "lucide-react";
 import {useFetch} from "@/hooks/useFetch";
 import {BreadcrumbIo} from "@/components/ui/breadcrumb-io";
 import {useBreadcrumb} from "@/store/breadcrumb";
+import { useDataStore } from "@/store/data";
 
 export const Lead = () => {
-    const [view, setView] = useState("kanban");
-    const data = useLead((state) => state.data);
-    const get = useLead((state) => state.get);
     const breadcrumb = useBreadcrumb((state) => state.lead);
+
+    const [
+        view, setView
+    ] = useState("kanban");
+
+    const {
+        lead,
+        setLead,
+        triggerLead
+    } = useDataStore();
+
     useFetch({
-        fetchFunction: get,
-        dep: []
+        method: "GET",
+        url: "/leads/search?",
+        f: (d) => {
+            setLead(d);
+        },
+        dep: [
+            triggerLead, 
+            view
+        ]
     });
-    if (!data) return <Loader className="animate-spin w-4 h-4" />;
+
+    if (!lead) return <Loader className="animate-spin w-8 h-8" />;
+
     return (
         <Fragment>
             <BreadcrumbIo breadcrumbs={breadcrumb} />

@@ -85,6 +85,7 @@ export const CustomSelect = ({ size = "sm", ...props }) => {
         return (
             <X strokeWidth="1" className="text-primary h-[16px]" onClick={() => {
                 props.clearValue();
+                props.selectProps.onMenuClose();
             }} /> // NOT USING DEFAULT COMPONENTS BECAUSE IT'S TRIGGER CLICKING BODY
         )
     }

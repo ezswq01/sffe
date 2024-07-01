@@ -28,7 +28,7 @@ export const LeadShow = () => {
             id: params.id
         }
     });
-    if (!detail) return <Loader className="animate-spin w-4 h-4" />;
+    if (!detail) return <Loader className="animate-spin w-8 h-8" />;
 
     return (
         <Fragment>

@@ -100,7 +100,7 @@ export function AddUserForm() {
         dep: []
     });
     
-    if (!user) return <Loader className="animate-spin w-4 h-4" />;
+    if (!user) return <Loader className="animate-spin w-8 h-8" />;
 
     const handleSubmit = async () => {
         postLoadingSet();

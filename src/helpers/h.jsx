@@ -1,0 +1,106 @@
+import axios from "axios";
+import Cookies from "js-cookie";
+import {CircleAlert, CircleCheck} from "lucide-react";
+import toast from "react-hot-toast";
+
+export const serverDomain = () => {
+    return `${import.meta.env.VITE_BASE_URL}`;
+};
+
+export const apiDomain = () => {
+    return `${import.meta.env.VITE_BASE_URL}/api`;
+};
+
+export const userToken = () => {
+    return Cookies.get("user") ? JSON.parse(Cookies.get("user")).token : "";
+};
+
+export const fetchApi = async ({
+    data = {},
+    url = "",
+    method = "GET",
+    accept = "application/json",
+    contentType = "application/json",
+    cancelToken = null
+}) => {
+    try {
+        const res = await axios({
+            url: apiDomain() + url,
+            cancelToken: cancelToken,
+            method: method,
+            data: data,
+            headers: {
+                "Accept": accept,
+                "Content-Type": contentType,
+                "Authorization": `Bearer ${userToken()}`
+            }
+        });
+        if (method == "GET") return res;
+        toast((t) => {
+            return (
+                <div className="flex items-start gap-3">
+                    <CircleCheck
+                        size="18"
+                        strokeWidth="2"
+                        className="text-green-500 mt-[1px]"
+                    />
+                    <div className="min-w-[250px] max-w-[250px]">{res.data.messages}</div>
+                </div>
+            );
+        });
+        return res;
+    } catch (error) {
+        console.log(error);
+
+        // if canceled
+        if (axios.isCancel(error)) return;
+
+        // validation
+        if (error.response?.status == 422) {
+            for (let key in error.response.data.messages) {
+                Object.values(error.response.data.messages[key]).map((m) => {
+                    toast((t) => {
+                            return (
+                                <div className="flex items-start gap-3">
+                                    <CircleAlert
+                                        size="18"
+                                        strokeWidth="2"
+                                        className="text-red-500 mt-[1px]"
+                                    />
+                                    <div className="min-w-[250px] max-w-[250px]">
+                                        {m[0]}
+                                    </div>
+                                </div>
+                            );
+                        },
+                        {
+                            duration: 5000
+                        }
+                    );
+                })
+            }
+            return;
+        }
+
+        // server error
+        toast(
+            (t) => {
+                return (
+                    <div className="flex items-start gap-3">
+                        <CircleAlert
+                            size="18"
+                            strokeWidth="2"
+                            className="text-red-500 mt-[1px]"
+                        />
+                        <div className="min-w-[250px] max-w-[250px]">
+                            {error.response?.data.message || "Server Error"}
+                        </div>
+                    </div>
+                );
+            },
+            {
+                duration: 5000
+            }
+        );
+    }
+};

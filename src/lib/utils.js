@@ -14,10 +14,10 @@ export function rupiah(value) {
 }
 
 export function toSelect(options, value = "id", label = "name") {
-    return options.map((option) => ({
+    return options ? options.map((option) => ({
         value: option[value],
         label: option[label]
-    }));
+    })) : [];
 }
 
 export function apiDomain() {

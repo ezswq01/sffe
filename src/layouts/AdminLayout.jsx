@@ -2,17 +2,29 @@ import toast from "react-hot-toast";
 
 import { useAuth } from "@/store/login";
 import { Navigate, Outlet } from "react-router-dom";
-import { useSetting } from "@/store/setting";
 import { useFetch } from "@/hooks/useFetch";
+import { useDataStore } from "@/store/data";
 
 export function AdminLayout() {
-    const user = useAuth((state) => state.data);
-    const getSetting = useSetting((state) => state.get);
+    const {
+        data: user
+    } = useAuth();
 
+    const {
+        setSetting,
+        setting
+    } = useDataStore();
+    
     useFetch({
-        fetchFunction: getSetting,
-        dep: []
-    })
+        method: "GET",
+        url: "/settings",
+        condition: !setting,
+        f: (d) => {
+            if (!setting) {
+                setSetting(d);
+            }
+        }
+    });
 
     if (!user) {
         return <Navigate to="/auth/login" />;

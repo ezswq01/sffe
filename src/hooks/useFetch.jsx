@@ -1,28 +1,59 @@
-import axios from "axios";
-import { useEffect, useState } from "react";
+import axios from "axios"
+import toast from "react-hot-toast"
 
+import { useEffect, useState } from "react"
+import { fetchApi } from "@/helpers/h"
+
+// custom hooks for fetching data
 export const useFetch = ({
-    fetchFunction,
+    url = "",
+    method = "GET",
+    dataPost = {},
     dep = [],
-    additionalParams = {}
+    accept = "application/json",
+    contentType = "application/json",
+    dataKey = (res) => res?.data?.data || "",
+    f = (res) => res,
+    condition = true
 }) => {
+    const [data, setData] = useState(null)
     useEffect(() => {
-        const cancelToken = axios.CancelToken.source();
-        fetchFunction({
-            ...additionalParams,
-            cancelToken: cancelToken.token
-        });
-        return () => {
-            cancelToken.cancel();
-        };
-    }, [...dep]);
-};
+        if (condition == "" || condition == undefined || condition == null) return;
+        const cancelToken = axios.CancelToken.source()
+        const tryFetch = async () => {
+            try {
+                const res = await fetchApi({
+                    url: url,
+                    method: method,
+                    data: dataPost,
+                    accept: accept,
+                    contentType: contentType,
+                    cancelToken: cancelToken.token
+                })
+                f(dataKey(res));
+                setData(dataKey(res));
+            } catch (error) {
+                console.log(error);
+                toast.error("Server error. Please contact your admin.");
+            }
+        }
+        tryFetch();
+        return () => cancelToken.cancel();
+    }, dep)
 
+    return {
+        data: data,
+        setData: setData
+    };
+}
+
+
+// useeffect
 export const useF = ({
-    f,
+    f = () => {},
     dep = []
 }) => {
     useEffect(() => {
         f();
-    }, [...dep]);
+    }, dep)
 }
