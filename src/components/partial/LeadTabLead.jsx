@@ -2,25 +2,24 @@ import { Loader, Plus } from "lucide-react";
 import { Textarea } from "../ui/textarea";
 import { Button } from "../ui/button";
 import { useLoading } from "@/store/global";
-import { useLead } from "@/store/lead";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { Separator } from "../ui/separator";
 import { InputFile } from "../ui/input-file";
 import ReactQuill from "react-quill";
 
-export const LeadTabLead = () => {
+export const LeadTabLead = ({lead}) => {
     const postLoading = useLoading((state) => state.postLoading);
     const postLoadingSet = useLoading((state) => state.postLoadingSet);
     const postLoadingUnset = useLoading((state) => state.postLoadingUnset);
-    const updateLead = useLead((state) => state.updateLead);
     const params = useParams();
-    const detail = useLead((state) => state.detail);
 
-    const [data, setData] = useState({
-        description: detail.description || "",
-        comments: detail.comments || "",
-        files: detail.files || []
+    const [
+        data, setData
+    ] = useState({
+        description: lead.description || "",
+        comments: lead.comments || "",
+        files: lead.files || []
     });
 
     const handleSubmit = async () => {

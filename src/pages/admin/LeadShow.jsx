@@ -19,16 +19,16 @@ import { LeadTabInformation } from "@/components/partial/LeadTabInformation";
 export const LeadShow = () => {
     const breadcrumb = useBreadcrumb((state) => state.leadShow);
     const params = useParams();
-    const detail = useLead((state) => state.detail);
-    const show = useLead((state) => state.show);
-    useFetch({
-        fetchFunction: show,
-        dep: [params.id],
-        additionalParams: { 
-            id: params.id
-        }
+
+    const {
+        data, 
+        setData
+    } = useFetch({
+        url: "/leads/" + params.id,
+        method: "GET"
     });
-    if (!detail) return <Loader className="animate-spin w-8 h-8" />;
+
+    if (!data) return <Loader className="animate-spin w-8 h-8" />;
 
     return (
         <Fragment>
@@ -60,7 +60,7 @@ export const LeadShow = () => {
                             </TabsTrigger>
                         </TabsList>
                         <TabsContent value="lead">
-                            <LeadTabLead />
+                            <LeadTabLead lead={data} />
                         </TabsContent>
                         <TabsContent value="address">
                             <LeadTabAddress />
