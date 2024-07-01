@@ -238,8 +238,7 @@ export function LeadCreate(item) {
                                 }}
                             />
                         </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="">Is Published</Label>
+                        <div className="flex items-center gap-2 mx-1">
                             <Checkbox
                                 checked={inputData.is_published}
                                 onCheckedChange={(v) => {
@@ -249,6 +248,7 @@ export function LeadCreate(item) {
                                     });
                                 }}
                             />
+                            <Label htmlFor="">Is Published</Label>
                         </div>
                     </div>
                 </CardContent>
