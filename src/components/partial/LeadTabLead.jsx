@@ -18,7 +18,6 @@ export const LeadTabLead = ({lead}) => {
         data, setData
     ] = useState({
         description: lead.description || "",
-        comments: lead.comments || "",
         files: lead.files || []
     });
 
@@ -43,7 +42,7 @@ export const LeadTabLead = ({lead}) => {
                     }}
                 />
             </div>
-            <Separator className="my-4" />
+            <Separator className="my-6" />
             <div className="flex flex-col gap-5">
                 <h4 className="text-md ">File Attachments</h4>
                 <div className="text-sm text-muted-foreground flex gap-1">No file uploaded yet</div>
@@ -53,6 +52,7 @@ export const LeadTabLead = ({lead}) => {
                         name="app_image"
                         placeholder="Click to upload file"
                         required
+                        defaultValue={lead.image}
                         onChange={(e) => {
                             setData({
                                 ...data,
@@ -62,12 +62,7 @@ export const LeadTabLead = ({lead}) => {
                     />
                 </div>
             </div>
-            <Separator className="my-4" />
-            <div className="flex flex-col gap-5">
-                <h4 className="text-md ">Comments</h4>
-                <Textarea placeholder="Enter your comments here" />
-            </div>
-            <Separator className="my-4" />
+            <Separator className="my-6" />
             <div className="flex justify-end">
                 <Button
                     className="flex gap-2"

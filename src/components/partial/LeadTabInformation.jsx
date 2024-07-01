@@ -9,22 +9,22 @@ import {Separator} from "../ui/separator";
 import { Input } from "../ui/input";
 import { CalendarIo } from "../ui/calendar-io";
 
-export const LeadTabInformation = () => {
+export const LeadTabInformation = ({lead}) => {
     const postLoading = useLoading((state) => state.postLoading);
     const postLoadingSet = useLoading((state) => state.postLoadingSet);
     const postLoadingUnset = useLoading((state) => state.postLoadingUnset);
-    const updateLead = useLead((state) => state.updateLead);
     const params = useParams();
-    const detail = useLead((state) => state.detail);
 
-    const [data, setData] = useState({
-        sub_client_name: detail.sub_client_name || "",
-        business_line: detail.business_line || "",
-        probability: detail.probability || "",
-        project_title: detail.project_title || "",
-        quotation_number: detail.quotation_number || "",
-        deployment_date: detail.deployment_date || "",
-        service: detail.service || ""
+    const [
+        data, 
+        setData
+    ] = useState({
+        sub_client_name: lead.information.sub_client_name || "",
+        business_line: lead.information.business_line || "",
+        probability: lead.information.probability || "",
+        project_title: lead.information.project_title || "",
+        quotation_number: lead.information.quotation_number || "",
+        deployment_date: lead.information.deployment_date || ""
     });
 
     const handleSubmit = async () => {
@@ -38,23 +38,68 @@ export const LeadTabInformation = () => {
             <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Sub Client Name</h4>
-                    <Input placeholder="Enter your sub client name" />
+                    <Input 
+                        placeholder="Enter your sub client name" 
+                        value={data.sub_client_name}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                sub_client_name: e.target.value
+                            });
+                        }}
+                    />
                 </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Business Line</h4>
-                    <Input placeholder="Enter your business line" />
+                    <Input 
+                        placeholder="Enter your business line" 
+                        value={data.business_line}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                business_line: e.target.value
+                            });
+                        }}
+                    />
                 </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Probability</h4>
-                    <Input placeholder="Enter your probability (%)" />
+                    <Input 
+                        placeholder="Enter your probability (%)" 
+                        value={data.probability}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                probability: e.target.value
+                            });
+                        }}
+                    />
                 </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Project Title</h4>
-                    <Input placeholder="Enter your project title" />
+                    <Input 
+                        placeholder="Enter your project title" 
+                        value={data.project_title}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                project_title: e.target.value
+                            });
+                        }}
+                    />
                 </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Quotation Number</h4>
-                    <Input placeholder="Enter your project title" />
+                    <Input 
+                        placeholder="Enter your project title" 
+                        value={data.quotation_number}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                quotation_number: e.target.value
+                            });
+                        }}
+                    />
                 </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Deployment Date</h4>
@@ -68,12 +113,8 @@ export const LeadTabInformation = () => {
                         }}
                     />
                 </div>
-                <div className="flex flex-col gap-5">
-                    <h4 className="text-md ">Service</h4>
-                    <Input placeholder="Enter your service" />
-                </div>
             </div>
-            <Separator className="my-4" />
+            <Separator className="my-6" />
             <div className="flex justify-end">
                 <Button
                     className="flex gap-2"

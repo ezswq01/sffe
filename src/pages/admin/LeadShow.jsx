@@ -55,27 +55,24 @@ export const LeadShow = () => {
                             <TabsTrigger className="min-w-[150px]" value="servicePrice">
                                 <span className="font-medium">Service Price</span>
                             </TabsTrigger>
-                            <TabsTrigger className="min-w-[150px]" value="log">
-                                <span className="font-medium">Log</span>
-                            </TabsTrigger>
                         </TabsList>
                         <TabsContent value="lead">
                             <LeadTabLead lead={data} />
                         </TabsContent>
                         <TabsContent value="address">
-                            <LeadTabAddress />
+                            <LeadTabAddress lead={data} />
                         </TabsContent>
                         <TabsContent value="pic">
-                            <LeadTabPIC />
+                            <LeadTabPIC lead={data} />
                         </TabsContent>
                         <TabsContent value="myNotes">
-                            <LeadTabNote />
+                            <LeadTabNote lead={data} />
                         </TabsContent>
                         <TabsContent value="servicePrice">
-                            <LeadTabServicePrice />
+                            <LeadTabServicePrice lead={data} />
                         </TabsContent>
                         <TabsContent value="information">
-                            <LeadTabInformation />
+                            <LeadTabInformation lead={data} />
                         </TabsContent>
                     </Tabs>
                 </div>

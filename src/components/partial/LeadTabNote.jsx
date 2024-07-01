@@ -7,16 +7,17 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { Separator } from "../ui/separator";
 
-export const LeadTabNote = () => {
+export const LeadTabNote = ({lead}) => {
     const postLoading = useLoading((state) => state.postLoading);
     const postLoadingSet = useLoading((state) => state.postLoadingSet);
     const postLoadingUnset = useLoading((state) => state.postLoadingUnset);
-    const updateLead = useLead((state) => state.updateLead);
     const params = useParams();
-    const detail = useLead((state) => state.detail);
 
-    const [data, setData] = useState({
-        note: detail.note || "",
+    const [
+        data, 
+        setData
+    ] = useState({
+        note: lead.note || "",
     });
 
     const handleSubmit = async () => {
@@ -30,10 +31,19 @@ export const LeadTabNote = () => {
             <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Note</h4>
-                    <Textarea placeholder="Enter your note here" />
+                    <Textarea 
+                        placeholder="Enter your note here" 
+                        value={data.note}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                note: e.target.value
+                            });
+                        }}
+                    />
                 </div>
             </div>
-            <Separator className="my-4" />
+            <Separator className="my-6" />
             <div className="flex justify-end">
                 <Button
                     className="flex gap-2"

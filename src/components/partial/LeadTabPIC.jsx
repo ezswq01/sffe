@@ -8,18 +8,16 @@ import {useParams} from "react-router-dom";
 import {Separator} from "../ui/separator";
 import { Input } from "../ui/input";
 
-export const LeadTabPIC = () => {
+export const LeadTabPIC = ({lead}) => {
     const postLoading = useLoading((state) => state.postLoading);
     const postLoadingSet = useLoading((state) => state.postLoadingSet);
     const postLoadingUnset = useLoading((state) => state.postLoadingUnset);
-    const updateLead = useLead((state) => state.updateLead);
     const params = useParams();
-    const detail = useLead((state) => state.detail);
 
     const [data, setData] = useState({
-        name: detail.name || "",
-        contact: detail.contact || "",
-        job_position: detail.job_position || "",
+        name: lead.pic.name || "",
+        contact: lead.pic.contact || "",
+        job_position: lead.pic.job_position || "",
     });
 
     const handleSubmit = async () => {
@@ -33,18 +31,45 @@ export const LeadTabPIC = () => {
             <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Name</h4>
-                    <Input placeholder="Enter your pic name here" />
+                    <Input 
+                        placeholder="Enter your pic name here" 
+                        value={data.name}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                name: e.target.value
+                            });
+                        }}
+                    />
                 </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Contact</h4>
-                    <Input placeholder="Enter your pic contact here" />
+                    <Input 
+                        placeholder="Enter your pic contact here" 
+                        value={data.contact}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                contact: e.target.value
+                            });
+                        }}
+                    />
                 </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Job Position</h4>
-                    <Input placeholder="Enter your job position here" />
+                    <Input 
+                        placeholder="Enter your job position here" 
+                        value={data.job_position}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                job_position: e.target.value
+                            });
+                        }}
+                    />
                 </div>
             </div>
-            <Separator className="my-4" />
+            <Separator className="my-6" />
             <div className="flex justify-end">
                 <Button
                     className="flex gap-2"

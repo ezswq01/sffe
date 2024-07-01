@@ -8,19 +8,16 @@ import {useParams} from "react-router-dom";
 import {Separator} from "../ui/separator";
 import { Input } from "../ui/input";
 
-export const LeadTabServicePrice = () => {
+export const LeadTabServicePrice = ({lead}) => {
     const postLoading = useLoading((state) => state.postLoading);
     const postLoadingSet = useLoading((state) => state.postLoadingSet);
     const postLoadingUnset = useLoading((state) => state.postLoadingUnset);
-    const updateLead = useLead((state) => state.updateLead);
-    const params = useParams();
-    const detail = useLead((state) => state.detail);
 
     const [data, setData] = useState({
-        quantity: detail.quantity || "",
-        reguler: detail.reguler || "",
-        adhoc: detail.adhoc || "",
-        est_margin: detail.est_margin || ""
+        product_qty: lead.service.product_qty || "",
+        product_reg_val: lead.service.product_reg_val || "",
+        product_adhoc_val: lead.service.product_adhoc_val || "",
+        margin: lead.service.margin || ""
     });
 
     const handleSubmit = async () => {
@@ -34,22 +31,58 @@ export const LeadTabServicePrice = () => {
             <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Qty</h4>
-                    <Input placeholder="Enter your quantity" />
+                    <Input 
+                        placeholder="Enter your quantity" 
+                        value={data.product_qty}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                product_qty: e.target.value
+                            });
+                        }}
+                    />
                 </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Reguler</h4>
-                    <Input placeholder="Enter your reguler value" />
+                    <Input 
+                        placeholder="Enter your reguler value" 
+                        value={data.product_reg_val}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                product_reg_val: e.target.value
+                            });
+                        }}
+                    />
                 </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Ad Hoc</h4>
-                    <Input placeholder="Enter your adhoc value" />
+                    <Input 
+                        placeholder="Enter your adhoc value" 
+                        value={data.product_adhoc_val}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                product_adhoc_val: e.target.value
+                            });
+                        }}
+                    />
                 </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Est. Margin</h4>
-                    <Input placeholder="Enter your est. margin (%)" />
+                    <Input 
+                        placeholder="Enter your est. margin (%)" 
+                        value={data.margin}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                margin: e.target.value
+                            });
+                        }}
+                    />
                 </div>
             </div>
-            <Separator className="my-4" />
+            <Separator className="my-6" />
             <div className="flex justify-end">
                 <Button
                     className="flex gap-2"

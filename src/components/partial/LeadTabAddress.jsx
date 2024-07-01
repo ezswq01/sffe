@@ -8,23 +8,21 @@ import {useParams} from "react-router-dom";
 import {Separator} from "../ui/separator";
 import { Input } from "../ui/input";
 
-export const LeadTabAddress = () => {
+export const LeadTabAddress = ({lead}) => {
     const postLoading = useLoading((state) => state.postLoading);
     const postLoadingSet = useLoading((state) => state.postLoadingSet);
     const postLoadingUnset = useLoading((state) => state.postLoadingUnset);
-    const updateLead = useLead((state) => state.updateLead);
     const params = useParams();
-    const detail = useLead((state) => state.detail);
 
     const [data, setData] = useState({
-        company_name: detail.company_name || "",
-        job_title: detail.job_title || "",
-        city: detail.city || "",
-        state: detail.state || "",
-        zip_code: detail.zip_code || "",
-        country: detail.country || "",
-        website: detail.website || "",
-        street: detail.street || ""
+        company_name: lead.organisation.company_name || "",
+        job_title: lead.organisation.job_title || "",
+        city: lead.organisation.city || "",
+        state: lead.organisation.state || "",
+        zip_code: lead.organisation.zip_code || "",
+        country: lead.organisation.country || "",
+        website: lead.organisation.website || "",
+        street: lead.organisation.street || ""
     });
 
     const handleSubmit = async () => {
@@ -38,38 +36,110 @@ export const LeadTabAddress = () => {
             <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Company Name</h4>
-                    <Input placeholder="Enter your company name here" />
+                    <Input 
+                        placeholder="Enter your company name here" 
+                        value={data.company_name}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                company_name: e.target.value
+                            });
+                        }}
+                    />
                 </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Job Title</h4>
-                    <Input placeholder="Enter your job title here" />
+                    <Input 
+                        placeholder="Enter your job title here" 
+                        value={data.job_title}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                job_title: e.target.value
+                            });
+                        }}
+                    />
                 </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">City</h4>
-                    <Input placeholder="Enter your city here" />
+                    <Input 
+                        placeholder="Enter your city here" 
+                        value={data.city}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                city: e.target.value
+                            });
+                        }}
+                    />
                 </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">State</h4>
-                    <Input placeholder="Enter your state here" />
+                    <Input 
+                        placeholder="Enter your state here"
+                        value={data.state}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                state: e.target.value
+                            });
+                        }} 
+                    />
                 </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Zip Code</h4>
-                    <Input placeholder="Enter your zip code here" />
+                    <Input 
+                        placeholder="Enter your zip code here" 
+                        value={data.zip_code}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                zip_code: e.target.value
+                            });
+                        }}
+                    />
                 </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Country</h4>
-                    <Input placeholder="Enter your country here" />
+                    <Input 
+                        placeholder="Enter your country here" 
+                        value={data.country}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                country: e.target.value
+                            });
+                        }}
+                    />
                 </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Website</h4>
-                    <Input placeholder="Enter your website here" />
+                    <Input 
+                        placeholder="Enter your website here" 
+                        value={data.website}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                website: e.target.value
+                            });
+                        }}
+                    />
                 </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Street</h4>
-                    <Textarea placeholder="Enter your street here" />
+                    <Textarea 
+                        placeholder="Enter your street here" 
+                        value={data.street}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                street: e.target.value
+                            });
+                        }}
+                    />
                 </div>
             </div>
-            <Separator className="my-4" />
+            <Separator className="my-6" />
             <div className="flex justify-end">
                 <Button
                     className="flex gap-2"
