@@ -7,7 +7,6 @@ import { LeadAssignedUser } from "@/components/partial/LeadAssignedUser";
 import { LeadDetails } from "@/components/partial/LeadDetails";
 import { LeadInformation } from "@/components/partial/LeadInformation";
 import { LeadTabLead } from "@/components/partial/LeadTabLead";
-import { useLead } from "@/store/lead";
 import { useFetch } from "@/hooks/useFetch";
 import { Loader } from "lucide-react";
 import { LeadTabAddress } from "@/components/partial/LeadTabAddress";
@@ -15,17 +14,24 @@ import { LeadTabPIC } from "@/components/partial/LeadTabPIC";
 import { LeadTabNote } from "@/components/partial/LeadTabNote";
 import { LeadTabServicePrice } from "@/components/partial/LeadTabPServicePrice";
 import { LeadTabInformation } from "@/components/partial/LeadTabInformation";
+import { useDataStore } from "@/store/data";
 
 export const LeadShow = () => {
     const breadcrumb = useBreadcrumb((state) => state.leadShow);
     const params = useParams();
 
     const {
-        data, 
-        setData
-    } = useFetch({
+        leadShow: data,
+        setLeadShow,
+        triggerShowLead,
+    } = useDataStore();
+
+    useFetch({
         url: "/leads/" + params.id,
-        method: "GET"
+        method: "GET",
+        rf: () => setLeadShow(false),
+        f: (d) => setLeadShow(d),
+        dep: [triggerShowLead],
     });
 
     if (!data) return <Loader className="animate-spin w-8 h-8" />;
@@ -57,22 +63,22 @@ export const LeadShow = () => {
                             </TabsTrigger>
                         </TabsList>
                         <TabsContent value="lead">
-                            <LeadTabLead lead={data} />
+                            <LeadTabLead />
                         </TabsContent>
                         <TabsContent value="address">
-                            <LeadTabAddress lead={data} />
+                            <LeadTabAddress />
                         </TabsContent>
                         <TabsContent value="pic">
-                            <LeadTabPIC lead={data} />
+                            <LeadTabPIC />
                         </TabsContent>
                         <TabsContent value="myNotes">
-                            <LeadTabNote lead={data} />
+                            <LeadTabNote />
                         </TabsContent>
                         <TabsContent value="servicePrice">
-                            <LeadTabServicePrice lead={data} />
+                            <LeadTabServicePrice />
                         </TabsContent>
                         <TabsContent value="information">
-                            <LeadTabInformation lead={data} />
+                            <LeadTabInformation />
                         </TabsContent>
                     </Tabs>
                 </div>

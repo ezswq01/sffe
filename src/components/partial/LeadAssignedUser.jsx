@@ -1,60 +1,46 @@
-import {useModal} from "@/store/modal";
-import {Loader, Plus, Trash2} from "lucide-react";
-import {Link} from "react-router-dom";
-import {Label} from "../ui/label";
-import {Combobox} from "../ui/combobox";
-import {toSelect} from "@/lib/utils";
-import {useUser} from "@/store/user";
-import {useFetch} from "@/hooks/useFetch";
-import {useState} from "react";
-import {Button} from "../ui/button";
-import {cx} from "class-variance-authority";
-import {useLoading} from "@/store/global";
-import {useLead} from "@/store/lead";
+import { useModal } from "@/store/modal";
+import { Loader, Plus, Trash2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { toSelect } from "@/lib/utils";
+import { useFetch } from "@/hooks/useFetch";
+import { useState } from "react";
+import { Button } from "../ui/button";
+import { cx } from "class-variance-authority";
+import { useLoading } from "@/store/global";
+import { useDataStore } from "@/store/data";
+import { CustomSelect } from "../ui/custom-select";
+import { fetchApi } from "@/helpers/h";
 
 export function LeadAssignedUser() {
-    const open = useModal((state) => state.open);
+
+    const {
+        open
+    } = useModal();
+
+    const {
+        leadShow: lead
+    } = useDataStore();
+
     return (
         <div className="flex flex-col gap-2">
             <h4 className="text-md font-bold">Assigned Users</h4>
             <div className="px-3 py-2 rounded-md bg-muted flex justify-between items-center gap-3">
                 <div className="flex items-center flex-wrap gap-2 capitalize">
-                    <div
-                        className={cx(
-                            "text-sm text-blue-400 px-2 py-1",
-                            "border border-primary border-[1px]",
-                            "bg-primary text-white rounded-md flex gap-4 items-center"
-                        )}
-                    >
-                        <Link>Giofadhil</Link>
-                        <button className="text-destructive">
-                            <Trash2 className="w-4 h-4" />
-                        </button>
-                    </div>
-                    <div
-                        className={cx(
-                            "text-sm text-blue-400 px-2 py-1",
-                            "border border-primary border-[1px]",
-                            "bg-primary text-white rounded-md flex gap-4 items-center"
-                        )}
-                    >
-                        <Link>Dafa</Link>
-                        <button className="text-destructive">
-                            <Trash2 className="w-4 h-4" />
-                        </button>
-                    </div>
-                    <div
-                        className={cx(
-                            "text-sm text-blue-400 px-2 py-1",
-                            "border border-primary border-[1px]",
-                            "bg-primary text-white rounded-md flex gap-4 items-center"
-                        )}
-                    >
-                        <Link>Mr. Elan</Link>
-                        <button className="text-destructive">
-                            <Trash2 className="w-4 h-4" />
-                        </button>
-                    </div>
+                    {lead.user_lead_assigned.map((u) => (
+                        <div
+                            key={u.id}
+                            className={cx(
+                                "text-sm text-blue-400 px-2 py-1",
+                                "border border-primary border-[1px]",
+                                "bg-primary text-white rounded-md flex gap-4 items-center"
+                            )}
+                        >
+                            <Link className="uppercase leading-[28px]">{u.name}</Link>
+                            <button className="text-destructive">
+                                <Trash2 className="w-4 h-4" />
+                            </button>
+                        </div>
+                    ))}
                     <div
                         className={cx(
                             "text-sm text-blue-400 px-2 py-1",
@@ -63,7 +49,7 @@ export function LeadAssignedUser() {
                         )}
                     >
                         <button
-                            className="text-destructive"
+                            className="text-white h-[28px]"
                             onClick={(e) => {
                                 open({
                                     title: "Assign User",
@@ -84,45 +70,72 @@ export function LeadAssignedUser() {
 }
 
 export function AddUserForm() {
-    const [data, setData] = useState({user_id: ""});
 
-    const postLoading = useLoading((state) => state.postLoading);
-    const postLoadingSet = useLoading((state) => state.postLoadingSet);
-    const postLoadingUnset = useLoading((state) => state.postLoadingUnset);
+    const {
+        triggerShowLead,
+        setTriggerShowLead,
+        leadShow,
+        user,
+        setUser
+    } = useDataStore();
 
-    const user = useUser((state) => state.data);
-    const getUser = useUser((state) => state.get);
-    const storeAssignUser = useLead((state) => state.storeAssignUser);
+    const [
+        data, 
+        setData
+    ] = useState(
+        leadShow?.user_lead_assigned?.map((u) => ({
+            value: u.id,
+            label: u.name
+        })) || []
+    );
+
+    const {
+        postLoading,
+        postLoadingSet,
+        postLoadingUnset
+    } = useLoading();
+
     const close = useModal((state) => state.close);
 
     useFetch({
-        fetchFunction: getUser,
-        dep: []
+        method: "GET",
+        url: "/users/list?",
+        condition: !user,
+        f: (d) => {
+            if (!user) {
+                setUser(d);
+            }
+        }
     });
-    
-    if (!user) return <Loader className="animate-spin w-8 h-8" />;
 
     const handleSubmit = async () => {
         postLoadingSet();
-        const res = await storeAssignUser({
-            data: data
-        });
+        const res = await fetchApi({
+            url: "/users/lead/" + leadShow.id,
+            method: "POST",
+            data: {
+                user_ids: data.map((d) => d.value)
+            }
+        })
         postLoadingUnset();
-        if (res) close();
+        if (res) {
+            close();
+            setTriggerShowLead(!triggerShowLead);
+        }
     };
+
+    if (!user) return <Loader className="animate-spin w-8 h-8" />;
 
     return (
         <div className="grid gap-4">
-            <Combobox
-                placeholder="Select User"
-                value={data?.user_id || ""}
+            <CustomSelect
                 options={toSelect(user)}
-                onChange={(value) => {
-                    setData({
-                        ...data,
-                        user_id: value
-                    });
-                }}
+                value={data || []}
+                isClearable
+                isMulti
+                placeholder="Select user"
+                menuPlacement="auto"
+                onChange={(v) => setData(v)}
             />
             <Button
                 onClick={handleSubmit}

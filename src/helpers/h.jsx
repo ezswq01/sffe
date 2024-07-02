@@ -38,7 +38,7 @@ export const fetchApi = async ({
         if (method == "GET") return res;
         toast((t) => {
             return (
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-3 capitalize">
                     <CircleCheck
                         size="18"
                         strokeWidth="2"
@@ -61,7 +61,7 @@ export const fetchApi = async ({
                 Object.values(error.response.data.messages[key]).map((m) => {
                     toast((t) => {
                             return (
-                                <div className="flex items-start gap-3">
+                                <div className="flex items-start gap-3 capitalize">
                                     <CircleAlert
                                         size="18"
                                         strokeWidth="2"
@@ -86,7 +86,7 @@ export const fetchApi = async ({
         toast(
             (t) => {
                 return (
-                    <div className="flex items-start gap-3">
+                    <div className="flex items-start gap-3 capitalize">
                         <CircleAlert
                             size="18"
                             strokeWidth="2"

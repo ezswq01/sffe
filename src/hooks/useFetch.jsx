@@ -14,10 +14,12 @@ export const useFetch = ({
     contentType = "application/json",
     dataKey = (res) => res?.data?.data || "",
     f = (res) => res,
+    rf = (res) => res,
     condition = true
 }) => {
     const [data, setData] = useState(null)
     useEffect(() => {
+        rf();
         if (condition == "" || condition == undefined || condition == null) return;
         const cancelToken = axios.CancelToken.source()
         const tryFetch = async () => {

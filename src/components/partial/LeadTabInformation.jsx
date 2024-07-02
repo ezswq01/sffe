@@ -8,8 +8,13 @@ import {useParams} from "react-router-dom";
 import {Separator} from "../ui/separator";
 import { Input } from "../ui/input";
 import { CalendarIo } from "../ui/calendar-io";
+import { useDataStore } from "@/store/data";
 
-export const LeadTabInformation = ({lead}) => {
+export const LeadTabInformation = () => {
+    const {
+        leadShow: lead
+    } = useDataStore();
+    
     const postLoading = useLoading((state) => state.postLoading);
     const postLoadingSet = useLoading((state) => state.postLoadingSet);
     const postLoadingUnset = useLoading((state) => state.postLoadingUnset);
@@ -35,7 +40,7 @@ export const LeadTabInformation = ({lead}) => {
 
     return (
         <div className="p-6 border mt-6 rounded-lg">
-            <div className="flex flex-col gap-6">
+            <div className="grid md:grid-cols-2 grid-cols-1 gap-6">
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Sub Client Name</h4>
                     <Input 

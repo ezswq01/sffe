@@ -7,8 +7,13 @@ import { useParams } from "react-router-dom";
 import { Separator } from "../ui/separator";
 import { InputFile } from "../ui/input-file";
 import ReactQuill from "react-quill";
+import { useDataStore } from "@/store/data";
 
-export const LeadTabLead = ({lead}) => {
+export const LeadTabLead = () => {
+    const {
+        leadShow: lead
+    } = useDataStore();
+    
     const postLoading = useLoading((state) => state.postLoading);
     const postLoadingSet = useLoading((state) => state.postLoadingSet);
     const postLoadingUnset = useLoading((state) => state.postLoadingUnset);
