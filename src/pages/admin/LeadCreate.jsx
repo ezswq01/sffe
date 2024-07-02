@@ -262,7 +262,7 @@ export function LeadCreate(item) {
                 >
                     {postLoading ? (
                         <Fragment>
-                            <Loader className="w-8 h-8 animate-spin" />
+                            <Loader className="w-5 h-5 animate-spin" />
                         </Fragment>
                     ) : (
                         "Save"

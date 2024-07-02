@@ -11,32 +11,34 @@ import { useSetting } from "@/store/setting";
 import { useF, useFetch } from "@/hooks/useFetch";
 import { useLoading } from "@/store/global";
 import { InputFile } from "@/components/ui/input-file";
+import { useDataStore } from "@/store/data";
+import { fetchApi } from "@/helpers/h";
 
 export function Setting(item) {
-    const [inputData, setInputData] = useState({});
     const breadcrumb = useBreadcrumb((state) => state.setting);
-    const setting = useSetting((state) => state.data);
-    const getSetting = useSetting((state) => state.get);
     const postLoading = useLoading((state) => state.postLoading);
     const postLoadingSet = useLoading((state) => state.postLoadingSet);
     const postLoadingUnset = useLoading((state) => state.postLoadingUnset);
     const update = useSetting((state) => state.update);
 
-    useFetch({
-        fetchFunction: getSetting,
-        dep: [],
-        additionalParams: {}
-    });
+    const [
+        inputData, 
+        setInputData
+    ] = useState({});
 
-    useF({
-        f: () => {
+    const {
+        data: setting,
+        setData: setSetting
+    } = useFetch({
+        method: "GET",
+        url: "/settings",
+        f: (d) => {
             setInputData({
-                app_name: setting.app_name,
-                app_logo: setting.app_logo
+                app_name: d.app_name,
+                app_logo: d.app_logo
             });
-        },
-        dep: [setting]
-    })
+        }
+    });
 
     const handleChange = (e) => {
         setInputData({
@@ -47,7 +49,17 @@ export function Setting(item) {
 
     const handleSubmit = async () => {
         postLoadingSet();
-        await update(inputData);
+        const res = await fetchApi({
+            url: "/settings",
+            method: "POST",
+            contentType: "multipart/form-data",
+            data: {
+                ...inputData,
+                app_logo: typeof inputData.app_logo === 'string' && inputData.app_logo.search("http") !== -1 
+                    ? null 
+                    : inputData.app_logo
+            }
+        });
         postLoadingUnset();
     };
 
@@ -106,7 +118,7 @@ export function Setting(item) {
                 >
                     {postLoading ? (
                         <Fragment>
-                            <Loader className="w-8 h-8 animate-spin" />
+                            <Loader className="w-5 h-5 animate-spin" />
                         </Fragment>
                     ) : (
                         "Save"
