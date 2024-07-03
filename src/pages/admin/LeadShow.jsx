@@ -21,20 +21,20 @@ export const LeadShow = () => {
     const params = useParams();
 
     const {
-        leadShow: data,
-        setLeadShow,
-        triggerShowLead,
+        triggerLead,
+        setTriggerLead
     } = useDataStore();
 
-    useFetch({
+    const {
+        data: lead,
+        setData: setLead
+    } = useFetch({
         url: "/leads/" + params.id,
         method: "GET",
-        rf: () => setLeadShow(false),
-        f: (d) => setLeadShow(d),
-        dep: [triggerShowLead],
+        dep: [triggerLead],
     });
 
-    if (!data) return <Loader className="animate-spin w-8 h-8" />;
+    if (!lead) return <Loader className="animate-spin w-8 h-8" />;
 
     return (
         <Fragment>
@@ -63,28 +63,28 @@ export const LeadShow = () => {
                             </TabsTrigger>
                         </TabsList>
                         <TabsContent value="lead">
-                            <LeadTabLead />
+                            <LeadTabLead lead={lead} />
                         </TabsContent>
                         <TabsContent value="address">
-                            <LeadTabAddress />
+                            <LeadTabAddress lead={lead} />
                         </TabsContent>
                         <TabsContent value="pic">
-                            <LeadTabPIC />
+                            <LeadTabPIC lead={lead} />
                         </TabsContent>
                         <TabsContent value="myNotes">
-                            <LeadTabNote />
+                            <LeadTabNote lead={lead} />
                         </TabsContent>
                         <TabsContent value="servicePrice">
-                            <LeadTabServicePrice />
+                            <LeadTabServicePrice lead={lead} />
                         </TabsContent>
                         <TabsContent value="information">
-                            <LeadTabInformation />
+                            <LeadTabInformation lead={lead} />
                         </TabsContent>
                     </Tabs>
                 </div>
                 <div className="col-span-12 lg:col-span-4 bg-white p-4 rounded-lg">
                     <div className="grid gap-5">
-                        <LeadAssignedUser />
+                        <LeadAssignedUser lead={lead} />
                         <LeadDetails />
                         <LeadInformation />
                     </div>

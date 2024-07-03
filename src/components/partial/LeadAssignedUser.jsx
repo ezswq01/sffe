@@ -11,15 +11,11 @@ import { useDataStore } from "@/store/data";
 import { CustomSelect } from "../ui/custom-select";
 import { fetchApi } from "@/helpers/h";
 
-export function LeadAssignedUser() {
+export function LeadAssignedUser({ lead }) {
 
     const {
         open
     } = useModal();
-
-    const {
-        leadShow: lead
-    } = useDataStore();
 
     return (
         <div className="flex flex-col gap-2">
@@ -54,7 +50,7 @@ export function LeadAssignedUser() {
                                 open({
                                     title: "Assign User",
                                     description: "Assign a user to this lead",
-                                    html: <AddUserForm />,
+                                    html: <AddUserForm lead={lead} />,
                                     state: true,
                                     width: "600"
                                 });
@@ -69,12 +65,13 @@ export function LeadAssignedUser() {
     );
 }
 
-export function AddUserForm() {
+export function AddUserForm({ 
+    lead: leadShow
+ }) {
 
     const {
         triggerShowLead,
         setTriggerShowLead,
-        leadShow,
         user,
         setUser
     } = useDataStore();

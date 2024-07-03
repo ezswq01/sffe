@@ -1,18 +1,11 @@
-import {Loader, Plus} from "lucide-react";
-import {Textarea} from "../ui/textarea";
-import {Button} from "../ui/button";
-import {useLoading} from "@/store/global";
-import {useLead} from "@/store/lead";
-import {useState} from "react";
-import {useParams} from "react-router-dom";
-import {Separator} from "../ui/separator";
+import { Loader, Plus } from "lucide-react";
+import { Button } from "../ui/button";
+import { useLoading } from "@/store/global";
+import { useState } from "react";
+import { Separator } from "../ui/separator";
 import { Input } from "../ui/input";
-import { useDataStore } from "@/store/data";
 
-export const LeadTabServicePrice =() => {
-    const {
-        leadShow: lead
-    } = useDataStore();
+export const LeadTabServicePrice =({ lead }) => {
     
     const postLoading = useLoading((state) => state.postLoading);
     const postLoadingSet = useLoading((state) => state.postLoadingSet);

@@ -55,7 +55,8 @@ export function Setting(item) {
             contentType: "multipart/form-data",
             data: {
                 ...inputData,
-                app_logo: typeof inputData.app_logo === 'string' && inputData.app_logo.search("http") !== -1 
+                app_logo: typeof inputData.app_logo === 'string' 
+                    && inputData.app_logo.search("http") !== -1 
                     ? null 
                     : inputData.app_logo
             }

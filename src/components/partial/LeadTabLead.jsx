@@ -1,5 +1,4 @@
 import { Loader, Plus } from "lucide-react";
-import { Textarea } from "../ui/textarea";
 import { Button } from "../ui/button";
 import { useLoading } from "@/store/global";
 import { useState } from "react";
@@ -7,12 +6,8 @@ import { useParams } from "react-router-dom";
 import { Separator } from "../ui/separator";
 import { InputFile } from "../ui/input-file";
 import ReactQuill from "react-quill";
-import { useDataStore } from "@/store/data";
 
-export const LeadTabLead = () => {
-    const {
-        leadShow: lead
-    } = useDataStore();
+export const LeadTabLead = ({ lead }) => {
     
     const postLoading = useLoading((state) => state.postLoading);
     const postLoadingSet = useLoading((state) => state.postLoadingSet);

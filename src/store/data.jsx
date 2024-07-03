@@ -22,10 +22,6 @@ export const useDataStore = create((set, get) => ({
     setLead: (data) => set({ lead: data }),
     triggerLead: false,
     setTriggerLead: (data) => set({ triggerLead: data }),
-    leadShow: false,
-    setLeadShow: (data) => set({ leadShow: data }),
-    triggerShowLead: false,
-    setTriggerShowLead: (data) => set({ triggerShowLead: data }),
 
     setting: false,
     setSetting: (data) => set({ setting: data }),
