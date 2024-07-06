@@ -123,7 +123,7 @@ export function StatusMove({id}) {
         }
     });
 
-    if (!leadStatus) return <Loader className="animate-spin w-8 h-8" />;
+    if (!leadStatus) return <Loader className="animate-spin w-3 h-3" />;
 
     return (
         <div className="flex flex-col gap-6">
@@ -148,24 +148,24 @@ export function StatusMove({id}) {
             </div>
             <div className="grid gap-4 mx-1">
                 <Label
-                    htmlFor="win_probability"
+                    htmlFor="probability"
                     className="required"
                 >
                     WIN Probability
                 </Label>
                 <Combobox
                     placeholder="Select WIN Probability"
-                    value={data?.win_probability || ""}
+                    value={data?.probability || ""}
                     options={toSelect(winProbability, "value", "name")}
                     onChange={(value) => {
                         setData({
                             ...data,
-                            win_probability: value
+                            probability: value
                         });
                     }}
                 />
             </div>
-            {id == 1 && (
+            {/* {id == 1 && (
                 <Fragment>
                     <div className="grid gap-4 mx-1">
                         <Label
@@ -215,7 +215,7 @@ export function StatusMove({id}) {
                         onChange={handleChange}
                     />
                 </div>
-            )}
+            )} */}
             <div className="flex justify-end gap-4">
                 <Button
                     onClick={handleSubmit}

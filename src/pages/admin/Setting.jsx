@@ -64,7 +64,7 @@ export function Setting(item) {
         postLoadingUnset();
     };
 
-    if (!setting) return <Loader className="w-8 h-8 animate-spin" />;
+    if (!setting) return <Loader className="w-3 h-3 animate-spin" />;
 
     return (
         <div className="max-w-[768px] mx-auto w-full grid gap-4 md:gap-8">

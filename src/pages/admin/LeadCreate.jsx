@@ -32,7 +32,8 @@ export function LeadCreate(item) {
         product_id: null,
         segment_id: null,
         assigned_user: null,
-        is_published: false
+        is_published: false,
+        lead_status_id: 1
     });
 
     const {
@@ -44,7 +45,9 @@ export function LeadCreate(item) {
         segment,
         setSegment,
         product,
-        setProduct
+        setProduct,
+        category,
+        setCategory
     } = useDataStore();
 
     const {
@@ -77,7 +80,18 @@ export function LeadCreate(item) {
 
     useFetch({
         method: "GET",
-        url: "/products/list?",
+        url: "/categories/list?",
+        condition: !category,
+        f: (d) => {
+            if (!category) {
+                setCategory(d);
+            }
+        }
+    });
+
+    useFetch({
+        method: "GET",
+        url: "/products/search?",
         condition: !product,
         f: (d) => {
             if (!product) {
@@ -113,7 +127,10 @@ export function LeadCreate(item) {
 
     if (
         !user 
-    ) return <Loader className="w-8 h-8 animate-spin" />;
+        || !category 
+        || !segment 
+        || !product
+    ) return <Loader className="w-3 h-3 animate-spin" />;
 
     return (
         <div className="max-w-[768px] mx-auto w-full grid gap-4 md:gap-8">
@@ -217,6 +234,26 @@ export function LeadCreate(item) {
                                     setInputData({
                                         ...inputData,
                                         segment_id: v.value
+                                    });
+                                }}
+                            />
+                        </div>
+                        <div className="grid gap-4 mx-1">
+                            <Label htmlFor="">Category</Label>
+                            <CustomSelect
+                                options={toSelect(category)}
+                                isClearable
+                                placeholder="Select category"
+                                menuPlacement="auto"
+                                value={
+                                    category ? toSelect(category)?.find((s) => {
+                                        return s.value == inputData.category_id
+                                    }) : null
+                                }
+                                onChange={(v) => {
+                                    setInputData({
+                                        ...inputData,
+                                        category_id: v.value
                                     });
                                 }}
                             />

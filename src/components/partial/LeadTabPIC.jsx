@@ -5,6 +5,8 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { Separator } from "../ui/separator";
 import { Input } from "../ui/input";
+import { fetchApi } from "@/helpers/h";
+import { useDataStore } from "@/store/data";
 
 export const LeadTabPIC = ({ lead }) => {
     
@@ -14,15 +16,39 @@ export const LeadTabPIC = ({ lead }) => {
     const params = useParams();
 
     const [data, setData] = useState({
-        name: lead.pic.name || "",
-        contact: lead.pic.contact || "",
-        job_position: lead.pic.job_position || "",
+        name: lead.pic?.name || "",
+        contact: lead.pic?.contact || "",
+        job_position: lead.pic?.job_position || "",
     });
+
+    const {
+        triggerLead,
+        setTriggerLead
+    } = useDataStore();
 
     const handleSubmit = async () => {
         postLoadingSet();
-        const res = await updateLead(params.id, data);
+        const res = await fetchApi({
+            url: "/leads/" + params.id,
+            method: "PUT",
+            data: {
+                title: lead.title,
+                category_id: lead.category_id,
+                segment_id: lead.segment_id,
+                product_id: lead.product_id,
+                lead_status_id: lead.master_lead_status_id,
+                lead_pic_id: lead.lead_pic_id,
+                pic: {
+                    name: data.name,
+                    contact: data.contact,
+                    job_position: data.job_position,
+                }
+            }
+        });
         postLoadingUnset();
+        if (res) {
+            setTriggerLead(!triggerLead);
+        }
     };
 
     return (

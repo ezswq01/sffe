@@ -2,9 +2,35 @@ import { dashboardBar } from "@/const/data";
 import { Bar, BarChart, CartesianGrid, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useModal } from "@/store/modal";
+import { useDataStore } from "@/store/data";
+import { useFetch } from "@/hooks/useFetch";
+import { Loader } from "lucide-react";
 
 export function DashboardBarChart({ data }) {
     const open = useModal((state) => state.open);
+
+    const {
+        dashboardProductQuantity,
+        setDashboardProductQuantity,
+        triggerDashboard,
+        setTriggerDashboard
+    } = useDataStore();
+
+    useFetch({
+        url: "/dashboards/products/quantity",
+        method: "GET",
+        rf: () => {
+            setDashboardProductQuantity(false);
+        },
+        f: (d) => {
+            setDashboardProductQuantity(d);
+        },
+        dep: [triggerDashboard]
+    });
+
+    if (!dashboardProductQuantity) return (
+        <Loader className="w-3 h-3 animate-spin" />
+    );
 
     return (
         <Card className="xl:col-span-6">
@@ -15,7 +41,7 @@ export function DashboardBarChart({ data }) {
                 <ResponsiveContainer
                     width="100%"
                     height={350}>
-                    <BarChart data={dashboardBar}>
+                    <BarChart data={dashboardProductQuantity}>
                         <defs>
                             <linearGradient
                                 id="barColor"
@@ -52,12 +78,12 @@ export function DashboardBarChart({ data }) {
                         />
                         <Bar
                             onClick={handleClick}
-                            dataKey="total"
+                            dataKey="product_qty"
                             radius={[4, 4, 0, 0]}
                             fill="url(#barColor)"
                         >
                             <LabelList 
-                                dataKey="total" 
+                                dataKey="product_qty" 
                                 position="center" 
                                 style={{
                                     fill: "#fff",
@@ -75,8 +101,12 @@ export function DashboardBarChart({ data }) {
                                                     <div
                                                         className="flex flex-col gap-1"
                                                         key={k}>
-                                                        <span className="text-[0.70rem] uppercase text-muted-foreground">{i?.payload?.name}</span>
-                                                        <span className="font-bold">{i?.payload?.total}</span>
+                                                        <span className="text-[0.70rem] uppercase text-muted-foreground">
+                                                            {i?.payload?.name}
+                                                        </span>
+                                                        <span className="font-bold">
+                                                            {i?.payload?.total}
+                                                        </span>
                                                     </div>
                                                 ))}
                                             </div>

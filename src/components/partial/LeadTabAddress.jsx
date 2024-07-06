@@ -6,6 +6,8 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { Separator } from "../ui/separator";
 import { Input } from "../ui/input";
+import { fetchApi } from "@/helpers/h";
+import { useDataStore } from "@/store/data";
 
 export const LeadTabAddress = ({ lead }) => {
     const postLoading = useLoading((state) => state.postLoading);
@@ -14,20 +16,49 @@ export const LeadTabAddress = ({ lead }) => {
     const params = useParams();
 
     const [data, setData] = useState({
-        company_name: lead.organisation.company_name || "",
-        job_title: lead.organisation.job_title || "",
-        city: lead.organisation.city || "",
-        state: lead.organisation.state || "",
-        zip_code: lead.organisation.zip_code || "",
-        country: lead.organisation.country || "",
-        website: lead.organisation.website || "",
-        street: lead.organisation.street || ""
+        company_name: lead.organisation?.company_name || "",
+        job_title: lead.organisation?.job_title || "",
+        city: lead.organisation?.city || "",
+        state: lead.organisation?.state || "",
+        zip_code: lead.organisation?.zip_code || "",
+        country: lead.organisation?.country || "",
+        website: lead.organisation?.website || "",
+        street: lead.organisation?.street || ""
     });
+
+    const {
+        triggerLead,
+        setTriggerLead
+    } = useDataStore();
 
     const handleSubmit = async () => {
         postLoadingSet();
-        const res = await updateLead(params.id, data);
+        const res = await fetchApi({
+            url: "/leads/" + params.id,
+            method: "PUT",
+            data: {
+                title: lead.title,
+                category_id: lead.category_id,
+                segment_id: lead.segment_id,
+                product_id: lead.product_id,
+                lead_status_id: lead.master_lead_status_id,
+                lead_organisation_id: lead.lead_organisation_id,
+                organisation: {
+                    company_name: data.company_name,
+                    job_title: data.job_title,
+                    city: data.city,
+                    state: data.state,
+                    zip_code: data.zip_code,
+                    country: data.country,
+                    website: data.website,
+                    street: data.street
+                }
+            }
+        });
         postLoadingUnset();
+        if (res) {
+            setTriggerLead(!triggerLead);
+        }
     };
 
     return (

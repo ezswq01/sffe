@@ -35,7 +35,7 @@ export const LeadReport = () => {
         method: "GET",
     });
 
-    if (!product || !leadReport) return <Loader className="w-8 h-8 animate-spin" />;
+    if (!product || !leadReport) return <Loader className="w-3 h-3 animate-spin" />;
 
     return (
         <Fragment>

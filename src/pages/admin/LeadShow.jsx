@@ -34,13 +34,14 @@ export const LeadShow = () => {
         dep: [triggerLead],
     });
 
-    if (!lead) return <Loader className="animate-spin w-8 h-8" />;
+    if (!lead) return <Loader className="animate-spin w-3 h-3" />;
 
     return (
         <Fragment>
             <BreadcrumbIo breadcrumbs={breadcrumb(params.id)} />
             <div className="grid grid-cols-12 gap-4">
                 <div className="col-span-12 lg:col-span-8 bg-white p-4 rounded-lg">
+                    <h1 className="font-bold text-lg mb-5">{lead.title}</h1>
                     <Tabs defaultValue="lead">
                         <TabsList className="flex items-center justify-start flex-wrap h-auto space-y-1">
                             <TabsTrigger className="min-w-[150px]" value="lead">
@@ -82,11 +83,11 @@ export const LeadShow = () => {
                         </TabsContent>
                     </Tabs>
                 </div>
-                <div className="col-span-12 lg:col-span-4 bg-white p-4 rounded-lg">
-                    <div className="grid gap-5">
+                <div className="col-span-12 lg:col-span-4">
+                    <div className="bg-white p-4 rounded-lg grid gap-5">
                         <LeadAssignedUser lead={lead} />
-                        <LeadDetails />
-                        <LeadInformation />
+                        <LeadDetails lead={lead} />
+                        <LeadInformation lead={lead} />
                     </div>
                 </div>
             </div>

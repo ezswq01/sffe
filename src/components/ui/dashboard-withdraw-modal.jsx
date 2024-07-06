@@ -132,7 +132,7 @@ export const DashboardWithdrawModal = ({}) => {
                                 return toast.success(res.data.message);
                             }}
                         >
-                            {postLoading ? <Loader className="animate-spin w-8 h-8" /> : "Submit Request"}
+                            {postLoading ? <Loader className="animate-spin w-3 h-3" /> : "Submit Request"}
                         </Button>
                     </DialogFooter>
                 )}

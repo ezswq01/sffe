@@ -5,6 +5,8 @@ import { useLoading } from "@/store/global";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { Separator } from "../ui/separator";
+import { fetchApi } from "@/helpers/h";
+import { useDataStore } from "@/store/data";
 
 export const LeadTabNote =({ lead }) => {
     
@@ -20,10 +22,30 @@ export const LeadTabNote =({ lead }) => {
         note: lead.note || "",
     });
 
+    const {
+        triggerLead,
+        setTriggerLead
+    } = useDataStore();
+
     const handleSubmit = async () => {
         postLoadingSet();
-        const res = await updateLead(params.id, data);
+        const res = await fetchApi({
+            url: "/leads/" + params.id,
+            method: "PUT",
+            data: {
+                title: lead.title,
+                category_id: lead.category_id,
+                segment_id: lead.segment_id,
+                product_id: lead.product_id,
+                lead_status_id: lead.master_lead_status_id,
+                lead_service_id: lead.lead_service_id,
+                note: data.note
+            }
+        });
         postLoadingUnset();
+        if (res) {
+            setTriggerLead(!triggerLead);
+        }
     };
 
     return (

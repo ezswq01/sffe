@@ -55,6 +55,29 @@ export const fetchApi = async ({
         // if canceled
         if (axios.isCancel(error)) return;
 
+        // custom validation
+        if (error.response?.status == 400) {
+            toast((t) => {
+                    return (
+                        <div className="flex items-start gap-3 capitalize">
+                            <CircleAlert
+                                size="18"
+                                strokeWidth="2"
+                                className="text-red-500 mt-[1px]"
+                            />
+                            <div className="min-w-[250px] max-w-[250px]">
+                                {error.response.data.messages.at(0) || "Server Error"}
+                            </div>
+                        </div>
+                    );
+                },
+                {
+                    duration: 5000
+                }
+            );
+            return;
+        }
+
         // validation
         if (error.response?.status == 422) {
             for (let key in error.response.data.messages) {

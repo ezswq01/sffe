@@ -75,7 +75,7 @@ export const LeadReportFilter = ({date, setDate}) => {
         additionalParams: {}
     });
 
-    if (!user || !contentType || !product || !segment) return <Loader className="w-8 h-8 animate-spin" />;
+    if (!user || !contentType || !product || !segment) return <Loader className="w-3 h-3 animate-spin" />;
 
     const handleChange = (e) => {
         setDataFilter({

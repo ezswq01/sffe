@@ -20,12 +20,29 @@ export const useDataStore = create((set, get) => ({
 
     lead: false,
     setLead: (data) => set({ lead: data }),
+
     triggerLead: false,
-    setTriggerLead: (data) => set({ triggerLead: data }),
+    setTriggerLead: (data) => set({ 
+        triggerLead: data 
+    }),
 
     setting: false,
     setSetting: (data) => set({ setting: data }),
     
     leadStatus: false,
     setLeadStatus: (data) => set({ leadStatus: data }),
+
+    category: false,
+    setCategory: (data) => set({ category: data }),
+
+    triggerDashboard: 0,
+    setTriggerDashboard: (data) => set({ 
+        triggerDashboard: get().triggerDashboard + 1 
+    }),
+
+    dashboardLead: false,
+    setDashboardLead: (data) => set({ dashboardLead: data }),
+
+    dashboardProductQuantity: false,
+    setDashboardProductQuantity: (data) => set({ dashboardProductQuantity: data }),
 }))

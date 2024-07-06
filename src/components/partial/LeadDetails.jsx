@@ -1,7 +1,7 @@
 import moment from "moment";
 import {rupiah} from "@/lib/utils";
 
-export function LeadDetails() {
+export function LeadDetails({ lead }) {
     return (
         <div className="flex flex-col gap-2">
             <h4 className="text-md font-bold">Details</h4>
@@ -9,49 +9,47 @@ export function LeadDetails() {
                 <div className="flex items-center">
                     <div className="font-medium text-sm">Value</div>
                 </div>
-                <div className="font-bold text-sm">{rupiah(Math.floor(Math.random() * 8000000))}</div>
+                <div className="font-bold text-sm">{rupiah(lead.value_price || 0)}</div>
             </div>
             <div className="px-3 py-2 rounded-md bg-muted flex justify-between items-center gap-3">
                 <div className="flex items-center">
                     <div className="font-medium text-sm">Status</div>
                 </div>
-                <div className="font-bold text-sm">New</div>
+                <div className="font-bold text-sm">
+                    {lead.master_lead_status?.name || "--"}
+                </div>
             </div>
             <div className="px-3 py-2 rounded-md bg-muted flex justify-between items-center gap-3">
                 <div className="flex items-center">
                     <div className="font-medium text-sm">Published on</div>
                 </div>
-                <div className="font-bold text-sm">{moment().format("ddd, MMM YYYY")}</div>
+                <div className="font-bold text-sm">
+                    {moment(lead.created_at).format("ddd, MMM YYYY")}
+                </div>
             </div>
             <div className="px-3 py-2 rounded-md bg-muted flex justify-between items-center gap-3">
                 <div className="flex items-center">
                     <div className="font-medium text-sm">Category</div>
                 </div>
-                <div className="font-bold text-sm">Mining</div>
+                <div className="font-bold text-sm">
+                    {lead.category?.name || "--"}
+                </div>
             </div>
             <div className="px-3 py-2 rounded-md bg-muted flex justify-between items-center gap-3">
                 <div className="flex items-center">
-                    <div className="font-medium text-sm">Contacted</div>
+                    <div className="font-medium text-sm">Win Probability</div>
                 </div>
-                <div className="font-bold text-sm">--</div>
-            </div>
-            <div className="px-3 py-2 rounded-md bg-muted flex justify-between items-center gap-3">
-                <div className="flex items-center">
-                    <div className="font-medium text-sm">Telephone</div>
+                <div className="font-bold text-sm">
+                    {lead.probability || "0"} % 
                 </div>
-                <div className="font-bold text-sm">--</div>
             </div>
             <div className="px-3 py-2 rounded-md bg-muted flex justify-between items-center gap-3">
                 <div className="flex items-center">
                     <div className="font-medium text-sm">Email</div>
                 </div>
-                <div className="font-bold text-sm">--</div>
-            </div>
-            <div className="px-3 py-2 rounded-md bg-muted flex justify-between items-center gap-3">
-                <div className="flex items-center">
-                    <div className="font-medium text-sm">Source</div>
+                <div className="font-bold text-sm">
+                    {lead.email || "--"}
                 </div>
-                <div className="font-bold text-sm">--</div>
             </div>
         </div>
     );

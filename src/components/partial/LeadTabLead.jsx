@@ -6,6 +6,8 @@ import { useParams } from "react-router-dom";
 import { Separator } from "../ui/separator";
 import { InputFile } from "../ui/input-file";
 import ReactQuill from "react-quill";
+import { fetchApi } from "@/helpers/h";
+import { useDataStore } from "@/store/data";
 
 export const LeadTabLead = ({ lead }) => {
     
@@ -18,13 +20,32 @@ export const LeadTabLead = ({ lead }) => {
         data, setData
     ] = useState({
         description: lead.description || "",
-        files: lead.files || []
     });
+
+    const {
+        triggerLead,
+        setTriggerLead
+    } = useDataStore();
 
     const handleSubmit = async () => {
         postLoadingSet();
-        const res = await updateLead(params.id, data);
+        const res = await fetchApi({
+            url: "/leads/" + params.id,
+            method: "PUT",
+            data: {
+                title: lead.title,
+                category_id: lead.category_id,
+                segment_id: lead.segment_id,
+                product_id: lead.product_id,
+                lead_status_id: lead.master_lead_status_id,
+                lead_service_id: lead.lead_service_id,
+                description: data.description
+            }
+        });
         postLoadingUnset();
+        if (res) {
+            setTriggerLead(!triggerLead);
+        }
     };
 
     return (
@@ -41,26 +62,6 @@ export const LeadTabLead = ({ lead }) => {
                         });
                     }}
                 />
-            </div>
-            <Separator className="my-6" />
-            <div className="flex flex-col gap-5">
-                <h4 className="text-md ">File Attachments</h4>
-                <div className="text-sm text-muted-foreground flex gap-1">No file uploaded yet</div>
-                <div className="flex">
-                    <InputFile
-                        id="app_image"
-                        name="app_image"
-                        placeholder="Click to upload file"
-                        required
-                        defaultValue={lead.image}
-                        onChange={(e) => {
-                            setData({
-                                ...data,
-                                app_image: e.target.files[0]
-                            });
-                        }}
-                    />
-                </div>
             </div>
             <Separator className="my-6" />
             <div className="flex justify-end">

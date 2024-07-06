@@ -1,4 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useFetch } from "@/hooks/useFetch";
+import { useDataStore } from "@/store/data";
+import { Loader } from "lucide-react";
 import { Fragment } from "react";
 
 export const DashboardLead = () => {
@@ -14,46 +17,80 @@ export const DashboardLead = () => {
             </CardContent>
         </Card>
     );
-
-    function ScoreCardLeads() {
-        return (
-            <Fragment>
-                <Card className="bg-blue-300/50">
-                    <CardHeader className="pb-2">
-                        <CardDescription className="text-primary">New</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
-                    </CardHeader>
-                    <CardContent></CardContent>
-                </Card>
-                <Card className="bg-violet-300/50">
-                    <CardHeader className="pb-2">
-                        <CardDescription className="text-primary">Prospect</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
-                    </CardHeader>
-                    <CardContent></CardContent>
-                </Card>
-                <Card className="bg-yellow-300/50">
-                    <CardHeader className="pb-2">
-                        <CardDescription className="text-primary">Hot Prospect</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
-                    </CardHeader>
-                    <CardContent></CardContent>
-                </Card>
-                <Card className="bg-red-300/50">
-                    <CardHeader className="pb-2">
-                        <CardDescription className="text-primary">Disqualified</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
-                    </CardHeader>
-                    <CardContent></CardContent>
-                </Card>
-                <Card className="bg-green-300/50">
-                    <CardHeader className="pb-2">
-                        <CardDescription className="text-primary">Account</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
-                    </CardHeader>
-                    <CardContent></CardContent>
-                </Card>
-            </Fragment>
-        );
-    }
 };
+
+export function ScoreCardLeads() {
+
+    const {
+        dashboardLead,
+        setDashboardLead,
+        triggerDashboard,
+        setTriggerDashboard
+    } = useDataStore();
+
+    useFetch({
+        url: "/dashboards/leads",
+        method: "GET",
+        rf: () => {
+            setDashboardLead(false);
+        },
+        f: (d) => {
+            setDashboardLead(d);
+        },
+        dep: [triggerDashboard]
+    });
+
+    if (!dashboardLead) return (
+        <Loader className="w-3 h-3 animate-spin" />
+    );
+
+    return (
+        <Fragment>
+            <Card className="bg-blue-300/50">
+                <CardHeader className="pb-2">
+                    <CardDescription className="text-primary">New</CardDescription>
+                    <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
+                        {dashboardLead.find((data) => data.id === 1)?.lead_count}
+                    </CardTitle>
+                </CardHeader>
+                <CardContent></CardContent>
+            </Card>
+            <Card className="bg-violet-300/50">
+                <CardHeader className="pb-2">
+                    <CardDescription className="text-primary">Prospect</CardDescription>
+                    <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
+                        {dashboardLead.find((data) => data.id === 2)?.lead_count}
+                    </CardTitle>
+                </CardHeader>
+                <CardContent></CardContent>
+            </Card>
+            <Card className="bg-yellow-300/50">
+                <CardHeader className="pb-2">
+                    <CardDescription className="text-primary">Hot Prospect</CardDescription>
+                    <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
+                        {dashboardLead.find((data) => data.id === 3)?.lead_count}
+                    </CardTitle>
+                </CardHeader>
+                <CardContent></CardContent>
+            </Card>
+            <Card className="bg-red-300/50">
+                <CardHeader className="pb-2">
+                    <CardDescription className="text-primary">Disqualified</CardDescription>
+                    <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
+                        {dashboardLead.find((data) => data.id === 4)?.lead_count}
+                    </CardTitle>
+                </CardHeader>
+                <CardContent></CardContent>
+            </Card>
+            <Card className="bg-green-300/50">
+                <CardHeader className="pb-2">
+                    <CardDescription className="text-primary">Account</CardDescription>
+                    <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
+                        {dashboardLead.find((data) => data.id === 5)?.lead_count}
+                    </CardTitle>
+                </CardHeader>
+                <CardContent></CardContent>
+            </Card>
+        </Fragment>
+    );
+}

@@ -27,25 +27,21 @@ export function LeadAssignedUser({ lead }) {
                             key={u.id}
                             className={cx(
                                 "text-sm text-blue-400 px-2 py-1",
-                                "border border-primary border-[1px]",
-                                "bg-primary text-white rounded-md flex gap-4 items-center"
+                                "border border-white border-[1px]",
+                                "bg-white text-primary rounded-md flex gap-4 items-center"
                             )}
                         >
                             <Link className="uppercase leading-[28px]">{u.name}</Link>
-                            <button className="text-destructive">
-                                <Trash2 className="w-4 h-4" />
-                            </button>
                         </div>
                     ))}
                     <div
                         className={cx(
                             "text-sm text-blue-400 px-2 py-1",
-                            "border border-primary border-[1px]",
-                            "bg-primary text-white rounded-md flex gap-4 items-center"
+                            "text-primary rounded-md flex gap-4 items-center"
                         )}
                     >
                         <button
-                            className="text-white h-[28px]"
+                            className="text-primary h-[28px]"
                             onClick={(e) => {
                                 open({
                                     title: "Assign User",
@@ -70,8 +66,8 @@ export function AddUserForm({
  }) {
 
     const {
-        triggerShowLead,
-        setTriggerShowLead,
+        triggerLead,
+        setTriggerLead,
         user,
         setUser
     } = useDataStore();
@@ -117,11 +113,11 @@ export function AddUserForm({
         postLoadingUnset();
         if (res) {
             close();
-            setTriggerShowLead(!triggerShowLead);
+            setTriggerLead(!triggerLead);
         }
     };
 
-    if (!user) return <Loader className="animate-spin w-8 h-8" />;
+    if (!user) return <Loader className="animate-spin w-3 h-3" />;
 
     return (
         <div className="grid gap-4">

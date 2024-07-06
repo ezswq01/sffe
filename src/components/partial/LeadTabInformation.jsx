@@ -6,6 +6,9 @@ import { useParams } from "react-router-dom";
 import { Separator } from "../ui/separator";
 import { Input } from "../ui/input";
 import { CalendarIo } from "../ui/calendar-io";
+import { fetchApi } from "@/helpers/h";
+import moment from "moment";
+import { useDataStore } from "@/store/data";
 
 export const LeadTabInformation = ({ lead }) => {
     
@@ -18,18 +21,49 @@ export const LeadTabInformation = ({ lead }) => {
         data, 
         setData
     ] = useState({
-        sub_client_name: lead.information.sub_client_name || "",
-        business_line: lead.information.business_line || "",
-        probability: lead.information.probability || "",
-        project_title: lead.information.project_title || "",
-        quotation_number: lead.information.quotation_number || "",
-        deployment_date: lead.information.deployment_date || ""
+        sub_client_name: lead.information?.sub_client_name || "",
+        business_line: lead.information?.business_line || "",
+        probability: lead.information?.probability || "",
+        project_title: lead.information?.project_title || "",
+        quotation_number: lead.information?.quotation_number || "",
+        deployment_date: lead.information?.deployment_date || ""
     });
+
+    const {
+        triggerLead,
+        setTriggerLead
+    } = useDataStore();
 
     const handleSubmit = async () => {
         postLoadingSet();
-        const res = await updateLead(params.id, data);
+        const res = await fetchApi({
+            url: "/leads/" + params.id,
+            method: "PUT",
+            data: {
+                title: lead.title,
+                category_id: lead.category_id,
+                segment_id: lead.segment_id,
+                product_id: lead.product_id,
+                lead_status_id: lead.master_lead_status_id,
+                lead_information_id: lead.lead_information_id,
+                information: {
+                    sub_client_name: data.sub_client_name,
+                    business_line: data.business_line,
+                    probability: data.probability,
+                    project_title: data.project_title,
+                    quotation_number: data.quotation_number,
+                    deployment_date: data.deployment_date ? moment(
+                        data.deployment_date
+                    ).format(
+                        "YYYY-MM-DD HH:mm:ss"
+                    ) : null
+                }
+            }
+        });
         postLoadingUnset();
+        if (res) {
+            setTriggerLead(!triggerLead);
+        }
     };
 
     return (

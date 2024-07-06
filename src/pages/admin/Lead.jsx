@@ -32,7 +32,7 @@ export const Lead = () => {
         ]
     });
 
-    if (!lead) return <Loader className="animate-spin w-8 h-8" />;
+    if (!lead) return <Loader className="animate-spin w-3 h-3" />;
 
     return (
         <Fragment>

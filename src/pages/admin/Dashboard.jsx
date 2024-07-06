@@ -14,12 +14,12 @@ export function Dashboard() {
 
     return (
         <div className="grid xl:grid-cols-12 gap-4">
-            <DashboardFilter date={date} setDate={setDate} />
-            <DashboardQuantityScoreCard />
-            <DashboardLineChart />
+            {/* <DashboardFilter date={date} setDate={setDate} /> */}
+            {/* <DashboardQuantityScoreCard /> */}
+            {/* <DashboardLineChart /> */}
             <DashboardBarChart />
-            <DashboardPotentialValue />
-            <DashboardSecureLogistic />
+            {/* <DashboardPotentialValue /> */}
+            {/* <DashboardSecureLogistic /> */}
             <DashboardLead />
         </div>
     );
