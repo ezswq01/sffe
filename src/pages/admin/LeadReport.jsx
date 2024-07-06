@@ -19,7 +19,7 @@ export const LeadReport = () => {
 
     useFetch({
         method: "GET",
-        url: "/products/list?",
+        url: "/products/search?",
         condition: !product,
         f: (d) => {
             if (!product) {
@@ -31,7 +31,7 @@ export const LeadReport = () => {
     const {
         data: leadReport,
     } = useFetch({
-        url: "/leads",
+        url: "/leads/search",
         method: "GET",
     });
 
@@ -55,7 +55,7 @@ export const LeadReport = () => {
                 <CardContent className="overflow-x-auto">
                     <table className="w-full border-collapse border border-muted-foreground/50">
                         <LeadReportTableHead products={product} />
-                        <LeadReportTableBody data={leadReport} products={product} />
+                        {/* <LeadReportTableBody data={leadReport} products={product} /> */}
                     </table>
                 </CardContent>
             </Card>
