@@ -10,9 +10,13 @@ export const DashboardQuantityScoreCard = () => {
         data, 
         setData
     } = useFetch({
-        url: "/dashboards/products/quantity",
+        url: "/dashboards/products/value",
         method: "GET",
     });
+
+    console.log(
+        data
+    )
     
     return (
         <Card className="xl:col-span-12">

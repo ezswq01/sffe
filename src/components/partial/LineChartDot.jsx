@@ -1,3 +1,5 @@
+import { rupiah } from "@/lib/utils";
+
 export function DotValue(props) {
     const { cx, cy, stroke, payload, value } = props;
     return (
@@ -9,7 +11,7 @@ export function DotValue(props) {
                 fill={stroke}
                 fontSize={12}
                 textAnchor="middle">
-                {value}
+                {rupiah(value)}
             </text>
             <circle
                 cx={cx}

@@ -3,7 +3,7 @@ import { Fragment } from "react";
 
 export const DashboardPotentialValue = () => {
     return (
-        <Card className="xl:col-span-6">
+        <Card className="xl:col-span-12">
             <CardHeader className="pb-5">
                 <CardTitle>Potential Value</CardTitle>
             </CardHeader>
