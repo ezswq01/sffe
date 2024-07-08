@@ -16,7 +16,7 @@ export function Dashboard() {
         <div className="grid xl:grid-cols-12 gap-4">
             {/* <DashboardFilter date={date} setDate={setDate} /> */}
             {/* <DashboardQuantityScoreCard /> */}
-            {/* <DashboardLineChart /> */}
+            <DashboardLineChart />
             <DashboardBarChart />
             {/* <DashboardPotentialValue /> */}
             {/* <DashboardSecureLogistic /> */}

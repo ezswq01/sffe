@@ -40,6 +40,9 @@ export const useDataStore = create((set, get) => ({
         triggerDashboard: get().triggerDashboard + 1 
     }),
 
+    dashboardValueMonth: false,
+    setDashboardValueMonth: (data) => set({ dashboardValueMonth: data }),
+
     dashboardLead: false,
     setDashboardLead: (data) => set({ dashboardLead: data }),
 

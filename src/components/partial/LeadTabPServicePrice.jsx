@@ -60,7 +60,7 @@ export const LeadTabServicePrice =({ lead }) => {
         <div className="p-6 border mt-6 rounded-lg">
             <div className="grid md:grid-cols-2 grid-cols-1 gap-6">
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md ">Value Price</h4>
+                    <h4 className="text-md ">Potential Value Price</h4>
                     <Input 
                         placeholder="Enter your value price" 
                         value={data.value_price}

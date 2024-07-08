@@ -29,6 +29,7 @@ export function LeadCreate(item) {
         first_name: "",
         last_name: "",
         email: "",
+        value_price: "",
         product_id: null,
         segment_id: null,
         assigned_user: null,
@@ -195,6 +196,20 @@ export function LeadCreate(item) {
                                 type="email"
                                 placeholder="Enter email"
                                 value={inputData.email || ""}
+                                onChange={handleChange}
+                            />
+                        </div>
+                        <div className="grid gap-4 mx-1">
+                            <Label
+                                htmlFor="value_price"
+                            >
+                                Potential Value
+                            </Label>
+                            <Input
+                                id="value_price"
+                                name="value_price"
+                                placeholder="Enter potential value"
+                                value={inputData.value_price || ""}
                                 onChange={handleChange}
                             />
                         </div>

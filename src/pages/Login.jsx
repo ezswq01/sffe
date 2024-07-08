@@ -46,7 +46,7 @@ export function Login() {
                 <div className="relative z-20 mt-auto">
                     <blockquote className="space-y-2">
                         <p className="text-lg">
-                            Software House Indonesia, <span className="italic font-bold">DIRAIT</span>.
+                            Cash Handling Company, <span className="italic font-bold">BRINKS</span>.
                         </p>
                     </blockquote>
                 </div>

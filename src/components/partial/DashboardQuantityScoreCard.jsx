@@ -1,8 +1,19 @@
-import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/components/ui/card";
-import {dashboardBar} from "@/const/data";
-import {Fragment} from "react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { dashboardBar } from "@/const/data";
+import { useFetch } from "@/hooks/useFetch";
+import { Loader } from "lucide-react";
+import { Fragment } from "react";
 
 export const DashboardQuantityScoreCard = () => {
+
+    const {
+        data, 
+        setData
+    } = useFetch({
+        url: "/dashboards/products/quantity",
+        method: "GET",
+    });
+    
     return (
         <Card className="xl:col-span-12">
             <CardHeader className="pb-2">
@@ -11,18 +22,26 @@ export const DashboardQuantityScoreCard = () => {
                 </CardTitle>
             </CardHeader>
             <CardContent>
-                <div className="grid md:grid-cols-4 gap-4">
-                    <ScoreCardProduct />
-                </div>
+                {
+                    !data ? (
+                        <Loader className="w-3 h-3 animate-spin" />
+                    ) : (
+                        <div className="grid md:grid-cols-4 gap-4">
+                            <ScoreCardProduct data={data} />
+                        </div>
+                    )
+                }
             </CardContent>
         </Card>
     );
 };
 
-export function ScoreCardProduct() {
+export function ScoreCardProduct({
+    data
+}) {
     return (
         <Fragment>
-            {dashboardBar.map((item, index) => (
+            {data.map((item, index) => (
                 <Card key={index}>
                     <CardHeader className="pb-2">
                         <CardDescription>{item.name}</CardDescription>
