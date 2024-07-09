@@ -18,13 +18,14 @@ export function DashboardLineChart({ data }) {
     const open = useModal((state) => state.open);
 
     const {
-        dashboardValueMonth,
-        setDashboardValueMonth,
         triggerDashboard,
         setTriggerDashboard
     } = useDataStore();
 
-    useFetch({
+    const {
+        data: dashboardValueMonth,
+        setData: setDashboardValueMonth
+    } = useFetch({
         url: "/dashboards/products/weeks?" + params.toString(),
         method: "GET",
         rf: () => {

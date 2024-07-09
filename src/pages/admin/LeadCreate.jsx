@@ -15,6 +15,7 @@ import { useNavigate } from "react-router-dom";
 import { useDataStore } from "@/store/data";
 import { fetchApi } from "@/helpers/h";
 import { Checkbox } from "@/components/ui/checkbox";
+import { cx } from "class-variance-authority";
 
 export function LeadCreate(item) {
 
@@ -134,7 +135,7 @@ export function LeadCreate(item) {
     ) return <Loader className="w-3 h-3 animate-spin" />;
 
     return (
-        <div className="max-w-[768px] mx-auto w-full grid gap-4 md:gap-8">
+        <div className="max-w-[1200px] mx-auto w-full grid gap-4 md:gap-8">
             <BreadcrumbIo breadcrumbs={breadcrumb} />
             <Card>
                 <CardHeader>
@@ -142,7 +143,7 @@ export function LeadCreate(item) {
                     <CardDescription>* Required</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <div className="grid gap-5">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div className="grid gap-4 mx-1">
                             <Label
                                 htmlFor="title"
@@ -228,7 +229,7 @@ export function LeadCreate(item) {
                                 onChange={(v) => {
                                     setInputData({
                                         ...inputData,
-                                        product_id: v.value
+                                        product_id: v?.value
                                     });
                                 }}
                             />
@@ -248,7 +249,7 @@ export function LeadCreate(item) {
                                 onChange={(v) => {
                                     setInputData({
                                         ...inputData,
-                                        segment_id: v.value
+                                        segment_id: v?.value
                                     });
                                 }}
                             />
@@ -268,7 +269,7 @@ export function LeadCreate(item) {
                                 onChange={(v) => {
                                     setInputData({
                                         ...inputData,
-                                        category_id: v.value
+                                        category_id: v?.value
                                     });
                                 }}
                             />
@@ -290,8 +291,9 @@ export function LeadCreate(item) {
                                 }}
                             />
                         </div>
-                        <div className="flex items-center gap-2 mx-1">
+                        <div className="flex items-center gap-2 mx-1 md:col-span-2 col-span-1">
                             <Checkbox
+                                id="is_published"
                                 checked={inputData.is_published}
                                 onCheckedChange={(v) => {
                                     setInputData({
@@ -300,7 +302,14 @@ export function LeadCreate(item) {
                                     });
                                 }}
                             />
-                            <Label htmlFor="">Is Published</Label>
+                            <Label 
+                                htmlFor="is_published"
+                                className={cx(
+                                    "text-sm",
+                                )}
+                            >
+                                Is Published
+                            </Label>
                         </div>
                     </div>
                 </CardContent>

@@ -23,7 +23,6 @@ export const LeadTabInformation = ({ lead }) => {
     ] = useState({
         sub_client_name: lead.information?.sub_client_name || "",
         business_line: lead.information?.business_line || "",
-        probability: lead.information?.probability || "",
         project_title: lead.information?.project_title || "",
         quotation_number: lead.information?.quotation_number || "",
         deployment_date: lead.information?.deployment_date || ""
@@ -49,7 +48,6 @@ export const LeadTabInformation = ({ lead }) => {
                 information: {
                     sub_client_name: data.sub_client_name,
                     business_line: data.business_line,
-                    probability: data.probability,
                     project_title: data.project_title,
                     quotation_number: data.quotation_number,
                     deployment_date: data.deployment_date ? moment(
@@ -91,19 +89,6 @@ export const LeadTabInformation = ({ lead }) => {
                             setData({
                                 ...data,
                                 business_line: e.target.value
-                            });
-                        }}
-                    />
-                </div>
-                <div className="flex flex-col gap-5">
-                    <h4 className="text-md ">Probability</h4>
-                    <Input 
-                        placeholder="Enter your probability (%)" 
-                        value={data.probability}
-                        onChange={(e) => {
-                            setData({
-                                ...data,
-                                probability: e.target.value
                             });
                         }}
                     />
