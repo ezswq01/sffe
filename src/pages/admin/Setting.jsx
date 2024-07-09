@@ -13,13 +13,21 @@ import { useLoading } from "@/store/global";
 import { InputFile } from "@/components/ui/input-file";
 import { useDataStore } from "@/store/data";
 import { fetchApi } from "@/helpers/h";
+import { useAuth } from "@/store/login";
 
 export function Setting(item) {
     const breadcrumb = useBreadcrumb((state) => state.setting);
-    const postLoading = useLoading((state) => state.postLoading);
-    const postLoadingSet = useLoading((state) => state.postLoadingSet);
-    const postLoadingUnset = useLoading((state) => state.postLoadingUnset);
     const update = useSetting((state) => state.update);
+
+    const {
+        postLoading,
+        postLoadingSet,
+        postLoadingUnset
+    } = useLoading();
+
+    const {
+        postLogout
+    } = useAuth();
 
     const [
         inputData, 
@@ -111,6 +119,15 @@ export function Setting(item) {
                 </CardContent>
             </Card>
             <div>
+                <Button
+                    variant="destructive"
+                    onClick={() => {
+                        if (!confirm("Are you sure you want to logout?")) return;
+                        postLogout();
+                    }}
+                >
+                    Logout
+                </Button>
                 <Button
                     className="float-end"
                     variant="default"
