@@ -7,6 +7,7 @@ import { Loader } from "lucide-react";
 import { useFetch } from "@/hooks/useFetch";
 import moment from "moment";
 import { rupiah } from "@/lib/utils";
+import { nFormatter } from "@/helpers/h";
 
 const params = new URLSearchParams({
     month: moment().format("MM"),
@@ -63,6 +64,11 @@ export function DashboardLineChart({ data }) {
                                     style={{
                                         fontSize: "0.75rem"
                                     }}
+                                    tickFormatter={
+                                        (value) => {
+                                            return nFormatter(value, 1);
+                                        }
+                                    }
                                 />
                                 <Tooltip 
                                     formatter={

@@ -1,65 +1,59 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { nFormatter } from "@/helpers/h";
+import { useFetch } from "@/hooks/useFetch";
+import { Loader } from "lucide-react";
 import { Fragment } from "react";
 
 export const DashboardPotentialValue = () => {
+    const {data, setData} = useFetch({
+        url: "/dashboards/products/potential-value",
+        method: "GET"
+    });
+
     return (
         <Card className="xl:col-span-12">
             <CardHeader className="pb-5">
                 <CardTitle>Potential Value</CardTitle>
             </CardHeader>
             <CardContent>
-                <div className="grid md:grid-cols-3 gap-4">
-                    <ScoreCardProduct />
-                </div>
+                {
+                    !data ? (
+                        <Loader className="w-3 h-3 animate-spin" />
+                    ) : (
+                        <div className="grid md:grid-cols-4 gap-4">
+                            <ScoreCardProduct data={data} />
+                        </div>
+                    )
+                }
             </CardContent>
         </Card>
     );
 
-    function ScoreCardProduct() {
+    function ScoreCardProduct({data}) {
         return (
             <Fragment>
-                <Card>
-                    <CardHeader className="pb-2">
-                        <CardDescription>STC Reguler</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
-                    </CardHeader>
-                    <CardContent></CardContent>
-                </Card>
-                <Card>
-                    <CardHeader className="pb-2">
-                        <CardDescription>STC Adhoc</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
-                    </CardHeader>
-                    <CardContent></CardContent>
-                </Card>
-                <Card>
-                    <CardHeader className="pb-2">
-                        <CardDescription>ATM Reguler</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
-                    </CardHeader>
-                    <CardContent></CardContent>
-                </Card>
-                <Card>
-                    <CardHeader className="pb-2">
-                        <CardDescription>CDM Reguler</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
-                    </CardHeader>
-                    <CardContent></CardContent>
-                </Card>
-                <Card>
-                    <CardHeader className="pb-2">
-                        <CardDescription>COS Reguler</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
-                    </CardHeader>
-                    <CardContent></CardContent>
-                </Card>
-                <Card>
-                    <CardHeader className="pb-2">
-                        <CardDescription>COS Adhoc</CardDescription>
-                        <CardTitle className="text-4xl md:text-3xl lg:text-4xl">{Math.floor(Math.random() * 20) + 5}</CardTitle>
-                    </CardHeader>
-                    <CardContent></CardContent>
-                </Card>
+                {data.map((item, index) => (
+                    <Fragment key={index}>
+                        <Card>
+                            <CardHeader className="pb-2">
+                                <CardDescription>{item.name} Reguler</CardDescription>
+                                <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
+                                    {nFormatter(item.total_regular, 1)}
+                                </CardTitle>
+                            </CardHeader>
+                            <CardContent></CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader className="pb-2">
+                                <CardDescription>{item.name} AdHoc</CardDescription>
+                                <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
+                                    {nFormatter(item.total_adhoc, 1)}
+                                </CardTitle>
+                            </CardHeader>
+                            <CardContent></CardContent>
+                        </Card>
+                    </Fragment>
+                ))}
             </Fragment>
         );
     }

@@ -57,7 +57,8 @@ export const fetchApi = async ({
 
         // custom validation
         if (error.response?.status == 400) {
-            toast((t) => {
+            toast(
+                (t) => {
                     return (
                         <div className="flex items-start gap-3 capitalize">
                             <CircleAlert
@@ -82,7 +83,8 @@ export const fetchApi = async ({
         if (error.response?.status == 422) {
             for (let key in error.response.data.messages) {
                 Object.values(error.response.data.messages[key]).map((m) => {
-                    toast((t) => {
+                    toast(
+                        (t) => {
                             return (
                                 <div className="flex items-start gap-3 capitalize">
                                     <CircleAlert
@@ -90,9 +92,7 @@ export const fetchApi = async ({
                                         strokeWidth="2"
                                         className="text-red-500 mt-[1px]"
                                     />
-                                    <div className="min-w-[250px] max-w-[250px]">
-                                        {m[0]}
-                                    </div>
+                                    <div className="min-w-[250px] max-w-[250px]">{m[0]}</div>
                                 </div>
                             );
                         },
@@ -100,7 +100,7 @@ export const fetchApi = async ({
                             duration: 5000
                         }
                     );
-                })
+                });
             }
             return;
         }
@@ -126,4 +126,19 @@ export const fetchApi = async ({
             }
         );
     }
+};
+
+export const nFormatter = (num, digits) => {
+    const lookup = [
+        {value: 1, symbol: ""},
+        {value: 1e3, symbol: "k"},
+        {value: 1e6, symbol: "M"},
+        {value: 1e9, symbol: "G"},
+        {value: 1e12, symbol: "T"},
+        {value: 1e15, symbol: "P"},
+        {value: 1e18, symbol: "E"}
+    ];
+    const regexp = /\.0+$|(?<=\.[0-9]*[1-9])0+$/;
+    const item = lookup.findLast((item) => num >= item.value);
+    return item ? (num / item.value).toFixed(digits).replace(regexp, "").concat(item.symbol) : "0";
 };

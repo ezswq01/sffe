@@ -1,5 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { dashboardBar } from "@/const/data";
+import { nFormatter } from "@/helpers/h";
 import { useFetch } from "@/hooks/useFetch";
 import { Loader } from "lucide-react";
 import { Fragment } from "react";
@@ -13,10 +14,6 @@ export const DashboardQuantityScoreCard = () => {
         url: "/dashboards/products/value",
         method: "GET",
     });
-
-    console.log(
-        data
-    )
     
     return (
         <Card className="xl:col-span-12">
@@ -50,7 +47,7 @@ export function ScoreCardProduct({
                     <CardHeader className="pb-2">
                         <CardDescription>{item.name}</CardDescription>
                         <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
-                            {item.total}
+                            {nFormatter(item.total, 1)}
                         </CardTitle>
                     </CardHeader>
                     <CardContent></CardContent>

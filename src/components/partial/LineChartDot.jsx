@@ -1,3 +1,4 @@
+import { nFormatter } from "@/helpers/h";
 import { rupiah } from "@/lib/utils";
 
 export function DotValue(props) {
@@ -11,7 +12,7 @@ export function DotValue(props) {
                 fill={stroke}
                 fontSize={12}
                 textAnchor="middle">
-                {rupiah(value)}
+                {nFormatter(value)}
             </text>
             <circle
                 cx={cx}

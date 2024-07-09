@@ -18,7 +18,7 @@ export function Dashboard() {
             <DashboardQuantityScoreCard />
             <DashboardLineChart />
             <DashboardBarChart />
-            {/* <DashboardPotentialValue /> */}
+            <DashboardPotentialValue />
             {/* <DashboardSecureLogistic /> */}
             <DashboardLead />
         </div>
