@@ -128,7 +128,7 @@ export function Login() {
                         >
                             {postLoading ? <Loader className="animate-spin w-3 h-3" /> : "Login"}
                         </Button>
-                        <span className="text-muted-foreground text-sm text-center mt-5">Copyright 2023, DIRAIT.</span>
+                        <span className="text-muted-foreground text-sm text-center mt-5">Copyright 2023, BRINKS.</span>
                     </div>
                 </div>
             </div>
