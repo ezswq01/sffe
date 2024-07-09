@@ -38,7 +38,7 @@ export const DashboardPotentialValue = () => {
                             <CardHeader className="pb-2">
                                 <CardDescription>{item.name} Reguler</CardDescription>
                                 <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
-                                    {nFormatter(item.total_regular, 1)}
+                                    {nFormatter(item.total_reguler, 1)}
                                 </CardTitle>
                             </CardHeader>
                             <CardContent></CardContent>
