@@ -27,15 +27,6 @@ export const UserAction = ({ data }) => {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
                     <Link 
-                        to={"/admin/user/" + data.id}
-                        className="flex gap-[8px] items-center w-full"
-                    >
-                        <Eye size="16" />
-                        Summary
-                    </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                    <Link 
                         to={"/admin/user/" + data.id + "/edit"}
                         className="flex gap-[8px] items-center w-full"
                     >

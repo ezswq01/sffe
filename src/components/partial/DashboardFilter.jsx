@@ -8,25 +8,33 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Fragment } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useDataStore } from "@/store/data";
 
-export const DashboardFilter = ({ date, setDate }) => {
+export const DashboardFilter = () => {
+
+    const {
+        dashboardDateFilter,
+        setDashboardDateFilter,
+        dashboardTriggers
+    } = useDataStore();
+
     return (
         <div className="xl:col-span-12">
             <div className={cn("flex lg:flex-row flex-col gap-2")}>
                 <Popover>
                     <PopoverTrigger asChild>
                         <Button
-                            id="date"
+                            id="dashboardDateFilter"
                             variant={"outline"}
-                            className={cn("justify-start text-left font-normal w-[280px]", !date && "text-muted-foreground")}>
+                            className={cn("justify-start text-left font-normal w-[280px]", !dashboardDateFilter && "text-muted-foreground")}>
                             <CalendarIcon className="mr-2 h-4 w-4" />
-                            {date?.from ? (
-                                date.to ? (
+                            {dashboardDateFilter?.from ? (
+                                dashboardDateFilter.to ? (
                                     <Fragment>
-                                        {formatDate(date.from)} - {formatDate(date.to)}
+                                        {formatDate(dashboardDateFilter.from)} - {formatDate(dashboardDateFilter.to)}
                                     </Fragment>
                                 ) : (
-                                    formatDate(date.from)
+                                    formatDate(dashboardDateFilter.from)
                                 )
                             ) : (
                                 <span>Pick a date</span>
@@ -39,28 +47,18 @@ export const DashboardFilter = ({ date, setDate }) => {
                         <Calendar
                             initialFocus
                             mode="range"
-                            defaultMonth={date?.from}
-                            selected={date}
-                            onSelect={setDate}
+                            defaultMonth={dashboardDateFilter?.from}
+                            selected={dashboardDateFilter}
+                            onSelect={setDashboardDateFilter}
                             numberOfMonths={2}
                         />
                     </PopoverContent>
                 </Popover>
-                <Select>
-                    <SelectTrigger className="bg-white w-[280px]">
-                        <SelectValue placeholder="Select Lead Type" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectGroup>
-                            <SelectItem value="light">Light</SelectItem>
-                            <SelectItem value="dark">Dark</SelectItem>
-                            <SelectItem value="system">System</SelectItem>
-                        </SelectGroup>
-                    </SelectContent>
-                </Select>
                 <Button
                     variant="default"
-                    size="default">
+                    size="default"
+                    onClick={dashboardTriggers}
+                >
                     <span>Apply Filter</span>
                 </Button>
             </div>

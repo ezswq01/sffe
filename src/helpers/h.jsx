@@ -3,6 +3,8 @@ import Cookies from "js-cookie";
 import { CircleAlert, CircleCheck } from "lucide-react";
 import toast from "react-hot-toast";
 import _ from "lodash";
+import { subDays } from "date-fns";
+import moment from "moment";
 
 export const serverDomain = () => {
     return `${import.meta.env.VITE_BASE_URL}`;
@@ -152,5 +154,36 @@ export const roleOption = () => {
     return [
         {value: "admin", label: "Admin"},
         {value: "sales", label: "Sales"},
+    ];
+}
+
+export function defaultDate() {
+    return {
+        from: subDays(new Date(), 90),
+        to: new Date()
+    };
+}
+
+export function paramDateFormatter(
+    from = subDays(new Date(), 90),
+    to = new Date()
+) {
+    return {
+        start_date: moment(from).format("DD-MM-YYYY"),
+        end_date: moment(to).format("DD-MM-YYYY")
+    }
+}
+
+export function paramsFilterFormatter(data) {
+    return {
+        ...data,
+        ...paramDateFormatter(data.from, data.to)
+    }
+}
+
+export function reportingOption() {
+    return [
+        {value: "all_leads", label: "All Leads Report"},
+        {value: "users", label: "Users Report"},
     ];
 }

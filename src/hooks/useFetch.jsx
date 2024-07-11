@@ -21,6 +21,7 @@ export const useFetch = ({
     useEffect(() => {
         rf();
         if (condition == "" || condition == undefined || condition == null) return;
+        setData(null);
         const cancelToken = axios.CancelToken.source()
         const tryFetch = async () => {
             try {

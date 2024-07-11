@@ -1,4 +1,5 @@
 import {rupiah} from "@/lib/utils";
+import moment from "moment";
 import {Fragment} from "react";
 
 export const LeadReportTableBody = ({products, data}) => {
@@ -11,14 +12,14 @@ export const LeadReportTableBody = ({products, data}) => {
                             {i + 1}
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50">
-                            {d.client}
+                            {d.title}
                         </td>
                         {products.map((product, index) => (
                             <td
                                 key={index}
                                 className="px-3 py-1 font-normal border border-muted-foreground/50"
                             >
-                                {d.product_id === product.id ? d.qty : "-"}
+                                {d.product_id == product.id ? d.lead_service?.product_qty : "-"}
                             </td>
                         ))}
                         {products.map((product, index) => (
@@ -26,7 +27,7 @@ export const LeadReportTableBody = ({products, data}) => {
                                 key={index}
                                 className="px-3 py-1 font-normal border border-muted-foreground/50"
                             >
-                                {d.product_id === product.id ? rupiah(d.reguler) : "-"}
+                                {d.product_id === product.id ? rupiah(d.lead_service?.product_reg_val) : "-"}
                             </td>
                         ))}
                         {products.map((product, index) => (
@@ -34,39 +35,79 @@ export const LeadReportTableBody = ({products, data}) => {
                                 key={index}
                                 className="px-3 py-1 font-normal border border-muted-foreground/50"
                             >
-                                {d.product_id === product.id ? rupiah(d.adhoc) : "-"}
+                                {d.product_id === product.id ? rupiah(d.lead_service?.product_adhoc_val) : "-"}
                             </td>
                         ))}
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50">
-                            {rupiah(d.reguler * d.qty)}
+                            {rupiah(d.lead_service?.product_reg_val)}
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50">
-                            {rupiah(d.adhoc * d.qty)}
+                            {rupiah(d.lead_service?.product_adhoc_val)}
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50">
-                            {rupiah(d.sales_budget)}
+                            {rupiah(
+                                parseInt(d.lead_service?.product_adhoc_val) + parseInt(d.lead_service?.product_reg_val)
+                            )}
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50">
-                            {d.deployment_date}
+                            {rupiah(d.value_price)}
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50">
-                            {d.win_probability}%
+                            {moment(d.lead_information.deployment_date).format("YYYY-MM-DD")}
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50">
-                            {d.loss_probability}%
+                            {d.probability || 0}%
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50">
-                            {d.est_margin}%
+                            {d.lead_service?.margin || 0}%
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50">
-                            {d.segment}
+                            {d.segment?.name || "-"}
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50">
-                            {d.remarks}
+                            {d.note}
                         </td>
                     </tr>
                 );
             })}
+            <tr className="bg-green-200">
+                <td 
+                    colSpan={2 + products.length * 3}
+                    className="text-end border border-muted-foreground/50 px-3 py-1"
+                >
+                    TOTAL
+                </td>
+                <td className="text-end border border-muted-foreground/50 px-3 py-1">
+                    {rupiah(
+                        data.reduce(
+                            (acc, curr) => 
+                                acc + parseInt(curr.lead_service?.product_reg_val || 0)
+                            ,0
+                        )
+                    )}
+                </td>
+                <td className="text-end border border-muted-foreground/50 px-3 py-1">
+                    {rupiah(
+                        data.reduce(
+                            (acc, curr) => 
+                                acc + parseInt(curr.lead_service?.product_adhoc_val || 0)
+                            ,0
+                        )
+                    )}
+                </td>
+                <td className="text-end border border-muted-foreground/50 px-3 py-1">
+                    {rupiah(
+                        data.reduce(
+                            (acc, curr) => 
+                                acc 
+                                + parseInt(curr.lead_service?.product_adhoc_val || 0) 
+                                + parseInt(curr.lead_service?.product_reg_val || 0)
+                            ,0
+                        )
+                    )}
+                </td>
+                <td colSpan={6}></td>
+            </tr>
         </tbody>
     );
 };

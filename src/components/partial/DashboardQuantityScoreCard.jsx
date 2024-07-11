@@ -1,18 +1,29 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { dashboardBar } from "@/const/data";
-import { nFormatter } from "@/helpers/h";
+import { nFormatter, paramDateFormatter } from "@/helpers/h";
 import { useFetch } from "@/hooks/useFetch";
+import { useDataStore } from "@/store/data";
 import { Loader } from "lucide-react";
 import { Fragment } from "react";
 
 export const DashboardQuantityScoreCard = () => {
+    const { 
+        dt,
+        dashboardDateFilter 
+    } = useDataStore();
 
     const {
         data, 
         setData
     } = useFetch({
-        url: "/dashboards/products/value",
+        url: "/dashboards/products/value?" + new URLSearchParams(
+            paramDateFormatter(
+                dashboardDateFilter?.from,
+                dashboardDateFilter?.to
+            )
+        ),
         method: "GET",
+        dep: [dt]
     });
     
     return (

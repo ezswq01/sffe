@@ -1,13 +1,4 @@
 import moment from "moment";
-
-import {
-    Select,
-    SelectContent,
-    SelectGroup,
-    SelectItem,
-    SelectTrigger,
-    SelectValue
-} from "@/components/ui/select";
 import { CalendarIcon } from "@radix-ui/react-icons";
 import { cn, toSelect } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -24,30 +15,17 @@ import { CustomSelect } from "../ui/custom-select";
 import { useSegment } from "@/store/segment";
 import { addDays } from "date-fns";
 import { useDataStore } from "@/store/data";
-
-function defaultDate() {
-    return {
-        from: new Date(),
-        to: addDays(new Date(), 7)
-    };
-}
-
-function formatDate(date) {
-    return moment(date).format("MMM DD, YYYY");
-}
+import { defaultDate, reportingOption } from "@/helpers/h";
+import {
+    Select,
+    SelectContent,
+    SelectGroup,
+    SelectItem,
+    SelectTrigger,
+    SelectValue
+} from "@/components/ui/select";
 
 export const LeadReportFilter = ({date, setDate}) => {
-    const [
-        dataFilter, 
-        setDataFilter
-    ] = useState({
-        clients: "",
-        lead_types: "",
-        company_name: "",
-        product_id: "",
-        segment_id: "",
-        date: defaultDate()
-    });
 
     const {
         user,
@@ -56,40 +34,10 @@ export const LeadReportFilter = ({date, setDate}) => {
         setSegment,
         product,
         setProduct,
+        reportingTriggers,
+        reportingDataFilter: dataFilter,
+        setReportingDataFilter: setDataFilter
     } = useDataStore();
-
-    useFetch({
-        method: "GET",
-        url: "/users/list?",
-        condition: !user,
-        f: (d) => {
-            if (!user) {
-                setUser(d);
-            }
-        }
-    });
-
-    useFetch({
-        method: "GET",
-        url: "/segments/list?",
-        condition: !segment,
-        f: (d) => {
-            if (!segment) {
-                setSegment(d);
-            }
-        }
-    });
-
-    useFetch({
-        method: "GET",
-        url: "/products/search?",
-        condition: !product,
-        f: (d) => {
-            if (!product) {
-                setProduct(d);
-            }
-        }
-    });
 
     if (!user || !product || !segment) return <Loader className="w-3 h-3 animate-spin" />;
 
@@ -109,19 +57,15 @@ export const LeadReportFilter = ({date, setDate}) => {
                         variant={"outline"}
                         className={cn(
                             "justify-start text-left font-normal min-w-[280px]",
-                            !dataFilter?.date && "text-muted-foreground"
+                            !dataFilter?.from && "text-muted-foreground"
                         )}
                     >
                         <CalendarIcon className="mr-2 h-4 w-4" />
-                        {dataFilter?.date?.from ? (
-                            dataFilter?.date.to ? (
-                                <Fragment>
-                                    {formatDate(dataFilter?.date.from)} -{" "}
-                                    {formatDate(dataFilter?.date.to)}
-                                </Fragment>
-                            ) : (
-                                formatDate(dataFilter?.date.from)
-                            )
+                        {dataFilter?.from && dataFilter?.to ? (
+                            <Fragment>
+                                {formatDate(dataFilter?.from)} -{" "}
+                                {formatDate(dataFilter?.to)}
+                            </Fragment>
                         ) : (
                             <span>Pick a date</span>
                         )}
@@ -135,18 +79,36 @@ export const LeadReportFilter = ({date, setDate}) => {
                         initialFocus
                         mode="range"
                         numberOfMonths={2}
-                        defaultMonth={dataFilter?.date?.from}
-                        selected={dataFilter?.date}
+                        defaultMonth={dataFilter?.from}
+                        selected={dataFilter}
                         onSelect={(e) => {
                             setDataFilter({
                                 ...dataFilter,
-                                date: e
+                                ...e
                             });
                         }}
                     />
                 </PopoverContent>
             </Popover>
             <CustomSelect
+                className="whitespace-nowrap min-w-[200px] lg:max-w-[300px]"
+                options={reportingOption()}
+                value={
+                    reportingOption().find(
+                        (o) => o.value === dataFilter.display_type
+                    )
+                }
+                isClearable
+                placeholder="Select Display Type"
+                menuPlacement="auto"
+                onChange={(e) => {
+                    setDataFilter({
+                        ...dataFilter,
+                        display_type: e?.value
+                    });
+                }}
+            />
+            {/* <CustomSelect
                 className="whitespace-nowrap min-w-[200px] lg:max-w-[300px]"
                 options={toSelect(product)}
                 value={dataFilter.product_id}
@@ -183,10 +145,11 @@ export const LeadReportFilter = ({date, setDate}) => {
                     value={dataFilter.company_name || ""}
                     onChange={handleChange}
                 />
-            </div>
+            </div> */}
             <Button
-                variant="default"
                 size="default"
+                variant="default"
+                onClick={reportingTriggers}
             >
                 <span>Apply Filter</span>
             </Button>

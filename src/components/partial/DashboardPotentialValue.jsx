@@ -1,13 +1,25 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { nFormatter } from "@/helpers/h";
+import { nFormatter, paramDateFormatter } from "@/helpers/h";
 import { useFetch } from "@/hooks/useFetch";
+import { useDataStore } from "@/store/data";
 import { Loader } from "lucide-react";
 import { Fragment } from "react";
 
 export const DashboardPotentialValue = () => {
-    const {data, setData} = useFetch({
-        url: "/dashboards/products/potential-value",
-        method: "GET"
+    const { dt, dashboardDateFilter } = useDataStore();
+
+    const {
+        data, 
+        setData
+    } = useFetch({
+        url: "/dashboards/products/potential-value?" + new URLSearchParams(
+            paramDateFormatter(
+                dashboardDateFilter?.from,
+                dashboardDateFilter?.to
+            )
+        ),
+        method: "GET",
+        dep: [dt]
     });
 
     return (
@@ -28,33 +40,33 @@ export const DashboardPotentialValue = () => {
             </CardContent>
         </Card>
     );
-
-    function ScoreCardProduct({data}) {
-        return (
-            <Fragment>
-                {data.map((item, index) => (
-                    <Fragment key={index}>
-                        <Card>
-                            <CardHeader className="pb-2">
-                                <CardDescription>{item.name} Reguler</CardDescription>
-                                <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
-                                    {nFormatter(item.total_reguler, 1)}
-                                </CardTitle>
-                            </CardHeader>
-                            <CardContent></CardContent>
-                        </Card>
-                        <Card>
-                            <CardHeader className="pb-2">
-                                <CardDescription>{item.name} AdHoc</CardDescription>
-                                <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
-                                    {nFormatter(item.total_adhoc, 1)}
-                                </CardTitle>
-                            </CardHeader>
-                            <CardContent></CardContent>
-                        </Card>
-                    </Fragment>
-                ))}
-            </Fragment>
-        );
-    }
 };
+
+export function ScoreCardProduct({data}) {
+    return (
+        <Fragment>
+            {data.map((item, index) => (
+                <Fragment key={index}>
+                    <Card>
+                        <CardHeader className="pb-2">
+                            <CardDescription>{item.name} Reguler</CardDescription>
+                            <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
+                                {nFormatter(item.total_reguler, 1)}
+                            </CardTitle>
+                        </CardHeader>
+                        <CardContent></CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader className="pb-2">
+                            <CardDescription>{item.name} AdHoc</CardDescription>
+                            <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
+                                {nFormatter(item.total_adhoc, 1)}
+                            </CardTitle>
+                        </CardHeader>
+                        <CardContent></CardContent>
+                    </Card>
+                </Fragment>
+            ))}
+        </Fragment>
+    );
+}

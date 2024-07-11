@@ -1,4 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { paramDateFormatter } from "@/helpers/h";
 import { useFetch } from "@/hooks/useFetch";
 import { useDataStore } from "@/store/data";
 import { Loader } from "lucide-react";
@@ -20,24 +21,20 @@ export const DashboardLead = () => {
 };
 
 export function ScoreCardLeads() {
+    const { dt, dashboardDateFilter } = useDataStore();
 
     const {
-        dashboardLead,
-        setDashboardLead,
-        triggerDashboard,
-        setTriggerDashboard
-    } = useDataStore();
-
-    useFetch({
-        url: "/dashboards/leads",
+        data: dashboardLead,
+        setData: setDashboardLead
+    } = useFetch({
+        url: "/dashboards/leads?" + new URLSearchParams(
+            paramDateFormatter(
+                dashboardDateFilter?.from,
+                dashboardDateFilter?.to
+            )
+        ),
         method: "GET",
-        rf: () => {
-            setDashboardLead(false);
-        },
-        f: (d) => {
-            setDashboardLead(d);
-        },
-        dep: [triggerDashboard]
+        dep: [dt]
     });
 
     if (!dashboardLead) return (

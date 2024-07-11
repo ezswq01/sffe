@@ -1,31 +1,27 @@
-import { dashboardBar } from "@/const/data";
 import { Bar, BarChart, CartesianGrid, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useModal } from "@/store/modal";
 import { useDataStore } from "@/store/data";
 import { useFetch } from "@/hooks/useFetch";
 import { Loader } from "lucide-react";
+import { paramDateFormatter } from "@/helpers/h";
 
 export function DashboardBarChart({ data }) {
-    const open = useModal((state) => state.open);
+    const { open } = useModal();
+    const { dt, dashboardDateFilter } = useDataStore();
 
     const {
-        dashboardProductQuantity,
-        setDashboardProductQuantity,
-        triggerDashboard,
-        setTriggerDashboard
-    } = useDataStore();
-
-    useFetch({
-        url: "/dashboards/products/quantity",
+        data: dashboardProductQuantity,
+        setData: setDashboardProductQuantity
+    } = useFetch({
+        url: "/dashboards/products/quantity?" + new URLSearchParams(
+            paramDateFormatter(
+                dashboardDateFilter?.from,
+                dashboardDateFilter?.to
+            )
+        ),
         method: "GET",
-        rf: () => {
-            setDashboardProductQuantity(false);
-        },
-        f: (d) => {
-            setDashboardProductQuantity(d);
-        },
-        dep: [triggerDashboard]
+        dep: [dt]
     });
 
     return (

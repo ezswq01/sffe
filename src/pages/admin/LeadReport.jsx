@@ -3,18 +3,25 @@ import { LeadReportTableBody } from "@/components/partial/LeadReportTableBody";
 import { LeadReportTableHead } from "@/components/partial/LeadReportTableHead";
 import { BreadcrumbIo } from "@/components/ui/breadcrumb-io";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { paramsFilterFormatter } from "@/helpers/h";
 import { useFetch } from "@/hooks/useFetch";
 import { useBreadcrumb } from "@/store/breadcrumb";
 import { useDataStore } from "@/store/data";
 import { Loader } from "lucide-react";
 import { Fragment } from "react";
+import { LeadReportAll } from "./LeadReportAll";
 
 export const LeadReport = () => {
     const breadcrumb = useBreadcrumb((state) => state.leadReport);
 
     const {
+        user,
+        setUser,
+        segment,
+        setSegment,
         product,
-        setProduct
+        setProduct,
+        reportingDataFilter
     } = useDataStore();
 
     useFetch({
@@ -28,14 +35,27 @@ export const LeadReport = () => {
         }
     });
 
-    const {
-        data: leadReport,
-    } = useFetch({
-        url: "/leads/search",
+    useFetch({
         method: "GET",
+        url: "/users/list?",
+        condition: !user,
+        f: (d) => {
+            if (!user) {
+                setUser(d);
+            }
+        }
     });
 
-    if (!product || !leadReport) return <Loader className="w-3 h-3 animate-spin" />;
+    useFetch({
+        method: "GET",
+        url: "/segments/list?",
+        condition: !segment,
+        f: (d) => {
+            if (!segment) {
+                setSegment(d);
+            }
+        }
+    });
 
     return (
         <Fragment>
@@ -53,10 +73,17 @@ export const LeadReport = () => {
                     <CardTitle>Lead Report</CardTitle>
                 </CardHeader>
                 <CardContent className="overflow-x-auto">
-                    <table className="w-full border-collapse border border-muted-foreground/50">
-                        <LeadReportTableHead products={product} />
-                        {/* <LeadReportTableBody data={leadReport} products={product} /> */}
-                    </table>
+                    {reportingDataFilter?.display_type == "all_leads" ? (
+                        <LeadReportAll />
+                    ) : reportingDataFilter?.display_type == "users" ? (
+                        <span>
+                            Not implemented yet
+                        </span>
+                    ) : (
+                        <span>
+                            Please select display type
+                        </span>
+                    )}
                 </CardContent>
             </Card>
         </Fragment>

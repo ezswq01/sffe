@@ -1,6 +1,5 @@
+import { defaultDate } from "@/helpers/h";
 import { create } from "zustand";
-
-
 
 export const useDataStore = create((set, get) => ({
 
@@ -39,6 +38,21 @@ export const useDataStore = create((set, get) => ({
     setTriggerDashboard: (data) => set({ 
         triggerDashboard: get().triggerDashboard + 1 
     }),
+
+    reportingDataFilter: {
+        ...defaultDate(),
+        display_type: "all_leads"
+    },
+    setReportingDataFilter: (data) => set({ reportingDataFilter: data }),
+    rt: 0,
+    reportingTriggers: () => set({ rt: get().rt + 1 }),
+
+    dashboardDateFilter: {
+        ...defaultDate()
+    },
+    setDashboardDateFilter: (data) => set({ dashboardDateFilter: data }),
+    dt: 0,
+    dashboardTriggers: () => set({ dt: get().dt + 1 }),
 
     dashboardValueMonth: false,
     setDashboardValueMonth: (data) => set({ dashboardValueMonth: data }),

@@ -2,7 +2,6 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Responsi
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useModal } from "@/store/modal";
 import { DotValue } from "./LineChartDot";
-import { useDataStore } from "@/store/data";
 import { Loader } from "lucide-react";
 import { useFetch } from "@/hooks/useFetch";
 import moment from "moment";
@@ -18,23 +17,12 @@ export function DashboardLineChart({ data }) {
     const open = useModal((state) => state.open);
 
     const {
-        triggerDashboard,
-        setTriggerDashboard
-    } = useDataStore();
-
-    const {
         data: dashboardValueMonth,
         setData: setDashboardValueMonth
     } = useFetch({
         url: "/dashboards/products/weeks?" + params.toString(),
         method: "GET",
-        rf: () => {
-            setDashboardValueMonth(false);
-        },
-        f: (d) => {
-            setDashboardValueMonth(d);
-        },
-        dep: [triggerDashboard]
+        dep: []
     });
 
     function handleClick(e) {

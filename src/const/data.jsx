@@ -21,7 +21,7 @@ export const menu = [
         link: "/admin/lead-report",
         icon: <File className="h-4 w-4" />,
         permission: ["admin"],
-        isShow: false
+        isShow: true
     },
     {
         title: "Calculator",
