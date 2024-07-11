@@ -32,7 +32,8 @@ export const CustomSelect = ({ size = "sm", ...props }) => {
         return (
             <components.Menu 
                 {...props} 
-                className="!m-0 border border-input !rounded-0 !shadow-0 !ring-0">
+                className="!m-0 border border-input !rounded-0 !shadow-0 !ring-0 !z-50"
+            >
                 <div>
                   {props.children}
                 </div>
@@ -60,7 +61,7 @@ export const CustomSelect = ({ size = "sm", ...props }) => {
                     border 
                     !border-input 
                     !rounded-lg !shadow-0
-                    !h-[36px]
+                    !min-h-[36px]
                     !items-center
                     ${cxClass}
                 `} 

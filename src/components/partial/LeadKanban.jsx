@@ -46,7 +46,7 @@ export const LeadKanban = () => {
 
     return (
         <Fragment>
-            <div>
+            <div className="mb-5">
                 <Button
                     size="md"
                     variant="default"

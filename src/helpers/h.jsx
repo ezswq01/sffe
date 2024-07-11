@@ -1,7 +1,8 @@
 import axios from "axios";
 import Cookies from "js-cookie";
-import {CircleAlert, CircleCheck} from "lucide-react";
+import { CircleAlert, CircleCheck } from "lucide-react";
 import toast from "react-hot-toast";
+import _ from "lodash";
 
 export const serverDomain = () => {
     return `${import.meta.env.VITE_BASE_URL}`;
@@ -128,6 +129,10 @@ export const fetchApi = async ({
     }
 };
 
+export const accKey = (data, key) => {
+    return _.get(data, key);
+}
+
 export const nFormatter = (num, digits) => {
     const lookup = [
         {value: 1, symbol: ""},
@@ -142,3 +147,10 @@ export const nFormatter = (num, digits) => {
     const item = lookup.findLast((item) => num >= item.value);
     return item ? (num / item.value).toFixed(digits).replace(regexp, "").concat(item.symbol) : "0";
 };
+
+export const roleOption = () => {
+    return [
+        {value: "admin", label: "Admin"},
+        {value: "sales", label: "Sales"},
+    ];
+}

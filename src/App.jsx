@@ -20,6 +20,15 @@ import { LeadReport } from "./pages/admin/LeadReport";
 import { LeadCreate } from "./pages/admin/LeadCreate";
 import { Setting } from "./pages/admin/Setting";
 import { Calculator } from "./pages/admin/Calculator";
+import { User } from "./pages/admin/User";
+import { UserCreate } from "./pages/admin/UserCreate";
+import { UserEdit } from "./pages/admin/UserEdit";
+import { CalculatorOne } from "./pages/admin/CalculatorOne";
+import { CalculatorFour } from "./pages/admin/CalculatorFour";
+import { CalculatorThree } from "./pages/admin/CalculatorThree";
+import { CalculatorTwo } from "./pages/admin/CalculatorTwo";
+import { useModal } from "./store/modal";
+import { AnimatePresence } from "framer-motion";
 
 const router = createBrowserRouter([
     {
@@ -71,11 +80,38 @@ const router = createBrowserRouter([
                                 ]
                             },
                             {
-                                path: "calculator",
+                                path: "calculator-1",
                                 children: [
                                     {
                                         path: "",
-                                        element: <Calculator />
+                                        element: <CalculatorOne />
+                                    }
+                                ]
+                            },
+                            {
+                                path: "calculator-2",
+                                children: [
+                                    {
+                                        path: "",
+                                        element: <CalculatorTwo />
+                                    }
+                                ]
+                            },
+                            {
+                                path: "calculator-3",
+                                children: [
+                                    {
+                                        path: "",
+                                        element: <CalculatorThree />
+                                    }
+                                ]
+                            },
+                            {
+                                path: "calculator-4",
+                                children: [
+                                    {
+                                        path: "",
+                                        element: <CalculatorFour />
                                     }
                                 ]
                             },
@@ -86,6 +122,23 @@ const router = createBrowserRouter([
                                         path: "",
                                         element: <Setting />
                                     }
+                                ]
+                            },
+                            {
+                                path: "user",
+                                children: [
+                                    {
+                                        path: "",
+                                        element: <User />
+                                    },
+                                    {
+                                        path: "create",
+                                        element: <UserCreate />
+                                    },
+                                    {
+                                        path: ":id/edit",
+                                        element: <UserEdit />
+                                    },
                                 ]
                             }
                         ]
@@ -107,10 +160,13 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
+    const { content } = useModal();
     return (
         <>
             <Toaster />
-            <Modal />
+            <AnimatePresence>
+                {content?.state && <Modal />}
+            </AnimatePresence>
             <RouterProvider router={router} />
         </>
     );

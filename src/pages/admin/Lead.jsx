@@ -1,11 +1,11 @@
-import {Fragment, useState} from "react";
-import {LeadKanban} from "@/components/partial/LeadKanban";
-import {useLead} from "@/store/lead";
-import {Loader} from "lucide-react";
-import {useFetch} from "@/hooks/useFetch";
-import {BreadcrumbIo} from "@/components/ui/breadcrumb-io";
-import {useBreadcrumb} from "@/store/breadcrumb";
+import { Fragment, useState } from "react";
+import { LeadKanban } from "@/components/partial/LeadKanban";
+import { Loader } from "lucide-react";
+import { useFetch } from "@/hooks/useFetch";
+import { BreadcrumbIo } from "@/components/ui/breadcrumb-io";
+import { useBreadcrumb } from "@/store/breadcrumb";
 import { useDataStore } from "@/store/data";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const Lead = () => {
     const breadcrumb = useBreadcrumb((state) => state.lead);
@@ -37,7 +37,15 @@ export const Lead = () => {
     return (
         <Fragment>
             <BreadcrumbIo breadcrumbs={breadcrumb} />
-            {view == "kanban" && <LeadKanban />}
+            <Card>
+                <CardHeader>
+                    <CardTitle>Leads</CardTitle>
+                    <CardDescription>List of leads in our application</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    {view == "kanban" && <LeadKanban />}
+                </CardContent>
+            </Card>
         </Fragment>
     );
 };

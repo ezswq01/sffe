@@ -5,6 +5,15 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useDataStore } from "@/store/data";
+import { 
+    DropdownMenu, 
+    DropdownMenuTrigger, 
+    DropdownMenuContent,  
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuItem
+} from "@/components/ui/dropdown-menu";
+import { Fragment } from "react";
 
 export function LayoutWithNavbar() {
     const setting = useDataStore((state) => state.setting);
@@ -14,19 +23,70 @@ export function LayoutWithNavbar() {
             <div className="h-[75px] bg-white flex items-center fixed top-0 left-0 w-full">
                 <div className="lg:p-8 p-4 flex gap-8 w-full">
                     {menu.map((item, index) => (
-                        <Link
-                            key={index}
-                            to={item.link}
-                            className={cx(
-                                "text-muted-foreground hover:text-foreground",
-                                "whitespace-nowrap",
-                                "gap-2 items-center",
-                                item.isShow ? "lg:flex hidden" : "hidden"
+                        <Fragment key={index}>
+                            {item.children ? (
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger 
+                                        className={
+                                            item.isShow 
+                                                ? "lg:block hidden relative group" 
+                                                : "hidden"
+                                        }
+                                    >
+                                        <span
+                                            className={cx(
+                                                "text-muted-foreground hover:text-foreground",
+                                                "whitespace-nowrap",
+                                                "flex gap-2 items-center"
+                                            )}
+                                        >
+                                            <span>{item.icon}</span>
+                                            {item.title}
+                                            <div 
+                                                className={cx(
+                                                    "absolute bottom-0 left-0 w-0 h-[1px]",
+                                                    "bg-muted-foreground group-hover:w-full",
+                                                    "transition-all duration-300",
+                                                )} 
+                                            />
+                                        </span>
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent>
+                                        {item.children.map((child, index) => (
+                                            <DropdownMenuItem key={index}>
+                                                <Link 
+                                                    to={child.link}
+                                                    className="flex gap-[8px] items-center w-full"
+                                                >
+                                                    {child.title}
+                                                </Link>
+                                            </DropdownMenuItem>
+                                        ))}
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
+                            ) : ( 
+                                <Link
+                                    key={index}
+                                    to={item.link}
+                                    className={cx(
+                                        "text-muted-foreground hover:text-foreground",
+                                        "whitespace-nowrap relative group",
+                                        "flex gap-2 items-center",
+                                        item.isShow ? "lg:flex hidden" : "hidden"
+                                    )}
+                                >
+                                    <span>{item.icon}</span>
+                                    {item.title}
+                                    <div 
+                                        className={cx(
+                                            "absolute bottom-0 left-0 w-0 h-[1px]",
+                                            "bg-muted-foreground group-hover:w-full",
+                                            "transition-all duration-300",
+                                        )} 
+                                    />
+                                </Link>
                             )}
-                        >
-                            <span>{item.icon}</span>
-                            {item.title}
-                        </Link>
+                        </Fragment>
                     ))}
                     <Sheet>
                         <SheetTrigger asChild>
@@ -42,19 +102,70 @@ export function LayoutWithNavbar() {
                         <SheetContent side="left">
                             <nav className="grid gap-6 text-lg font-medium">
                                 {menu.map((item, index) => (
-                                    <Link
-                                        key={index}
-                                        to={item.link}
-                                        className={cx(
-                                            "text-muted-foreground hover:text-foreground",
-                                            "whitespace-nowrap",
-                                            "flex gap-2 items-center",
-                                            item.isShow ? "flex" : "hidden"
+                                    <Fragment key={index}>
+                                        {item.children ? (
+                                            <DropdownMenu>
+                                                <DropdownMenuTrigger 
+                                                    className={
+                                                        item.isShow 
+                                                            ? "block relative group" 
+                                                            : "hidden"
+                                                    }
+                                                >
+                                                    <span
+                                                        className={cx(
+                                                            "text-muted-foreground hover:text-foreground",
+                                                            "whitespace-nowrap",
+                                                            "flex gap-2 items-center"
+                                                        )}
+                                                    >
+                                                        <span>{item.icon}</span>
+                                                        {item.title}
+                                                        <div 
+                                                            className={cx(
+                                                                "absolute bottom-0 left-0 w-0 h-[1px]",
+                                                                "bg-muted-foreground group-hover:w-full",
+                                                                "transition-all duration-300",
+                                                            )} 
+                                                        />
+                                                    </span>
+                                                </DropdownMenuTrigger>
+                                                <DropdownMenuContent>
+                                                    {item.children.map((child, index) => (
+                                                        <DropdownMenuItem key={index}>
+                                                            <Link 
+                                                                to={child.link}
+                                                                className="flex gap-[8px] items-center w-full"
+                                                            >
+                                                                {child.title}
+                                                            </Link>
+                                                        </DropdownMenuItem>
+                                                    ))}
+                                                </DropdownMenuContent>
+                                            </DropdownMenu>
+                                        ) : ( 
+                                            <Link
+                                                key={index}
+                                                to={item.link}
+                                                className={cx(
+                                                    "text-muted-foreground hover:text-foreground",
+                                                    "whitespace-nowrap relative group",
+                                                    "flex gap-2 items-center",
+                                                    item.isShow ? "flex" : "hidden"
+                                                )}
+                                            >
+                                                <span>{item.icon}</span>
+                                                {item.title}
+                                                <div 
+                                                    className={cx(
+                                                        "absolute bottom-0 left-0 w-0 h-[1px]",
+                                                        "bg-muted-foreground group-hover:w-full",
+                                                        "transition-all duration-300",
+                                                    )} 
+                                                />
+                                            </Link>
                                         )}
-                                    >
-                                        <span>{item.icon}</span>
-                                        {item.title}
-                                    </Link>
+                                    </Fragment>
                                 ))}
                             </nav>
                         </SheetContent>

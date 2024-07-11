@@ -16,6 +16,7 @@ import moment from "moment";
 import { useDataStore } from "@/store/data";
 import { useFetch } from "@/hooks/useFetch";
 import { fetchApi } from "@/helpers/h";
+import { CustomSelect } from "../ui/custom-select";
 
 export function KanbanCard({lead}) {
     const open = useModal((state) => state.open);
@@ -134,14 +135,20 @@ export function StatusMove({id}) {
                 >
                     New Status
                 </Label>
-                <Combobox
+                <CustomSelect
+                    options={toSelect(leadStatus)}
+                    isClearable
                     placeholder="Select New Status"
-                    value={data?.lead_status_id || ""}
-                    options={toSelect(leadStatus, "id", "name")}
-                    onChange={(value) => {
+                    menuPlacement="auto"
+                    value={
+                        leadStatus ? toSelect(leadStatus)?.find((s) => {
+                            return s.value == data.lead_status_id
+                        }) : null
+                    }
+                    onChange={(v) => {
                         setData({
                             ...data,
-                            lead_status_id: value
+                            lead_status_id: v?.value
                         });
                     }}
                 />
@@ -153,14 +160,20 @@ export function StatusMove({id}) {
                 >
                     WIN Probability
                 </Label>
-                <Combobox
-                    placeholder="Select WIN Probability"
-                    value={data?.probability || ""}
+                <CustomSelect
                     options={toSelect(winProbability, "value", "name")}
-                    onChange={(value) => {
+                    isClearable
+                    placeholder="Select WIN Probability"
+                    menuPlacement="auto"
+                    value={
+                        toSelect(winProbability, "value", "name")?.find((s) => {
+                            return s.value == data.probability
+                        })
+                    }
+                    onChange={(v) => {
                         setData({
                             ...data,
-                            probability: value
+                            probability: v?.value
                         });
                     }}
                 />

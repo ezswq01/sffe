@@ -1,5 +1,5 @@
 import { settingEnv } from "@/lib/utils";
-import {Calculator, Coins, File, Home, Wrench} from "lucide-react";
+import {Calculator, Coins, File, Home, User, Wrench} from "lucide-react";
 
 export const menu = [
     {
@@ -21,12 +21,44 @@ export const menu = [
         link: "/admin/lead-report",
         icon: <File className="h-4 w-4" />,
         permission: ["admin"],
-        isShow: true
+        isShow: false
     },
     {
         title: "Calculator",
-        link: "/admin/calculator",
         icon: <Calculator className="h-4 w-4" />,
+        permission: ["admin"],
+        isShow: true,
+        children: [
+            {
+                title: "Calculator 1",
+                link: "/admin/calculator-1",
+                permission: ["admin"],
+                isShow: true
+            },
+            {
+                title: "Calculator 2",
+                link: "/admin/calculator-2",
+                permission: ["admin"],
+                isShow: true
+            },
+            {
+                title: "Calculator 3",
+                link: "/admin/calculator-3",
+                permission: ["admin"],
+                isShow: true
+            },
+            {
+                title: "Calculator 4",
+                link: "/admin/calculator-4",
+                permission: ["admin"],
+                isShow: true
+            }
+        ],
+    },
+    {
+        title: "User",
+        link: "/admin/user",
+        icon: <User className="h-4 w-4" />,
         permission: ["admin"],
         isShow: true
     },

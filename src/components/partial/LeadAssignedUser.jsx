@@ -10,12 +10,11 @@ import { useLoading } from "@/store/global";
 import { useDataStore } from "@/store/data";
 import { CustomSelect } from "../ui/custom-select";
 import { fetchApi } from "@/helpers/h";
+import { menu } from "@/const/data";
 
 export function LeadAssignedUser({ lead }) {
 
-    const {
-        open
-    } = useModal();
+    const { open } = useModal();
 
     return (
         <div className="flex flex-col gap-2">
@@ -88,7 +87,10 @@ export function AddUserForm({
         postLoadingUnset
     } = useLoading();
 
-    const close = useModal((state) => state.close);
+    const {
+        close,
+        content
+    } = useModal();
 
     useFetch({
         method: "GET",
@@ -120,14 +122,14 @@ export function AddUserForm({
     if (!user) return <Loader className="animate-spin w-3 h-3" />;
 
     return (
-        <div className="grid gap-4">
+        <div className="flex flex-col gap-4">
             <CustomSelect
                 options={toSelect(user)}
                 value={data || []}
                 isClearable
                 isMulti
                 placeholder="Select user"
-                menuPlacement="auto"
+                menuPlacement="bottom"
                 onChange={(v) => setData(v)}
             />
             <Button
