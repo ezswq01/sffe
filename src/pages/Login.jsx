@@ -68,7 +68,7 @@ export function Login() {
                 <div className="relative z-20 mt-auto">
                     <blockquote className="space-y-2">
                         <p className="text-lg">
-                            Cash Handling Company, <span className="italic font-bold">BRINKS</span>.
+                            Cash Handling Company, <span className="italic font-bold uppercase">{setting?.app_name || ""}</span>.
                         </p>
                     </blockquote>
                 </div>
@@ -128,7 +128,10 @@ export function Login() {
                         >
                             {postLoading ? <Loader className="animate-spin w-3 h-3" /> : "Login"}
                         </Button>
-                        <span className="text-muted-foreground text-sm text-center mt-5">Copyright 2023, BRINKS.</span>
+                        <span className="text-muted-foreground text-sm text-center mt-5">
+                            Copyright 2023, 
+                            <span className="uppercase">{setting?.app_name || ""}</span>.
+                        </span>
                     </div>
                 </div>
             </div>
