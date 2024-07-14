@@ -10,6 +10,8 @@ import { ErrorElement } from "./pages/ErrorElement";
 import { Toaster } from "react-hot-toast";
 
 // ADMIN
+import { useModal } from "./store/modal";
+import { AnimatePresence } from "framer-motion";
 import { AdminLayout } from "./layouts/AdminLayout";
 import { Dashboard } from "./pages/admin/Dashboard";
 import { ChangePassword } from "./pages/admin/ChangePassword";
@@ -27,8 +29,9 @@ import { CalculatorOne } from "./pages/admin/CalculatorOne";
 import { CalculatorFour } from "./pages/admin/CalculatorFour";
 import { CalculatorThree } from "./pages/admin/CalculatorThree";
 import { CalculatorTwo } from "./pages/admin/CalculatorTwo";
-import { useModal } from "./store/modal";
-import { AnimatePresence } from "framer-motion";
+import { BranchCreate } from "./pages/admin/BranchCreate";
+import { BranchEdit } from "./pages/admin/BranchEdit";
+import { Branch } from "./pages/admin/Branch";
 
 const router = createBrowserRouter([
     {
@@ -138,6 +141,23 @@ const router = createBrowserRouter([
                                     {
                                         path: ":id/edit",
                                         element: <UserEdit />
+                                    },
+                                ]
+                            },
+                            {
+                                path: "branch",
+                                children: [
+                                    {
+                                        path: "",
+                                        element: <Branch />
+                                    },
+                                    {
+                                        path: "create",
+                                        element: <BranchCreate />
+                                    },
+                                    {
+                                        path: ":id/edit",
+                                        element: <BranchEdit />
                                     },
                                 ]
                             }

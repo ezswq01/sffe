@@ -108,6 +108,73 @@ export const useBreadcrumb = create((set, get) => ({
             label: "Create"
         }
     ],
+    userEdit: (id) => {
+        return [
+            {
+                label: "Dashboard",
+                link: "/admin/dashboard",
+                seperator: true
+            },
+            {
+                label: "User",
+                link: "/admin/user",
+                seperator: true
+            },
+            {
+                label: id,
+                seperator: true
+            },
+            {
+                label: "Edit"
+            }
+        ];
+    },
+    branch: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Branch"
+        }
+    ],
+    branchCreate: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Branch",
+            link: "/admin/branch",
+            seperator: true
+        },
+        {
+            label: "Create"
+        }
+    ],
+    branchEdit: (id) => {
+        return [
+            {
+                label: "Dashboard",
+                link: "/admin/dashboard",
+                seperator: true
+            },
+            {
+                label: "Branch",
+                link: "/admin/branch",
+                seperator: true
+            },
+            {
+                label: id,
+                seperator: true
+            },
+            {
+                label: "Edit"
+            }
+        ];
+    },
     calculatorOne: [
         {
             label: "Dashboard",

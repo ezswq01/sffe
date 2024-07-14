@@ -1,5 +1,5 @@
 import { settingEnv } from "@/lib/utils";
-import {Calculator, Coins, File, Home, User, Wrench} from "lucide-react";
+import {Building, Calculator, Coins, File, Home, User, Wrench} from "lucide-react";
 
 export const menu = [
     {
@@ -54,6 +54,13 @@ export const menu = [
                 isShow: true
             }
         ],
+    },
+    {
+        title: "Branch",
+        link: "/admin/branch",
+        icon: <Building className="h-4 w-4" />,
+        permission: ["admin"],
+        isShow: true
     },
     {
         title: "User",

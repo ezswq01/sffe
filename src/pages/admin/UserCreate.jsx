@@ -19,11 +19,6 @@ export function UserCreate(item) {
     const navigate = useNavigate();
     const breadcrumb = useBreadcrumb((state) => state.userCreate);
 
-    const {
-        branch,
-        setBranch
-    } = useDataStore();
-
     const [
         inputData, 
         setInputData
@@ -36,7 +31,10 @@ export function UserCreate(item) {
         branch_id: ""
     });
 
-    useFetch({
+    const {
+        data: branch,
+        setData: setBranch
+    } = useFetch({
         method: "GET",
         url: "/branches/list?",
         condition: !branch,

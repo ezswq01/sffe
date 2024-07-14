@@ -20,7 +20,7 @@ export function UserEdit() {
 
     const navigate = useNavigate();
     const params = useParams();
-    const breadcrumb = useBreadcrumb((state) => state.userCreate);
+    const breadcrumb = useBreadcrumb((state) => state.userEdit);
 
     const [
         inputData, 
@@ -42,11 +42,9 @@ export function UserEdit() {
     } = useLoading();
 
     const {
-        branch,
-        setBranch
-    } = useDataStore();
-
-    useFetch({
+        data: branch,
+        setData: setBranch
+    } = useFetch({
         method: "GET",
         url: "/branches/list?",
         condition: !branch,
@@ -98,7 +96,7 @@ export function UserEdit() {
 
     return (
         <div className="max-w-[768px] mx-auto w-full grid gap-4 md:gap-8">
-            <BreadcrumbIo breadcrumbs={breadcrumb} />
+            <BreadcrumbIo breadcrumbs={breadcrumb(params.id)} />
             <Card>
                 <CardHeader>
                     <CardTitle>Edit User</CardTitle>
