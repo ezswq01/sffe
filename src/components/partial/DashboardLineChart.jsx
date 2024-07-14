@@ -36,7 +36,7 @@ export function DashboardLineChart({ data }) {
     }
 
     return (
-        <Card className="xl:col-span-6">
+        <Card className="xl:col-span-12">
             <CardHeader>
                 <CardTitle>Value This Month</CardTitle>
             </CardHeader>

@@ -1,6 +1,7 @@
 import { DashboardAreaChart } from "@/components/partial/DashboardAreaChart";
 import { DashboardBarChart } from "@/components/partial/DashboardBarChart";
 import { DashboardFilter } from "@/components/partial/DashboardFilter";
+import { DashboardFunnelChart } from "@/components/partial/DashboardFunnelChart";
 import { DashboardLead } from "@/components/partial/DashboardLead";
 import { DashboardLineChart } from "@/components/partial/DashboardLineChart";
 import { DashboardPotentialValue } from "@/components/partial/DashboardPotentialValue";
@@ -16,6 +17,7 @@ export function Dashboard() {
             <DashboardQuantityScoreCard />
             <DashboardLineChart />
             <DashboardBarChart />
+            <DashboardFunnelChart />
             <DashboardPotentialValue />
             <DashboardLead />
         </div>

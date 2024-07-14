@@ -70,7 +70,7 @@ export const LeadReportTableBody = ({products, data}) => {
                     </tr>
                 );
             })}
-            <tr className="bg-green-200">
+            <tr className="bg-primary text-white">
                 <td 
                     colSpan={2 + products.length * 3}
                     className="text-end border border-muted-foreground/50 px-3 py-1"
