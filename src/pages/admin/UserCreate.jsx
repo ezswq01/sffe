@@ -10,11 +10,19 @@ import { useLoading } from "@/store/global";
 import { useNavigate } from "react-router-dom";
 import { fetchApi, roleOption } from "@/helpers/h";
 import { CustomSelect } from "@/components/ui/custom-select";
+import { useDataStore } from "@/store/data";
+import { toSelect } from "@/lib/utils";
+import { useFetch } from "@/hooks/useFetch";
 
 export function UserCreate(item) {
 
     const navigate = useNavigate();
     const breadcrumb = useBreadcrumb((state) => state.userCreate);
+
+    const {
+        branch,
+        setBranch
+    } = useDataStore();
 
     const [
         inputData, 
@@ -24,7 +32,19 @@ export function UserCreate(item) {
         email: "",
         password: "",
         confirm_password: "",
-        role: ""
+        role: "",
+        branch_id: ""
+    });
+
+    useFetch({
+        method: "GET",
+        url: "/branches/list?",
+        condition: !branch,
+        f: (d) => {
+            if (!branch) {
+                setBranch(d);
+            }
+        }
     });
 
     const {
@@ -52,6 +72,8 @@ export function UserCreate(item) {
             navigate("/admin/user");
         };
     };
+
+    if (!branch) return <Loader className="w-3 h-3 animate-spin" />;
 
     return (
         <div className="max-w-[768px] mx-auto w-full grid gap-4 md:gap-8">
@@ -127,6 +149,26 @@ export function UserCreate(item) {
                                     setInputData({
                                         ...inputData,
                                         role: v?.value
+                                    });
+                                }}
+                            />
+                        </div>
+                        <div className="grid gap-4 mx-1">
+                            <Label htmlFor="">Branch</Label>
+                            <CustomSelect
+                                options={toSelect(branch)}
+                                isClearable
+                                placeholder="Select branch"
+                                menuPlacement="auto"
+                                value={
+                                    branch ? toSelect(branch)?.find((s) => {
+                                        return s.value == inputData.branch_id
+                                    }) : null
+                                }
+                                onChange={(v) => {
+                                    setInputData({
+                                        ...inputData,
+                                        branch_id: v?.value
                                     });
                                 }}
                             />

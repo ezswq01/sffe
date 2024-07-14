@@ -65,8 +65,8 @@ export const LeadKanban = () => {
                         <div id={item.id} key={item.id} className="h-full">
                             <Card
                                 className={cx(
-                                    "min-w-[200px] md:min-w-[275px] lg:min-w-[300px]",
-                                    "max-w-[200px] md:max-w-[275px] lg:max-w-[300px]"
+                                    "min-w-[250px] md:min-w-[350px] lg:min-w-[400px]",
+                                    "max-w-[250px] md:max-w-[350px] lg:max-w-[400px]"
                                 )}
                             >
                                 <CardHeader>

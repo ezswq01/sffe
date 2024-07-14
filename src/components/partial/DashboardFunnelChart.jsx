@@ -83,7 +83,7 @@ export function ScoreCardLeads() {
             <ResponsiveContainer width="100%" height={350}>
                 <FunnelChart >
                     <Tooltip />
-                    <Funnel dataKey="lead_count" data={chartData} animationDuration="0.3s">
+                    <Funnel dataKey="lead_count" data={chartData} isAnimationActive>
                         <LabelList  
                             dataKey="lead_count" 
                             position="center" 

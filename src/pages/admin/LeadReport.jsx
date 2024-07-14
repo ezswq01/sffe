@@ -10,6 +10,7 @@ import { useDataStore } from "@/store/data";
 import { Loader } from "lucide-react";
 import { Fragment } from "react";
 import { LeadReportAll } from "./LeadReportAll";
+import { LeadReportUser } from "./LeadReportUser";
 
 export const LeadReport = () => {
     const breadcrumb = useBreadcrumb((state) => state.leadReport);
@@ -76,9 +77,7 @@ export const LeadReport = () => {
                     {reportingDataFilter?.display_type == "all_leads" ? (
                         <LeadReportAll />
                     ) : reportingDataFilter?.display_type == "users" ? (
-                        <span>
-                            Not implemented yet
-                        </span>
+                        <LeadReportUser />
                     ) : (
                         <span>
                             Please select display type

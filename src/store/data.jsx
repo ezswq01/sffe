@@ -3,6 +3,9 @@ import { create } from "zustand";
 
 export const useDataStore = create((set, get) => ({
 
+    branch: false,
+    setBranch : (data) => set({ branch: data }), 
+
     contentType: false,
     setContentType: (data) => set({ contentType: data }),
 

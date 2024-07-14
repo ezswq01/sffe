@@ -13,6 +13,8 @@ import { CustomSelect } from "@/components/ui/custom-select";
 import { useFetch } from "@/hooks/useFetch";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cx } from "class-variance-authority";
+import { useDataStore } from "@/store/data";
+import { toSelect } from "@/lib/utils";
 
 export function UserEdit() {
 
@@ -29,7 +31,8 @@ export function UserEdit() {
         password: "",
         confirm_password: "",
         role: "",
-        is_change_password: false
+        is_change_password: false,
+        branch_id: ""
     });
 
     const {
@@ -37,6 +40,22 @@ export function UserEdit() {
         postLoadingSet,
         postLoadingUnset
     } = useLoading();
+
+    const {
+        branch,
+        setBranch
+    } = useDataStore();
+
+    useFetch({
+        method: "GET",
+        url: "/branches/list?",
+        condition: !branch,
+        f: (d) => {
+            if (!branch) {
+                setBranch(d);
+            }
+        }
+    });
 
     const {
         data,
@@ -50,6 +69,7 @@ export function UserEdit() {
                 name: data?.name || "",
                 email: data?.email || "",
                 role: data?.role || "",
+                branch_id: data?.branch_id || ""
             });
         }
     });
@@ -73,6 +93,8 @@ export function UserEdit() {
             navigate("/admin/user");
         };
     };
+
+    if (!branch || !data) return <Loader className="w-3 h-3 animate-spin" />;
 
     return (
         <div className="max-w-[768px] mx-auto w-full grid gap-4 md:gap-8">
@@ -126,6 +148,26 @@ export function UserEdit() {
                                     setInputData({
                                         ...inputData,
                                         role: v?.value
+                                    });
+                                }}
+                            />
+                        </div>
+                        <div className="grid gap-4 mx-1">
+                            <Label htmlFor="">Branch</Label>
+                            <CustomSelect
+                                options={toSelect(branch)}
+                                isClearable
+                                placeholder="Select branch"
+                                menuPlacement="auto"
+                                value={
+                                    branch ? toSelect(branch)?.find((s) => {
+                                        return s.value == inputData.branch_id
+                                    }) : null
+                                }
+                                onChange={(v) => {
+                                    setInputData({
+                                        ...inputData,
+                                        branch_id: v?.value
                                     });
                                 }}
                             />

@@ -274,23 +274,6 @@ export function LeadCreate(item) {
                                 }}
                             />
                         </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="">Assigned Users</Label>
-                            <CustomSelect
-                                options={toSelect(user)}
-                                value={inputData.assigned_user}
-                                isClearable
-                                isMulti
-                                placeholder="Select user"
-                                menuPlacement="auto"
-                                onChange={(v) => {
-                                    setInputData({
-                                        ...inputData,
-                                        assigned_user: v
-                                    });
-                                }}
-                            />
-                        </div>
                         <div className="flex items-center gap-2 mx-1 md:col-span-2 col-span-1">
                             <Checkbox
                                 id="is_published"
