@@ -87,7 +87,7 @@ export function ScoreCardLeads() {
                         <LabelList  
                             dataKey="lead_count" 
                             position="center" 
-                            fill="#fff" 
+                            fill="#333" 
                             stroke="none"
                             style={{
                                 fontSize: 16,
