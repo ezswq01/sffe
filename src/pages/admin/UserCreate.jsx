@@ -37,12 +37,6 @@ export function UserCreate(item) {
     } = useFetch({
         method: "GET",
         url: "/branches/list?",
-        condition: !branch,
-        f: (d) => {
-            if (!branch) {
-                setBranch(d);
-            }
-        }
     });
 
     const {
