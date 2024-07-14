@@ -81,8 +81,7 @@ export function DashboardBarChart({ data }) {
                                         position="top" 
                                         fill="#8884d8"
                                         style={{
-                                            fontSize: 16,
-                                            fontWeight: "bold"
+                                            fontSize: "0.75rem"
                                         }}
                                     />
                                 </Bar>

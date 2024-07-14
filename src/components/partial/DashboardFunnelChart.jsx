@@ -90,8 +90,7 @@ export function ScoreCardLeads() {
                             fill="#333" 
                             stroke="none"
                             style={{
-                                fontSize: 16,
-                                fontWeight: "bold"
+                                fontSize: "0.75rem"
                             }}
                         />
                     </Funnel>
