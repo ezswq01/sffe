@@ -78,8 +78,8 @@ export function DashboardBarChart({ data }) {
                                 >
                                     <LabelList 
                                         dataKey="product_qty" 
-                                        position="center" 
-                                        fill="#333"
+                                        position="top" 
+                                        fill="#8884d8"
                                         style={{
                                             fontSize: 16,
                                             fontWeight: "bold"
