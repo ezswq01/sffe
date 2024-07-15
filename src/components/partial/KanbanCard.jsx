@@ -3,7 +3,7 @@ import { useModal } from "@/store/modal";
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "../ui/button";
-import { ChevronRight, Loader } from "lucide-react";
+import { ChevronRight, Loader, Trash2 } from "lucide-react";
 import { Fragment, useState } from "react";
 import { useLoading } from "@/store/global";
 import { Combobox } from "../ui/combobox";
@@ -17,9 +17,11 @@ import { useDataStore } from "@/store/data";
 import { useFetch } from "@/hooks/useFetch";
 import { fetchApi } from "@/helpers/h";
 import { CustomSelect } from "../ui/custom-select";
+import { KanbanDeleteLead } from "./KanbanDeleteLead";
 
 export function KanbanCard({lead}) {
-    const open = useModal((state) => state.open);
+    const { open, close } = useModal();
+    const { loading, loadingSet, loadingUnset } = useLoading();
     const navigate = useNavigate();
     return (
         <Card
@@ -52,6 +54,23 @@ export function KanbanCard({lead}) {
                 </div>
             </div>
             <div className="mt-5">
+                <Button 
+                    size="sm"
+                    variant="destructive"
+                    className="float-start"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        open({
+                            title: "Delete Lead",
+                            description: "Are you sure want to delete this lead?",
+                            html: <KanbanDeleteLead id={lead.id} />,
+                            state: true,
+                            width: "578"
+                        });
+                    }}
+                >
+                    <Trash2 className="w-4 h-4" />
+                </Button>
                 <Button
                     size="sm"
                     variant="outline"
