@@ -1,51 +1,44 @@
-import { create } from 'zustand';
+import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { cx } from 'class-variance-authority';
 import { fetchApi, accKey } from '@/helpers/h';
-import axios from 'axios';
 import { ChevronLeft, ChevronRight, Loader } from 'lucide-react';
+import { create } from 'zustand';
+
+const initFilter = {
+    page: 1,
+    per_page: 10,
+    last_page: 1,
+    search: "",
+    sort: "",
+    order: "",
+    paginate: true
+}
+
+export const useDatatableAsync = create((set, get) => {
+    return {
+        datatableKey: 1,
+        setDatatableKey: (key) => set({ datatableKey: key }),
+        refreshDatatable: () => set({ datatableKey: get().datatableKey + 1 }),
+    }
+})
 
 export const DatatableAsync = (props) => {
-
-    const [
-        tableData,
-        setTableData
-    ] = useState(false);
-
-    const {
-        filter,
-        setFilter,
-        loading,
-        setLoading,
-        datatableKey
-    } = useDatatableAsync();
-
-    const {
-        url, 
-        columns,
-        headerContent,
-        dataAccessor
-    } = props;
+    const { datatableKey } = useDatatableAsync();
+    const [ tableData, setTableData ] = useState(false);
+    const [ loading, setLoading ] = useState(false);
+    const [ filter, setFilter ] = useState(initFilter);
+    const { url, columns, headerContent, dataAccessor } = props;
 
     const resetStore = () => {
-        setFilter({
-            page: 1,
-            per_page: 10,
-            last_page: 1,
-            search: "",
-            sort: "",
-            order: "",
-            paginate: true
-        });
+        setFilter(initFilter);
         setTableData(false);
     }
 
     const handleFetch = async ({ cancelToken = null }) => {
         setLoading(true);
         const res = await fetchApi({
-            url: url + "?" + new URLSearchParams(
-                useDatatableAsync.getState().filter
-            ),
+            url: url + "?" + new URLSearchParams(filter),
             method: "GET",
             cancelToken: cancelToken,
         });
@@ -201,32 +194,3 @@ export const DatatableAsync = (props) => {
         </>
     );
 }
-
-export const useDatatableAsync = create((set, get) => ({
-    filter: {
-        page: 1,
-        per_page: 10,
-        last_page: 1,
-        search: "",
-        sort: "",
-        order: "",
-        paginate: true
-    },
-    setFilter: (data) => {
-        set({ 
-            filter: data 
-        });
-    },
-    loading: false,
-    setLoading: (data) => {
-        set({ 
-            loading: data 
-        });
-    },
-    datatableKey: 1,
-    refreshDatatable: () => {
-        set({ 
-            datatableKey: get().datatableKey + 1 
-        });
-    }
-}))

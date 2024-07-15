@@ -187,3 +187,31 @@ export function reportingOption() {
         {value: "users", label: "Users Report"},
     ];
 }
+
+export const pieChartListColors = [
+    "#0088FE",
+    "#00C49F",
+    "#FFBB28",
+    "#FF8042",
+    "#AF19FF",
+    "#FF19FF",
+    "#19FFC9",
+    "#FF1919",
+    "#19FFAF",
+    "#1919FF",
+    "#FFAF19",
+    "#19FF19",
+    "#FF19AF",
+    "#FF1919",
+    "#19FFAF",
+    "#1919FF",
+    "#FFAF19",
+    "#19FF19",
+    "#FF19AF",
+    "#FF1919",
+    "#19FFAF",
+    "#1919FF",
+    "#FFAF19",
+    "#19FF19",
+    "#FF19AF"
+];

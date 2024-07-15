@@ -1,4 +1,4 @@
-import { Tooltip, ResponsiveContainer, FunnelChart, Funnel, LabelList } from "recharts";
+import { Tooltip, ResponsiveContainer, FunnelChart, Funnel, LabelList, CartesianGrid, CartesianAxis } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { paramDateFormatter } from "@/helpers/h";
 import { useFetch } from "@/hooks/useFetch";
@@ -13,7 +13,9 @@ export const DashboardFunnelChart = () => {
                 <CardTitle>Leads Funnel Chart</CardTitle>
             </CardHeader>
             <CardContent>
-                <ScoreCardLeads />
+                <div className="flex justify-center">
+                    <ScoreCardLeads />
+                </div>
             </CardContent>
         </Card>
     );
@@ -44,35 +46,36 @@ export function ScoreCardLeads() {
         if (d.id === 1) {
             return {
                 ...d,
-                // light green 1
-                fill: "#cce7c9",
+                // blue opacity 25%
+                fill: "#738699",
                 sort: 1
             }
         } else if (d.id === 2) {
             return {
                 ...d,
-                // light green 2
-                fill: "#b5e7a0",
+                // blue opacity 50%
+                fill: "#4D7399",
                 sort: 2
             }
         } else if (d.id === 3) {
             return {
                 ...d,
-                // light green 3
-                fill: "#8ee78f",
+                // blue opacity 75%
+                fill: "#266099",
                 sort: 3
             }
         } else if (d.id === 4) {
             return {
                 ...d,
-                fill: "#ff5252",
+                // blue opacity 10%
+                fill: "#8F9499",
                 sort: 0
             }
         } else if (d.id === 5) {
             return {
                 ...d,
-                // light green 4
-                fill: "#6de76d",
+                // blue opacity 100%
+                fill: "#004D98",
                 sort: 4
             }
         }
@@ -80,17 +83,51 @@ export function ScoreCardLeads() {
 
     return (
         <Fragment>
-            <ResponsiveContainer width="100%" height={350}>
+            <ResponsiveContainer width="70%" height={350}>
                 <FunnelChart >
-                    <Tooltip />
-                    <Funnel dataKey="lead_count" data={chartData} isAnimationActive>
+                    <Tooltip
+                        content={
+                            ({ payload }) => {
+                                return (
+                                    <div className="rounded-lg border bg-background p-2 shadow-sm">
+                                        <div className="grid">
+                                            {payload.map((i, k) => (
+                                                <div
+                                                    className="flex flex-col gap-1"
+                                                    key={k}>
+                                                    <span className="text-[0.70rem] uppercase text-muted-foreground">
+                                                        {i?.payload?.name}
+                                                    </span>
+                                                    <span className="font-bold">
+                                                        {i?.payload?.lead_count}
+                                                    </span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                );
+                        }}
+                    />
+                    <Funnel dataKey="lead_count" data={chartData} isAnimationActive={false}>
                         <LabelList  
                             dataKey="lead_count" 
                             position="center" 
+                            fill="#fff" 
+                            stroke="none"
+                            style={{fontSize: "0.75rem"}}
+                            formatter={(value) => {
+                                return value;
+                            }}
+                        />
+                        <LabelList  
+                            dataKey="name"
+                            position="left"
                             fill="#333" 
                             stroke="none"
+                            dx={-10}
                             style={{
-                                fontSize: "0.75rem"
+                                fontSize: "0.75rem",
+                                fontWeight: "500",
                             }}
                         />
                     </Funnel>

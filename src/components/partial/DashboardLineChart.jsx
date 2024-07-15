@@ -36,7 +36,7 @@ export function DashboardLineChart({ data }) {
     }
 
     return (
-        <Card className="xl:col-span-12">
+        <Card className="xl:col-span-6">
             <CardHeader>
                 <CardTitle>Value This Month</CardTitle>
             </CardHeader>
@@ -59,14 +59,28 @@ export function DashboardLineChart({ data }) {
                                         }
                                     }
                                 />
-                                <Tooltip 
-                                    formatter={
-                                        (value) => {
-                                            return [
-                                                rupiah(value)
-                                            ];
-                                        }
-                                    }
+                                <Tooltip
+                                    content={
+                                        ({ payload }) => {
+                                            return (
+                                                <div className="rounded-lg border bg-background p-2 shadow-sm">
+                                                    <div className="grid">
+                                                        {payload.map((i, k) => (
+                                                            <div
+                                                                className="flex flex-col gap-1"
+                                                                key={k}>
+                                                                <span className="text-[0.70rem] uppercase text-muted-foreground">
+                                                                    VALUE ON WEEK {i?.payload?.week}
+                                                                </span>
+                                                                <span className="font-bold">
+                                                                    {rupiah(i?.payload?.total)}
+                                                                </span>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            );
+                                    }}
                                 />
                                 <Legend
                                     formatter={
@@ -81,7 +95,7 @@ export function DashboardLineChart({ data }) {
                                     isAnimationActive={false}
                                     type="monotone"
                                     dataKey="total"
-                                    stroke="#8884d8"
+                                    stroke="#004D98"
                                     dot={<DotValue />}
                                     activeDot={{
                                         r: 8,

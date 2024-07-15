@@ -45,12 +45,12 @@ export function DashboardBarChart({ data }) {
                                         y2="2">
                                         <stop
                                             offset="5%"
-                                            stopColor="#8884d8"
+                                            stopColor="#004D98"
                                             stopOpacity={0.8}
                                         />
                                         <stop
                                             offset="95%"
-                                            stopColor="#8884d8"
+                                            stopColor="#004D98"
                                             stopOpacity={0}
                                         />
                                     </linearGradient>
@@ -79,7 +79,7 @@ export function DashboardBarChart({ data }) {
                                     <LabelList 
                                         dataKey="product_qty" 
                                         position="top" 
-                                        fill="#8884d8"
+                                        fill="#004D98"
                                         style={{
                                             fontSize: "0.75rem"
                                         }}
@@ -100,7 +100,7 @@ export function DashboardBarChart({ data }) {
                                                                     {i?.payload?.name}
                                                                 </span>
                                                                 <span className="font-bold">
-                                                                    {i?.payload?.total}
+                                                                    {i?.payload?.product_qty}
                                                                 </span>
                                                             </div>
                                                         ))}
