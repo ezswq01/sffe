@@ -15,5 +15,8 @@ export default defineConfig({
     },
     build: {
         watch: false,
+        commonjsOptions: { 
+            transformMixedEsModules: true 
+        }
     },
 });
