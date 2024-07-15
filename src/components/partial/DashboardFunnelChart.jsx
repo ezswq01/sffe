@@ -1,10 +1,11 @@
-import { Tooltip, ResponsiveContainer, FunnelChart, Funnel, LabelList, CartesianGrid, CartesianAxis } from "recharts";
+import { Tooltip, ResponsiveContainer, FunnelChart, Funnel, LabelList, Cell } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { paramDateFormatter } from "@/helpers/h";
 import { useFetch } from "@/hooks/useFetch";
 import { useDataStore } from "@/store/data";
 import { Loader } from "lucide-react";
 import { Fragment } from "react";
+import { useModal } from "@/store/modal";
 
 export const DashboardFunnelChart = () => {
     return (
@@ -23,6 +24,17 @@ export const DashboardFunnelChart = () => {
 
 export function ScoreCardLeads() {
     const { dt, dashboardDateFilter } = useDataStore();
+    const { open } = useModal();
+
+    function handleClick(e) {
+        open({
+            title: "Detail",
+            description: "This is a detail",
+            html: <div>Detail</div>,
+            state: true,
+            width: "768"
+        });
+    }
 
     const {
         data: dashboardLead,
@@ -130,6 +142,13 @@ export function ScoreCardLeads() {
                                 fontWeight: "500",
                             }}
                         />
+                        {chartData.map((entry, index) => (
+                            <Cell
+                                onClick={() => handleClick(entry)}
+                                key={`cell-${index}`} 
+                                fill={entry.fill} 
+                            />
+                        ))}
                     </Funnel>
                 </FunnelChart>
             </ResponsiveContainer>

@@ -1,10 +1,12 @@
-import { Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from "recharts";
+import CanvasJSReact from "@canvasjs/react-charts";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { nFormatter, paramDateFormatter, pieChartListColors } from "@/helpers/h";
+import { paramDateFormatter } from "@/helpers/h";
 import { useFetch } from "@/hooks/useFetch";
 import { useDataStore } from "@/store/data";
 import { Loader } from "lucide-react";
 import { Fragment } from "react";
+import { useModal } from "@/store/modal";
 
 export const DashboardPieChart = () => {
     const { dt, dashboardDateFilter } = useDataStore();
@@ -44,54 +46,52 @@ export const DashboardPieChart = () => {
 };
 
 export function PieChartPotential({data}) {
+
+    const arr = [];
+    data.forEach((d) => {
+        arr.push({
+            name: d?.name + " REG",
+            v: d?.total_reguler
+        });
+        arr.push({
+            name: d?.name + " ADHOC",
+            v: d?.total_adhoc
+        });
+    });
+
+    var CanvasJS = CanvasJSReact.CanvasJS;
+    var CanvasJSChart = CanvasJSReact.CanvasJSChart;
+
+    const { open } = useModal();
+    function handleClick(e) {
+        open({
+            title: "Detail",
+            description: "This is a detail",
+            html: <div>Detail</div>,
+            state: true,
+            width: "768"
+        });
+    }
+
     return (
         <Fragment>
-            <ResponsiveContainer width="100%" height={350}>
-                <PieChart>
-                    <Tooltip
-                        content={
-                            ({ payload }) => {
-                                return (
-                                    <div className="rounded-lg border bg-background p-2 shadow-sm">
-                                        <div className="grid">
-                                            {payload.map((i, k) => (
-                                                <div
-                                                    className="flex flex-col gap-1"
-                                                    key={k}
-                                                >
-                                                    <span className="text-[0.70rem] uppercase text-muted-foreground">
-                                                        {i?.name}
-                                                    </span>
-                                                    <span className="font-bold">
-                                                        {nFormatter(i?.value)}
-                                                    </span>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                );
-                        }}
-                    />
-                    <Pie
-                        isAnimationActive={true}
-                        data={data}
-                        outerRadius="90%"
-                        innerRadius="70%"
-                        dataKey="total_adhoc"
-                        nameKey="name"
-                        labelLine={false}
-                        fill="#004D98"
-                        fontSize="0.75rem"
-                        label={
-                            ({ name, value }) => {
-                                if (value > 0) {
-                                    return `${name}, ${nFormatter(value)}`;
-                                }
+            <CanvasJSChart
+                options={{
+                    animationEnabled: true,
+                    data: [{
+                        type: "doughnut",
+                        toolTipContent: "<b>{label}</b>: {y} (#percent%)",
+                        indexLabel: "{label} - #percent%",
+                        click: (e) => handleClick(e),
+                        dataPoints: arr.map((d, i) => {
+                            return {
+                                y: d.v,
+                                label: d.name,
                             }
-                        }
-                    />
-                </PieChart>
-            </ResponsiveContainer>
+                        }),
+                    }]
+                }}
+            />
         </Fragment>
     );
 }
