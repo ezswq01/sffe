@@ -28,7 +28,7 @@ export const DatatableAsync = (props) => {
     const [ tableData, setTableData ] = useState(false);
     const [ loading, setLoading ] = useState(false);
     const [ filter, setFilter ] = useState(initFilter);
-    const { url, columns, headerContent, dataAccessor } = props;
+    const { url, columns, headerContent, dataAccessor, tableLayout = "auto" } = props;
 
     const resetStore = () => {
         setFilter(initFilter);
@@ -77,11 +77,21 @@ export const DatatableAsync = (props) => {
             <div className="bg-white">
                 {headerContent}
                 <div className="w-full overflow-x-auto">
-                    <table className="lg:table-fixed table-auto w-full uppercase border-seperate border">
+                    <table 
+                        className={cx(
+                            "w-full uppercase border-seperate border",
+                            tableLayout === "fixed" ? "lg:table-fixed table-auto" : "table-auto"
+                        )}
+                    >
                         <thead>
                             <tr>
                                 {columns.map((c) => (
-                                    <th key={c.accessor} className="text-start p-3 border text-sm">
+                                    <th 
+                                        key={c.accessor}
+                                        className={cx(
+                                            "text-start p-3 border text-sm",
+                                        )}
+                                    >
                                         {c.header}
                                     </th>
                                 ))}

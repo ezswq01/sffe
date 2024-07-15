@@ -32,6 +32,8 @@ import { CalculatorTwo } from "./pages/admin/CalculatorTwo";
 import { BranchCreate } from "./pages/admin/BranchCreate";
 import { BranchEdit } from "./pages/admin/BranchEdit";
 import { Branch } from "./pages/admin/Branch";
+import { SalesBudget } from "./pages/admin/SalesBudget";
+import { SalesBudgetEdit } from "./pages/admin/SalesBudgetEdit";
 
 const router = createBrowserRouter([
     {
@@ -158,6 +160,19 @@ const router = createBrowserRouter([
                                     {
                                         path: ":id/edit",
                                         element: <BranchEdit />
+                                    },
+                                ]
+                            },
+                            {
+                                path: "sales-budget",
+                                children: [
+                                    {
+                                        path: "",
+                                        element: <SalesBudget />
+                                    },
+                                    {
+                                        path: ":id/edit",
+                                        element: <SalesBudgetEdit />
                                     },
                                 ]
                             }

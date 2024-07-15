@@ -83,6 +83,37 @@ export const useBreadcrumb = create((set, get) => ({
             label: "Setting"
         }
     ],
+    salesBudget: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Sales Budget"
+        }
+    ],
+    salesBudgetEdit: (id) => {
+        return [
+            {
+                label: "Dashboard",
+                link: "/admin/dashboard",
+                seperator: true
+            },
+            {
+                label: "Sales Budget",
+                link: "/admin/sales-budget",
+                seperator: true
+            },
+            {
+                label: id,
+                seperator: true
+            },
+            {
+                label: "Edit"
+            }
+        ];
+    },
     user: [
         {
             label: "Dashboard",

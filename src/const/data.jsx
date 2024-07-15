@@ -64,10 +64,23 @@ export const menu = [
     },
     {
         title: "User",
-        link: "/admin/user",
         icon: <User className="h-4 w-4" />,
         permission: ["admin"],
-        isShow: true
+        isShow: true,
+        children: [
+            {
+                title: "All User",
+                link: "/admin/user",
+                permission: ["admin"],
+                isShow: true
+            },
+            {
+                title: "Sales Budget",
+                link: "/admin/sales-budget",
+                permission: ["admin"],
+                isShow: true
+            }
+        ],
     },
     {
         title: "Setting",
