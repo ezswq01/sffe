@@ -72,11 +72,6 @@ export function PieChartPotential({data}) {
                                 );
                         }}
                     />
-                    <Legend 
-                        align="center"
-                        verticalAlign="bottom"
-                        height={36}
-                    />
                     <Pie
                         isAnimationActive={true}
                         data={data}
