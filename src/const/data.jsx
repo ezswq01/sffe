@@ -30,26 +30,20 @@ export const menu = [
         isShow: true,
         children: [
             {
-                title: "Calculator 1",
+                title: "CDM",
                 link: "/admin/calculator-1",
                 permission: ["admin"],
                 isShow: true
             },
             {
-                title: "Calculator 2",
+                title: "CIT",
                 link: "/admin/calculator-2",
                 permission: ["admin"],
                 isShow: true
             },
             {
-                title: "Calculator 3",
+                title: "CPC-CIT",
                 link: "/admin/calculator-3",
-                permission: ["admin"],
-                isShow: true
-            },
-            {
-                title: "Calculator 4",
-                link: "/admin/calculator-4",
                 permission: ["admin"],
                 isShow: true
             }

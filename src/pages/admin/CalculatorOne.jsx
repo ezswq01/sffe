@@ -14,7 +14,7 @@ export const CalculatorOne = () => {
                 <CardContent>
                     <iframe 
                         className="w-full aspect-[16/6]"
-                        src="https://docs.google.com/spreadsheets/d/1IJLca2lHx6EF1hzwOyLjCfzb6CoNpfsE/edit?pli=1#gid=859742633"        
+                        src="https://docs.google.com/spreadsheets/d/1tJ78u9X1ci4D5oz-Hl3FQqjzt0tCD8EBv3pXlbqxrgA/edit?usp=sharing"        
                     />
                 </CardContent>
             </Card>

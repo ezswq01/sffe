@@ -15,6 +15,7 @@ import { LeadTabNote } from "@/components/partial/LeadTabNote";
 import { LeadTabServicePrice } from "@/components/partial/LeadTabPServicePrice";
 import { LeadTabInformation } from "@/components/partial/LeadTabInformation";
 import { useDataStore } from "@/store/data";
+import { LeadTabLog } from "@/components/partial/LeadTabLog";
 
 export const LeadShow = () => {
     const breadcrumb = useBreadcrumb((state) => state.leadShow);
@@ -40,48 +41,56 @@ export const LeadShow = () => {
         <Fragment>
             <BreadcrumbIo breadcrumbs={breadcrumb(params.id)} />
             <div className="grid grid-cols-12 gap-4">
-                <div className="col-span-12 lg:col-span-8 bg-white p-4 rounded-lg">
-                    <h1 className="font-bold text-lg mb-5">{lead.title}</h1>
-                    <Tabs defaultValue="lead">
-                        <TabsList className="flex items-center justify-start flex-wrap h-auto space-y-1">
-                            <TabsTrigger className="min-w-[150px]" value="lead">
-                                <span className="font-medium">Lead</span>
-                            </TabsTrigger>
-                            <TabsTrigger className="min-w-[150px]" value="address">
-                                <span className="font-medium">Address</span>
-                            </TabsTrigger>
-                            <TabsTrigger className="min-w-[150px]" value="pic">
-                                <span className="font-medium">PIC</span>
-                            </TabsTrigger>
-                            <TabsTrigger className="min-w-[150px]" value="information">
-                                <span className="font-medium">Information</span>
-                            </TabsTrigger>
-                            <TabsTrigger className="min-w-[150px]" value="myNotes">
-                                <span className="font-medium">My Notes</span>
-                            </TabsTrigger>
-                            <TabsTrigger className="min-w-[150px]" value="servicePrice">
-                                <span className="font-medium">Service Price</span>
-                            </TabsTrigger>
-                        </TabsList>
-                        <TabsContent value="lead">
-                            <LeadTabLead lead={lead} />
-                        </TabsContent>
-                        <TabsContent value="address">
-                            <LeadTabAddress lead={lead} />
-                        </TabsContent>
-                        <TabsContent value="pic">
-                            <LeadTabPIC lead={lead} />
-                        </TabsContent>
-                        <TabsContent value="myNotes">
-                            <LeadTabNote lead={lead} />
-                        </TabsContent>
-                        <TabsContent value="servicePrice">
-                            <LeadTabServicePrice lead={lead} />
-                        </TabsContent>
-                        <TabsContent value="information">
-                            <LeadTabInformation lead={lead} />
-                        </TabsContent>
-                    </Tabs>
+                <div className="col-span-12 lg:col-span-8">
+                    <div className="bg-white p-4 rounded-lg grid gap-5">
+                        <h1 className="font-bold text-lg mb-5">{lead.title}</h1>
+                        <Tabs defaultValue="lead">
+                            <TabsList className="flex items-center justify-start flex-wrap h-auto space-y-1">
+                                <TabsTrigger className="min-w-[150px]" value="lead">
+                                    <span className="font-medium">Lead</span>
+                                </TabsTrigger>
+                                <TabsTrigger className="min-w-[150px]" value="address">
+                                    <span className="font-medium">Address</span>
+                                </TabsTrigger>
+                                <TabsTrigger className="min-w-[150px]" value="pic">
+                                    <span className="font-medium">PIC</span>
+                                </TabsTrigger>
+                                <TabsTrigger className="min-w-[150px]" value="information">
+                                    <span className="font-medium">Information</span>
+                                </TabsTrigger>
+                                <TabsTrigger className="min-w-[150px]" value="myNotes">
+                                    <span className="font-medium">My Notes</span>
+                                </TabsTrigger>
+                                <TabsTrigger className="min-w-[150px]" value="servicePrice">
+                                    <span className="font-medium">Service Price</span>
+                                </TabsTrigger>
+                                <TabsTrigger className="min-w-[150px]" value="log">
+                                    <span className="font-medium">Logs</span>
+                                </TabsTrigger>
+                            </TabsList>
+                            <TabsContent value="lead">
+                                <LeadTabLead lead={lead} />
+                            </TabsContent>
+                            <TabsContent value="address">
+                                <LeadTabAddress lead={lead} />
+                            </TabsContent>
+                            <TabsContent value="pic">
+                                <LeadTabPIC lead={lead} />
+                            </TabsContent>
+                            <TabsContent value="myNotes">
+                                <LeadTabNote lead={lead} />
+                            </TabsContent>
+                            <TabsContent value="servicePrice">
+                                <LeadTabServicePrice lead={lead} />
+                            </TabsContent>
+                            <TabsContent value="information">
+                                <LeadTabInformation lead={lead} />
+                            </TabsContent>
+                            <TabsContent value="log">
+                                <LeadTabLog lead={lead} />
+                            </TabsContent>
+                        </Tabs>
+                    </div>
                 </div>
                 <div className="col-span-12 lg:col-span-4">
                     <div className="bg-white p-4 rounded-lg grid gap-5">
