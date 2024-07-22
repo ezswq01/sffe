@@ -8,10 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { useLoading } from "@/store/global";
 import { useNavigate } from "react-router-dom";
-import { fetchApi, roleOption } from "@/helpers/h";
-import { CustomSelect } from "@/components/ui/custom-select";
-import { useDataStore } from "@/store/data";
-import { toSelect } from "@/lib/utils";
+import { fetchApi } from "@/helpers/h";
 import { useFetch } from "@/hooks/useFetch";
 
 export function BranchCreate(item) {
@@ -19,16 +16,16 @@ export function BranchCreate(item) {
     const navigate = useNavigate();
     const breadcrumb = useBreadcrumb((state) => state.branchCreate);
 
-    const {
-        branch,
-        setBranch
-    } = useDataStore();
-
     const [
         inputData, 
         setInputData
     ] = useState({
         name: "",
+    });
+
+    const { data: branch } = useFetch({
+        method: "GET",
+        url: "/branches/list?",
     });
 
     const {
