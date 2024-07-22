@@ -5,6 +5,7 @@ import { DashboardFunnelChart } from "@/components/partial/DashboardFunnelChart"
 import { DashboardLead } from "@/components/partial/DashboardLead";
 import { DashboardLineChart } from "@/components/partial/DashboardLineChart";
 import { DashboardPieChart } from "@/components/partial/DashboardPieChart";
+import { DashboardPieChartVersionTwo } from "@/components/partial/DashboardPieChartVersionTwo";
 import { DashboardPotentialValue } from "@/components/partial/DashboardPotentialValue";
 import { DashboardQuantityScoreCard } from "@/components/partial/DashboardQuantityScoreCard";
 import { DashboardSecureLogistic } from "@/components/partial/DashboardSecureLogistic";
@@ -20,6 +21,7 @@ export function Dashboard() {
             <DashboardBarChart />
             <DashboardFunnelChart />
             <DashboardPieChart />
+            <DashboardPieChartVersionTwo />
             <DashboardPotentialValue />
             <DashboardLead />
         </div>

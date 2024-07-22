@@ -95,7 +95,7 @@ export function ScoreCardLeads() {
 
     return (
         <Fragment>
-            <ResponsiveContainer width="70%" height={350}>
+            <ResponsiveContainer width="100%" height={350}>
                 <FunnelChart >
                     <Tooltip
                         content={
@@ -125,6 +125,7 @@ export function ScoreCardLeads() {
                             dataKey="lead_count" 
                             position="center" 
                             fill="#fff" 
+                            dy={10}
                             stroke="none"
                             style={{fontSize: "0.75rem"}}
                             formatter={(value) => {
@@ -133,10 +134,10 @@ export function ScoreCardLeads() {
                         />
                         <LabelList  
                             dataKey="name"
-                            position="left"
-                            fill="#333" 
+                            position="center"
+                            fill="#fff" 
                             stroke="none"
-                            dx={-10}
+                            dy={-10}
                             style={{
                                 fontSize: "0.75rem",
                                 fontWeight: "500",

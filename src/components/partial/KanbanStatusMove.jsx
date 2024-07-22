@@ -11,6 +11,7 @@ import { useFetch } from "@/hooks/useFetch";
 import { fetchApi } from "@/helpers/h";
 import { CustomSelect } from "../ui/custom-select";
 import { Textarea } from "../ui/textarea";
+import toast from "react-hot-toast";
 
 export function StatusMove({ id }) {
     const [data, setData] = useState({
@@ -26,6 +27,12 @@ export function StatusMove({ id }) {
     const { leadStatus, setLeadStatus, setLead, setTriggerLead, triggerLead } = useDataStore();
 
     const handleSubmit = async () => {
+        if (!data.lead_status_id || !data.move_note || !data.probability) {
+            return toast.error("Please fill all required fields");
+        }
+        if (data.lead_status_id == 4 && !data.disqualified_reason_id) {
+            return toast.error("Please fill all required fields");
+        }
         postLoadingSet();
         const res = await fetchApi({
             url: "/leads/" + id + "/status",
@@ -49,6 +56,13 @@ export function StatusMove({ id }) {
                 setLeadStatus(d);
             }
         }
+    });
+
+    const {
+        data: reasons
+    } = useFetch({
+        method: "GET",
+        url: "/disqualified-reasons/list",
     });
 
     if (!leadStatus) return <Loader className="animate-spin w-3 h-3" />;
@@ -125,6 +139,35 @@ export function StatusMove({ id }) {
                     }}
                 />
             </div>
+            {data.lead_status_id == 4 && (
+                <div className="grid gap-4 mx-1">
+                    <Label
+                        htmlFor="disqualified_reason_id"
+                        className="required"
+                    >
+                        Disqualified Reason
+                    </Label>
+                    <CustomSelect
+                        options={toSelect(reasons)}
+                        isClearable
+                        placeholder="Select Reason"
+                        menuPlacement="auto"
+                        value={
+                            reasons
+                                ? toSelect(reasons)?.find((s) => {
+                                    return s.value == data.disqualified_reason_id;
+                                })
+                                : null
+                        }
+                        onChange={(v) => {
+                            setData({
+                                ...data,
+                                disqualified_reason_id: v?.value
+                            });
+                        }}
+                    />
+                </div>
+            )}
             <div className="flex justify-end gap-4">
                 <Button
                     onClick={handleSubmit}

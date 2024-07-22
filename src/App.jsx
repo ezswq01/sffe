@@ -34,6 +34,9 @@ import { BranchEdit } from "./pages/admin/BranchEdit";
 import { Branch } from "./pages/admin/Branch";
 import { SalesBudget } from "./pages/admin/SalesBudget";
 import { SalesBudgetEdit } from "./pages/admin/SalesBudgetEdit";
+import { DisqualifiedReason } from "./pages/admin/DisqualifiedReason";
+import { DisqualifiedReasonCreate } from "./pages/admin/DisqualifiedReasonCreate";
+import { DisqualifiedReasonEdit } from "./pages/admin/DisqualifiedReasonEdit";
 
 const router = createBrowserRouter([
     {
@@ -160,6 +163,23 @@ const router = createBrowserRouter([
                                     {
                                         path: ":id/edit",
                                         element: <BranchEdit />
+                                    },
+                                ]
+                            },
+                            {
+                                path: "disqualified-reason",
+                                children: [
+                                    {
+                                        path: "",
+                                        element: <DisqualifiedReason />
+                                    },
+                                    {
+                                        path: "create",
+                                        element: <DisqualifiedReasonCreate />
+                                    },
+                                    {
+                                        path: ":id/edit",
+                                        element: <DisqualifiedReasonEdit />
                                     },
                                 ]
                             },

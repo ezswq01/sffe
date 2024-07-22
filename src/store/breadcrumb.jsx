@@ -160,6 +160,52 @@ export const useBreadcrumb = create((set, get) => ({
             }
         ];
     },
+    disqualifiedReason: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Disqualified Reason"
+        }
+    ],
+    disqualifiedReasonCreate: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Disqualified Reason",
+            link: "/admin/disqualified-reason",
+            seperator: true
+        },
+        {
+            label: "Create"
+        }
+    ],
+    disqualifiedReasonEdit: (id) => {
+        return [
+            {
+                label: "Dashboard",
+                link: "/admin/dashboard",
+                seperator: true
+            },
+            {
+                label: "Disqualified Reason",
+                link: "/admin/disqualified-reason",
+                seperator: true
+            },
+            {
+                label: id,
+                seperator: true
+            },
+            {
+                label: "Edit"
+            }
+        ];
+    },
     branch: [
         {
             label: "Dashboard",

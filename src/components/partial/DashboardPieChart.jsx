@@ -63,6 +63,7 @@ export function PieChartPotential({data}) {
     var CanvasJSChart = CanvasJSReact.CanvasJSChart;
 
     const { open } = useModal();
+    
     function handleClick(e) {
         open({
             title: "Detail",
