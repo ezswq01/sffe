@@ -9,7 +9,7 @@ import { cx } from "class-variance-authority";
 import { useLoading } from "@/store/global";
 import { useDataStore } from "@/store/data";
 import { CustomSelect } from "../ui/custom-select";
-import { fetchApi } from "@/helpers/h";
+import { fetchApi, is } from "@/helpers/h";
 import { menu } from "@/const/data";
 
 export function LeadAssignedUser({ lead }) {
@@ -33,27 +33,37 @@ export function LeadAssignedUser({ lead }) {
                             <Link className="uppercase leading-[28px]">{u.name}</Link>
                         </div>
                     ))}
-                    <div
-                        className={cx(
-                            "text-sm text-blue-400 px-2 py-1",
-                            "text-primary rounded-md flex gap-4 items-center"
-                        )}
-                    >
-                        <button
-                            className="text-primary h-[28px]"
-                            onClick={(e) => {
-                                open({
-                                    title: "Assign User",
-                                    description: "Assign a user to this lead",
-                                    html: <AddUserForm lead={lead} />,
-                                    state: true,
-                                    width: "600"
-                                });
-                            }}
-                        >
-                            <Plus className="w-5 h-5" />
-                        </button>
-                    </div>
+                    {
+                        is('head_of_business_development')                  ||
+                        is('business_development_and_commercial_director')  ||
+                        is('business_development_manager')                  ||
+                        is('business_development_executive')                ||
+                        is('admin')                                         ? (
+                            <>
+                                <div
+                                    className={cx(
+                                        "text-sm text-blue-400 px-2 py-1",
+                                        "text-primary rounded-md flex gap-4 items-center"
+                                    )}
+                                >
+                                    <button
+                                        className="text-primary h-[28px]"
+                                        onClick={(e) => {
+                                            open({
+                                                title: "Assign User",
+                                                description: "Assign a user to this lead",
+                                                html: <AddUserForm lead={lead} />,
+                                                state: true,
+                                                width: "600"
+                                            });
+                                        }}
+                                    >
+                                        <Plus className="w-5 h-5" />
+                                    </button>
+                                </div>
+                            </>
+                        ) : null 
+                    }
                 </div>
             </div>
         </div>

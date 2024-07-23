@@ -1,7 +1,12 @@
 import moment from "moment";
 import { cx } from "class-variance-authority";
+import { Button } from "../ui/button";
+import { Eye } from "lucide-react";
+import { useModal } from "@/store/modal";
 
 export const LeadTabLog =({ lead }) => {
+    const { open } = useModal();
+
     return (
         <div className="p-6 border mt-6 rounded-lg">
             <div className="flex flex-col gap-6">
@@ -25,6 +30,27 @@ export const LeadTabLog =({ lead }) => {
                                 {log.disqualified_note && (
                                     <p className="text-sm text-destructive">{log.disqualified_note || "No disqualified note found"}</p>
                                 )}
+                                <div className="mt-2">
+                                    <Button
+                                        variant="secondary"
+                                        size="sm"
+                                        onClick={() => {
+                                            open({
+                                                html: (
+                                                    <pre>
+                                                        {JSON.stringify(log, null, 2)}
+                                                    </pre>
+                                                ),
+                                                state: true,
+                                                title: "Detail Logs",
+                                                description: "",
+                                                width: "600"
+                                            })
+                                        }}
+                                    >
+                                        <Eye className="w-3 h-3" />
+                                    </Button>
+                                </div>
                             </div>
                         </div>
                     ))}

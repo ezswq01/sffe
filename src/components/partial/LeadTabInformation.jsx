@@ -6,7 +6,7 @@ import { useParams } from "react-router-dom";
 import { Separator } from "../ui/separator";
 import { Input } from "../ui/input";
 import { CalendarIo } from "../ui/calendar-io";
-import { fetchApi } from "@/helpers/h";
+import { fetchApi, is } from "@/helpers/h";
 import moment from "moment";
 import { useDataStore } from "@/store/data";
 
@@ -132,32 +132,40 @@ export const LeadTabInformation = ({ lead }) => {
                     />
                 </div>
             </div>
-            <Separator className="my-6" />
-            <div className="flex justify-end">
-                <Button
-                    className="flex gap-2"
-                    onClick={handleSubmit}
-                    disabled={postLoading}
-                >
-                    {postLoading ? (
-                        <>
-                            <Loader
-                                strokeWidth="4"
-                                className="animate-spin w-4 h-4"
-                            />
-                            Saving...
-                        </>
-                    ) : (
-                        <>
-                            <Plus
-                                strokeWidth="4"
-                                className="w-4 h-4"
-                            />
-                            Save
-                        </>
-                    )}
-                </Button>
-            </div>
+            {
+                is('head_of_business_development')                  ||
+                is('business_development_and_commercial_director')  ||
+                is('admin')                                         ? (
+                    <>
+                        <Separator className="my-6" />
+                        <div className="flex justify-end">
+                            <Button
+                                className="flex gap-2"
+                                onClick={handleSubmit}
+                                disabled={postLoading}
+                            >
+                                {postLoading ? (
+                                    <>
+                                        <Loader
+                                            strokeWidth="4"
+                                            className="animate-spin w-4 h-4"
+                                        />
+                                        Saving...
+                                    </>
+                                ) : (
+                                    <>
+                                        <Plus
+                                            strokeWidth="4"
+                                            className="w-4 h-4"
+                                        />
+                                        Save
+                                    </>
+                                )}
+                            </Button>
+                        </div>
+                    </>
+                ) : null 
+            }
         </div>
     );
 };

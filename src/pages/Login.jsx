@@ -121,9 +121,7 @@ export function Login() {
                                 postLoadingSet();
                                 const res = await postLogin(data);
                                 postLoadingUnset();
-                                if (res && res.user.role == "supplier") return navigate("/supplier/dashboard");
-                                if (res && res.user.role == "admin") return navigate("/admin/dashboard");
-                                if (res && res.user.role == "hr") return navigate("/hr/dashboard");
+                                if (res) window.location.href = '/admin/dashboard';
                             }}
                         >
                             {postLoading ? <Loader className="animate-spin w-3 h-3" /> : "Login"}

@@ -152,9 +152,31 @@ export const nFormatter = (num, digits) => {
 
 export const roleOption = () => {
     return [
-        {value: "admin", label: "Admin"},
-        {value: "sales", label: "Sales"},
+        {
+            value: "admin", 
+            label: "Admin"
+        },
+        {
+            value: "business_development_and_commercial_director", 
+            label: "Business Development and Commercial Director"
+        },
+        {
+            value: "head_of_business_development", 
+            label: "Head of Business Development"
+        },
+        {
+            value: "business_development_manager", 
+            label: "Business Development Manager"
+        },
+        {
+            value: "business_development_executive", 
+            label: "Business Development Executive"
+        }
     ];
+}
+
+export function is(role) {
+    return Cookies.get("user") && JSON.parse(Cookies.get("user")).user?.role === role;
 }
 
 export function defaultDate() {

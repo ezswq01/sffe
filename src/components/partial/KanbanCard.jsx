@@ -9,6 +9,7 @@ import { rupiah } from "@/lib/utils";
 import moment from "moment";
 import { KanbanDeleteLead } from "./KanbanDeleteLead";
 import { StatusMove } from "./KanbanStatusMove";
+import { is } from "@/helpers/h";
 
 export function KanbanCard({lead}) {
     const { open, close } = useModal();
@@ -44,43 +45,49 @@ export function KanbanCard({lead}) {
                     {rupiah(lead.value_price)}
                 </div>
             </div>
-            <div className="mt-5">
-                <Button 
-                    size="sm"
-                    variant="destructive"
-                    className="float-start"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        open({
-                            title: "Delete Lead",
-                            description: "Are you sure want to delete this lead?",
-                            html: <KanbanDeleteLead id={lead.id} />,
-                            state: true,
-                            width: "578"
-                        });
-                    }}
-                >
-                    <Trash2 className="w-4 h-4" />
-                </Button>
-                <Button
-                    size="sm"
-                    variant="outline"
-                    className="float-end"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        open({
-                            title: "Move Lead",
-                            description: "Move this lead to another status",
-                            html: <StatusMove id={lead.id} />,
-                            state: true,
-                            width: "578"
-                        });
-                    }}
-                >
-                    <span>Move</span>
-                    <ChevronRight className="w-4 h-4 ml-1" />
-                </Button>
-            </div>
+            {
+                is('head_of_business_development')                  ||
+                is('business_development_and_commercial_director')  ||
+                is('admin')                                         ? (
+                    <div className="mt-5">
+                        <Button 
+                            size="sm"
+                            variant="destructive"
+                            className="float-start"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                open({
+                                    title: "Delete Lead",
+                                    description: "Are you sure want to delete this lead?",
+                                    html: <KanbanDeleteLead id={lead.id} />,
+                                    state: true,
+                                    width: "578"
+                                });
+                            }}
+                        >
+                            <Trash2 className="w-4 h-4" />
+                        </Button>
+                        <Button
+                            size="sm"
+                            variant="outline"
+                            className="float-end"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                open({
+                                    title: "Move Lead",
+                                    description: "Move this lead to another status",
+                                    html: <StatusMove id={lead.id} />,
+                                    state: true,
+                                    width: "578"
+                                });
+                            }}
+                        >
+                            <span>Move</span>
+                            <ChevronRight className="w-4 h-4 ml-1" />
+                        </Button>
+                    </div>
+                ) : null
+            }
         </Card>
     );
 }

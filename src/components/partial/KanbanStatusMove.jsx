@@ -8,7 +8,7 @@ import { toSelect } from "@/lib/utils";
 import { Label } from "../ui/label";
 import { useDataStore } from "@/store/data";
 import { useFetch } from "@/hooks/useFetch";
-import { fetchApi } from "@/helpers/h";
+import { fetchApi, is } from "@/helpers/h";
 import { CustomSelect } from "../ui/custom-select";
 import { Textarea } from "../ui/textarea";
 import toast from "react-hot-toast";
@@ -27,6 +27,13 @@ export function StatusMove({ id }) {
     const { leadStatus, setLeadStatus, setLead, setTriggerLead, triggerLead } = useDataStore();
 
     const handleSubmit = async () => {
+        if (
+            !is('admin')                                         &&
+            !is('head_of_business_development')                  &&
+            !is('business_development_and_commercial_director')
+        ) {
+            return toast("You are not allowed to perform this action");
+        }
         if (!data.lead_status_id || !data.move_note || !data.probability) {
             return toast.error("Please fill all required fields");
         }

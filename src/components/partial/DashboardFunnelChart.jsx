@@ -59,14 +59,14 @@ export function ScoreCardLeads() {
             return {
                 ...d,
                 // blue opacity 25%
-                fill: "#738699",
+                fill: "#8F9499",
                 sort: 0
             }
         } else if (d.id === 2) {
             return {
                 ...d,
                 // blue opacity 50%
-                fill: "#4D7399",
+                fill: "#738699",
                 sort: 1
             }
         } else if (d.id === 3) {
@@ -80,7 +80,7 @@ export function ScoreCardLeads() {
             return {
                 ...d,
                 // blue opacity 10%
-                fill: "#8F9499",
+                fill: "#4D7399",
                 sort: 2
             }
         } else if (d.id === 5) {

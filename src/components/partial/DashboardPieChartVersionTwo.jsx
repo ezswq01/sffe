@@ -41,7 +41,8 @@ export function DashboardPieChartVersionTwo() {
     }
     
     const chartConfig = {};
-    data?.forEach((d, i) => {
+
+    if (data) data?.forEach((d, i) => {
         chartConfig[d?.name] = {
             label: d?.name,
             color: `hsl(var(--chart-${i + 1}))`,

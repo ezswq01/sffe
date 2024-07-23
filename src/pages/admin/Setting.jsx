@@ -12,8 +12,9 @@ import { useF, useFetch } from "@/hooks/useFetch";
 import { useLoading } from "@/store/global";
 import { InputFile } from "@/components/ui/input-file";
 import { useDataStore } from "@/store/data";
-import { fetchApi } from "@/helpers/h";
+import { fetchApi, is } from "@/helpers/h";
 import { useAuth } from "@/store/login";
+import toast from "react-hot-toast";
 
 export function Setting(item) {
     const breadcrumb = useBreadcrumb((state) => state.setting);
@@ -56,6 +57,7 @@ export function Setting(item) {
     };
 
     const handleSubmit = async () => {
+        if (!is('admin')) return toast.error("You are not authorized to perform this action");
         postLoadingSet();
         const res = await fetchApi({
             url: "/settings",
@@ -77,47 +79,51 @@ export function Setting(item) {
     return (
         <div className="max-w-[768px] mx-auto w-full grid gap-4 md:gap-8">
             <BreadcrumbIo breadcrumbs={breadcrumb} />
-            <Card>
-                <CardHeader>
-                    <CardTitle>Details</CardTitle>
-                    <CardDescription>* Required</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <div className="grid gap-5">
-                        <div className="grid gap-4 mx-1">
-                            <Label
-                                htmlFor="app_name"
-                                className="required"
-                            >
-                                App Name
-                            </Label>
-                            <Input
-                                id="app_name"
-                                name="app_name"
-                                placeholder="Enter app name"
-                                value={inputData.app_name || ""}
-                                onChange={handleChange}
-                            />
-                        </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="app_logo">App Image</Label>
-                            <InputFile
-                                id="app_logo"
-                                name="app_logo"
-                                placeholder="Click to upload file"
-                                required
-                                defaultValue={setting.app_logo || null}
-                                onChange={(e) => {
-                                    setInputData({
-                                        ...inputData,
-                                        app_logo: e.target.files[0]
-                                    });
-                                }}
-                            />
-                        </div>
-                    </div>
-                </CardContent>
-            </Card>
+            {
+                is('admin') && (
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Details</CardTitle>
+                            <CardDescription>* Required</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="grid gap-5">
+                                <div className="grid gap-4 mx-1">
+                                    <Label
+                                        htmlFor="app_name"
+                                        className="required"
+                                    >
+                                        App Name
+                                    </Label>
+                                    <Input
+                                        id="app_name"
+                                        name="app_name"
+                                        placeholder="Enter app name"
+                                        value={inputData.app_name || ""}
+                                        onChange={handleChange}
+                                    />
+                                </div>
+                                <div className="grid gap-4 mx-1">
+                                    <Label htmlFor="app_logo">App Image</Label>
+                                    <InputFile
+                                        id="app_logo"
+                                        name="app_logo"
+                                        placeholder="Click to upload file"
+                                        required
+                                        defaultValue={setting.app_logo || null}
+                                        onChange={(e) => {
+                                            setInputData({
+                                                ...inputData,
+                                                app_logo: e.target.files[0]
+                                            });
+                                        }}
+                                    />
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+                )
+            }
             <div>
                 <Button
                     variant="destructive"
@@ -128,20 +134,24 @@ export function Setting(item) {
                 >
                     Logout
                 </Button>
-                <Button
-                    className="float-end"
-                    variant="default"
-                    disabled={postLoading}
-                    onClick={handleSubmit}
-                >
-                    {postLoading ? (
-                        <Fragment>
-                            <Loader className="w-5 h-5 animate-spin" />
-                        </Fragment>
-                    ) : (
-                        "Save"
-                    )}
-                </Button>
+                {
+                    is('admin') && (
+                        <Button
+                            className="float-end"
+                            variant="default"
+                            disabled={postLoading}
+                            onClick={handleSubmit}
+                        >
+                            {postLoading ? (
+                                <Fragment>
+                                    <Loader className="w-5 h-5 animate-spin" />
+                                </Fragment>
+                            ) : (
+                                "Save"
+                            )}
+                        </Button>
+                    )
+                }
             </div>
         </div>
     );

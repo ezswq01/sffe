@@ -68,7 +68,7 @@ export function UserCreate(item) {
     if (!branch) return <Loader className="w-3 h-3 animate-spin" />;
 
     return (
-        <div className="max-w-[768px] mx-auto w-full grid gap-4 md:gap-8">
+        <div className="max-w-[1024px] mx-auto w-full grid gap-4 md:gap-8">
             <BreadcrumbIo breadcrumbs={breadcrumb} />
             <Card>
                 <CardHeader>

@@ -53,14 +53,18 @@ export function LayoutWithNavbar() {
                                     </DropdownMenuTrigger>
                                     <DropdownMenuContent>
                                         {item.children.map((child, index) => (
-                                            <DropdownMenuItem key={index}>
-                                                <Link 
-                                                    to={child.link}
-                                                    className="flex gap-[8px] items-center w-full"
-                                                >
-                                                    {child.title}
-                                                </Link>
-                                            </DropdownMenuItem>
+                                            <Fragment key={index}>
+                                                {child.isShow && (
+                                                    <DropdownMenuItem key={index}>
+                                                        <Link 
+                                                            to={child.link}
+                                                            className="flex gap-[8px] items-center w-full"
+                                                        >
+                                                            {child.title}
+                                                        </Link>
+                                                    </DropdownMenuItem>
+                                                )}
+                                            </Fragment>
                                         ))}
                                     </DropdownMenuContent>
                                 </DropdownMenu>
@@ -132,14 +136,18 @@ export function LayoutWithNavbar() {
                                                 </DropdownMenuTrigger>
                                                 <DropdownMenuContent>
                                                     {item.children.map((child, index) => (
-                                                        <DropdownMenuItem key={index}>
-                                                            <Link 
-                                                                to={child.link}
-                                                                className="flex gap-[8px] items-center w-full"
-                                                            >
-                                                                {child.title}
-                                                            </Link>
-                                                        </DropdownMenuItem>
+                                                        <Fragment key={index}>
+                                                            {child.isShow && (
+                                                                <DropdownMenuItem key={index}>
+                                                                    <Link 
+                                                                        to={child.link}
+                                                                        className="flex gap-[8px] items-center w-full"
+                                                                    >
+                                                                        {child.title}
+                                                                    </Link>
+                                                                </DropdownMenuItem>
+                                                            )}
+                                                        </Fragment>
                                                     ))}
                                                 </DropdownMenuContent>
                                             </DropdownMenu>

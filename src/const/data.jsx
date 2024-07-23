@@ -1,3 +1,4 @@
+import { is } from "@/helpers/h";
 import { settingEnv } from "@/lib/utils";
 import {Building, Calculator, Coins, File, Home, Server, User, Wrench} from "lucide-react";
 
@@ -6,45 +7,38 @@ export const menu = [
         title: "Dashboard",
         link: "/admin/dashboard",
         icon: <Home className="h-4 w-4" />,
-        permission: ["admin"],
         isShow: true
     },
     {
         title: "Lead's List",
         link: "/admin/lead",
         icon: <Coins className="h-4 w-4" />,
-        permission: ["admin"],
         isShow: true
     },
     {
         title: "Report",
         link: "/admin/lead-report",
         icon: <File className="h-4 w-4" />,
-        permission: ["admin"],
         isShow: true
     },
     {
         title: "Calculator",
         icon: <Calculator className="h-4 w-4" />,
-        permission: ["admin"],
         isShow: true,
         children: [
             {
                 title: "CDM",
                 link: "/admin/calculator-1",
-                permission: ["admin"],
                 isShow: true
             },
             {
                 title: "CIT",
                 link: "/admin/calculator-2",
-                permission: ["admin"],
                 isShow: true
             },
             {
                 title: "CPC-CIT",
                 link: "/admin/calculator-3",
-                permission: ["admin"],
                 isShow: true
             }
         ],
@@ -52,19 +46,16 @@ export const menu = [
     {
         title: "Masterdata",
         icon: <Server className="h-4 w-4" />,
-        permission: ["admin"],
-        isShow: true,
+        isShow: is("admin"),
         children: [
             {
                 title: "Branch",
                 link: "/admin/branch",
-                permission: ["admin"],
                 isShow: true
             },
             {
                 title: "Disqualified Reason",
                 link: "/admin/disqualified-reason",
-                permission: ["admin"],
                 isShow: true
             },
         ],
@@ -72,29 +63,36 @@ export const menu = [
     {
         title: "User",
         icon: <User className="h-4 w-4" />,
-        permission: ["admin"],
-        isShow: true,
+        isShow: is("admin"),
         children: [
             {
                 title: "All User",
                 link: "/admin/user",
-                permission: ["admin"],
                 isShow: true
             },
             {
                 title: "Sales Budget",
                 link: "/admin/sales-budget",
-                permission: ["admin"],
                 isShow: true
             }
         ],
     },
     {
         title: "Setting",
-        link: "/admin/setting",
         icon: <Wrench className="h-4 w-4" />,
-        permission: ["admin"],
-        isShow: settingEnv()
+        isShow: true,
+        children: [
+            {
+                title: "Setting",
+                link: "/admin/setting",
+                isShow: true
+            },
+            {
+                title: "Change Password",
+                link: "/admin/change-password",
+                isShow: true
+            }
+        ],
     }
 ];
 
