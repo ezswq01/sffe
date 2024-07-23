@@ -157,6 +157,10 @@ export const roleOption = () => {
             label: "Admin"
         },
         {
+            value: "sales", 
+            label: "Sales"
+        },
+        {
             value: "business_development_and_commercial_director", 
             label: "Business Development and Commercial Director"
         },
