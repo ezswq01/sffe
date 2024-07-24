@@ -7,18 +7,26 @@ import { useBreadcrumb } from "@/store/breadcrumb";
 import { Fragment, useState } from "react";
 import { useLoading } from "@/store/global";
 import { useAuth } from "@/store/login";
+import { fetchApi } from "@/helpers/h";
 
 export const ChangePassword = () => {
-    const breadcrumbs = useBreadcrumb((state) => state.changePassword);
-    const postLoading = useLoading((state) => state.postLoading);
-    const postLoadingSet = useLoading((state) => state.postLoadingSet);
-    const postLoadingUnset = useLoading((state) => state.postLoadingUnset);
-    const changePassword = useAuth((state) => state.changePassword);
-    const [data, setData] = useState({});
+    const [ data, setData ] = useState({});
+    const { postLoading, postLoadingSet, postLoadingUnset } = useLoading();
+    const { changePassword: breadcrumbs } = useBreadcrumb();
 
     const handleChange = (e) => {
         setData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
     };
+
+    const handleSubmit = async () => {
+        postLoadingSet();
+        const res = await fetchApi({
+            url: "/users/change-password",
+            method: "POST",
+            data: data
+        });
+        postLoadingUnset();
+    }
 
     return (
         <Fragment>
@@ -75,12 +83,7 @@ export const ChangePassword = () => {
                     <CardFooter className="border-t px-6 py-4">
                         <Button
                             disabled={postLoading}
-                            onClick={async () => {
-                                postLoadingSet();
-                                const res = await changePassword(data);
-                                postLoadingUnset();
-                                if (res) return setData(false);
-                            }}>
+                            onClick={handleSubmit}>
                             {postLoading ? "Loading..." : "Save"}
                         </Button>
                     </CardFooter>
