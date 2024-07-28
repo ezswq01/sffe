@@ -5,14 +5,14 @@ import { useDataStore } from "@/store/data";
 import { useFetch } from "@/hooks/useFetch";
 import { Loader } from "lucide-react";
 import { paramDateFormatter } from "@/helpers/h";
+import { LeadByProduct } from "./LeadByProduct";
 
 export function DashboardBarChart({ data }) {
     const { open } = useModal();
     const { dt, dashboardDateFilter } = useDataStore();
 
     const {
-        data: dashboardProductQuantity,
-        setData: setDashboardProductQuantity
+        data: dashboardProductQuantity
     } = useFetch({
         url: "/dashboards/products/quantity?" + new URLSearchParams(
             paramDateFormatter(
@@ -112,13 +112,13 @@ export function DashboardBarChart({ data }) {
                                                         {i?.payload?.name}
                                                     </span>
                                                     <span className="font-bold">
-                                                        {
-                                                            dashboardDateFilter.price_type === "adhoc"
-                                                            ? i?.payload?.product_adhoc_qty
-                                                            : dashboardDateFilter.price_type === "reguler"
-                                                            ? i?.payload?.product_reg_qty
-                                                            : i?.payload?.product_total_qty
-                                                        }
+                                                    {
+                                                        dashboardDateFilter.price_type === "adhoc"
+                                                        ? i?.payload?.product_adhoc_qty
+                                                        : dashboardDateFilter.price_type === "reguler"
+                                                        ? i?.payload?.product_reg_qty
+                                                        : i?.payload?.product_total_qty
+                                                    }
                                                     </span>
                                                 </div>
                                                 ))}
@@ -139,11 +139,11 @@ export function DashboardBarChart({ data }) {
 
     function handleClick(e) {
         open({
-            title: "Detail",
-            description: "This is a detail",
-            html: <div>Detail</div>,
+            title: "Lead By Product",
+            description: "For product: " + e.payload.name,
+            html: <LeadByProduct product_id={e.payload.id} />,
             state: true,
-            width: "768"
+            width: "1400"
         });
     }
 }

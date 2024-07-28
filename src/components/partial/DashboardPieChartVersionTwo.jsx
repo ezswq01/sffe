@@ -9,6 +9,7 @@ import { useFetch } from "@/hooks/useFetch";
 import { Loader } from "lucide-react";
 import { cx } from "class-variance-authority";
 import { useModal } from "@/store/modal";
+import { LeadBySegment } from "./LeadBySegment";
 
 export function DashboardPieChartVersionTwo() {
 
@@ -32,11 +33,11 @@ export function DashboardPieChartVersionTwo() {
     
     function handleClick(e) {
         open({
-            title: "Detail",
-            description: "This is a detail",
-            html: <div>Detail</div>,
+            title: "Lead By Segment",
+            description: "For segment: " + e.name,
+            html: <LeadBySegment segment_id={e.id} />,
             state: true,
-            width: "768"
+            width: "1400"
         });
     }
     
@@ -46,7 +47,8 @@ export function DashboardPieChartVersionTwo() {
         chartConfig[d?.name] = {
             label: d?.name,
             color: `hsl(var(--chart-${i + 1}))`,
-            value: d?.total
+            value: d?.total,
+            id: d?.id
         }
     });
 
@@ -54,7 +56,8 @@ export function DashboardPieChartVersionTwo() {
         return {
             label: d?.name,
             value: d?.total,
-            fill: `var(--color-${d?.name})`
+            fill: `var(--color-${d?.name})`,
+            id: d?.id
         }
     });
 
@@ -84,7 +87,12 @@ export function DashboardPieChartVersionTwo() {
                                     content={<ChartLegendContent nameKey="label" />}
                                     className="-translate-y-2 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-center"
                                 />
-                                <Pie data={chartData} dataKey="value" nameKey="label" onClick={handleClick}>
+                                <Pie 
+                                    data={chartData} 
+                                    dataKey="value" 
+                                    nameKey="label" 
+                                    onClick={handleClick}
+                                >
                                     <LabelList
                                         dataKey="label"
                                         className="fill-background uppercase"

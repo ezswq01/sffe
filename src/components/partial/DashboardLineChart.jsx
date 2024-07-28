@@ -17,7 +17,6 @@ export function DashboardLineChart({ data }) {
 
     const {
         data: dashboardValueMonth,
-        setData: setDashboardValueMonth
     } = useFetch({
         url: "/dashboards/products/weeks?" + new URLSearchParams({
             month: moment().format("MM"),
@@ -34,11 +33,11 @@ export function DashboardLineChart({ data }) {
         const start = o.payload.start;
         const end = o.payload.end;
         open({
-            title: "Detail",
-            description: "This is a detail",
+            title: "Lead By Week",
+            description: start + " - " + end,
             html: <LeadByWeek start={start} end={end} />,
             state: true,
-            width: "1200"
+            width: "1400"
         });
     }
 

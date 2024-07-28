@@ -6,6 +6,7 @@ import { useDataStore } from "@/store/data";
 import { Loader } from "lucide-react";
 import { Fragment } from "react";
 import { useModal } from "@/store/modal";
+import { LeadByStatus } from "./LeadByStatus";
 
 export const DashboardFunnelChart = () => {
     return (
@@ -28,17 +29,16 @@ export function ScoreCardLeads() {
 
     function handleClick(e) {
         open({
-            title: "Detail",
-            description: "This is a detail",
-            html: <div>Detail</div>,
+            title: "Laed By Status",
+            description: "For status: " + e.name,
+            html: <LeadByStatus status_id={e.id} />,
             state: true,
-            width: "768"
+            width: "1400"
         });
     }
 
     const {
         data: dashboardLead,
-        setData: setDashboardLead
     } = useFetch({
         url: "/dashboards/leads?" + new URLSearchParams(
             paramDateFormatter(
