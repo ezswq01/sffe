@@ -1,3 +1,4 @@
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { menu } from "@/const/data";
 import { cx } from "class-variance-authority";
 import { Link, Outlet } from "react-router-dom";
@@ -5,18 +6,11 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useDataStore } from "@/store/data";
-import { 
-    DropdownMenu, 
-    DropdownMenuTrigger, 
-    DropdownMenuContent,  
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
-    DropdownMenuItem
-} from "@/components/ui/dropdown-menu";
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 
 export function LayoutWithNavbar() {
     const setting = useDataStore((state) => state.setting);
+    const [ isOpen, setIsOpen ] = useState(false);
 
     return (
         <div className="flex flex-col min-h-screen w-full bg-muted">
@@ -56,12 +50,16 @@ export function LayoutWithNavbar() {
                                             <Fragment key={index}>
                                                 {child.isShow && (
                                                     <DropdownMenuItem key={index}>
-                                                        <Link 
-                                                            to={child.link}
-                                                            className="flex gap-[8px] items-center w-full"
-                                                        >
-                                                            {child.title}
-                                                        </Link>
+                                                        {!child.element ? (
+                                                            <Link 
+                                                                to={child.link}
+                                                                className="flex gap-[8px] items-center w-full"
+                                                            >
+                                                                {child.title}
+                                                            </Link>
+                                                        ) : (
+                                                            <>{child.element}</>
+                                                        )}
                                                     </DropdownMenuItem>
                                                 )}
                                             </Fragment>
@@ -92,12 +90,13 @@ export function LayoutWithNavbar() {
                             )}
                         </Fragment>
                     ))}
-                    <Sheet>
+                    <Sheet open={isOpen}>
                         <SheetTrigger asChild>
                             <Button
                                 size="icon"
                                 variant="outline"
                                 className="shrink-0 md:hidden"
+                                onClick={() => setIsOpen(!isOpen)}
                             >
                                 <Menu className="h-5 w-5" />
                                 <span className="sr-only">Toggle navigation menu</span>
@@ -110,6 +109,7 @@ export function LayoutWithNavbar() {
                                         {item.children ? (
                                             <DropdownMenu>
                                                 <DropdownMenuTrigger 
+                                                    onClick={() => setIsOpen(false)}
                                                     className={
                                                         item.isShow 
                                                             ? "block relative group" 
@@ -140,6 +140,7 @@ export function LayoutWithNavbar() {
                                                             {child.isShow && (
                                                                 <DropdownMenuItem key={index}>
                                                                     <Link 
+                                                                        onClick={() => setIsOpen(false)}
                                                                         to={child.link}
                                                                         className="flex gap-[8px] items-center w-full"
                                                                     >
@@ -153,6 +154,7 @@ export function LayoutWithNavbar() {
                                             </DropdownMenu>
                                         ) : ( 
                                             <Link
+                                                onClick={() => setIsOpen(false)}
                                                 key={index}
                                                 to={item.link}
                                                 className={cx(

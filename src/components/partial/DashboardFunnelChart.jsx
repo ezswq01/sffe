@@ -40,12 +40,13 @@ export function ScoreCardLeads() {
     const {
         data: dashboardLead,
     } = useFetch({
-        url: "/dashboards/leads?" + new URLSearchParams(
-            paramDateFormatter(
+        url: "/dashboards/leads?" + new URLSearchParams({
+            ...paramDateFormatter(
                 dashboardDateFilter?.from,
                 dashboardDateFilter?.to
-            )
-        ),
+            ),
+            user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
+        }),
         method: "GET",
         dep: [dt]
     });
@@ -102,20 +103,20 @@ export function ScoreCardLeads() {
                             ({ payload }) => {
                                 return (
                                     <div className="rounded-lg border bg-background p-2 shadow-sm">
-                                        <div className="grid">
-                                            {payload.map((i, k) => (
-                                                <div
-                                                    className="flex flex-col gap-1"
-                                                    key={k}>
-                                                    <span className="text-[0.70rem] uppercase text-muted-foreground">
-                                                        {i?.payload?.name}
-                                                    </span>
-                                                    <span className="font-bold">
-                                                        {i?.payload?.lead_count}
-                                                    </span>
-                                                </div>
-                                            ))}
-                                        </div>
+                                    <div className="grid">
+                                    {payload.map((i, k) => (
+                                    <div
+                                        className="flex flex-col gap-1"
+                                        key={k}>
+                                        <span className="text-[0.70rem] uppercase text-muted-foreground">
+                                            {i?.payload?.name}
+                                        </span>
+                                        <span className="font-bold">
+                                            {i?.payload?.lead_count}
+                                        </span>
+                                    </div>
+                                    ))}
+                                    </div>
                                     </div>
                                 );
                         }}

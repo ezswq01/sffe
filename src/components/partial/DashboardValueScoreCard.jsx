@@ -6,16 +6,17 @@ import { useDataStore } from "@/store/data";
 import { Loader } from "lucide-react";
 import { Fragment } from "react";
 
-export const DashboardQuantityScoreCard = () => {
+export const DashboardValueScoreCard = () => {
     const { dt, dashboardDateFilter } = useDataStore();
 
     const { data, setData } = useFetch({
-        url: "/dashboards/products/value?" + new URLSearchParams(
-            paramDateFormatter(
+        url: "/dashboards/products/value?" + new URLSearchParams({
+            ...paramDateFormatter(
                 dashboardDateFilter?.from,
                 dashboardDateFilter?.to
-            )
-        ),
+            ),
+            user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
+        }),
         method: "GET",
         dep: [dt]
     });

@@ -41,13 +41,13 @@ export const fetchApi = async ({
         if (method == "GET") return res;
         toast((t) => {
             return (
-                <div className="flex items-start gap-3 capitalize">
+                <div className="flex items-start gap-3 uppercase">
                     <CircleCheck
                         size="18"
                         strokeWidth="2"
                         className="text-green-500 mt-[1px]"
                     />
-                    <div className="min-w-[250px] max-w-[250px]">{res.data.messages}</div>
+                    <div className="min-w-[250px] max-w-[500px]">{res.data.messages}</div>
                 </div>
             );
         });
@@ -63,13 +63,13 @@ export const fetchApi = async ({
             toast(
                 (t) => {
                     return (
-                        <div className="flex items-start gap-3 capitalize">
+                        <div className="flex items-start gap-3 uppercase">
                             <CircleAlert
                                 size="18"
                                 strokeWidth="2"
                                 className="text-red-500 mt-[1px]"
                             />
-                            <div className="min-w-[250px] max-w-[250px]">
+                            <div className="min-w-[250px] max-w-[500px]">
                                 {error.response.data.messages.at(0) || "Server Error"}
                             </div>
                         </div>
@@ -89,13 +89,13 @@ export const fetchApi = async ({
                     toast(
                         (t) => {
                             return (
-                                <div className="flex items-start gap-3 capitalize">
+                                <div className="flex items-start gap-3 uppercase">
                                     <CircleAlert
                                         size="18"
                                         strokeWidth="2"
                                         className="text-red-500 mt-[1px]"
                                     />
-                                    <div className="min-w-[250px] max-w-[250px]">{m[0]}</div>
+                                    <div className="min-w-[250px] max-w-[500px]">{m[0]}</div>
                                 </div>
                             );
                         },
@@ -112,13 +112,13 @@ export const fetchApi = async ({
         toast(
             (t) => {
                 return (
-                    <div className="flex items-start gap-3 capitalize">
+                    <div className="flex items-start gap-3 uppercase">
                         <CircleAlert
                             size="18"
                             strokeWidth="2"
                             className="text-red-500 mt-[1px]"
                         />
-                        <div className="min-w-[250px] max-w-[250px]">
+                        <div className="min-w-[250px] max-w-[500px]">
                             {error.response?.data.message || "Server Error"}
                         </div>
                     </div>

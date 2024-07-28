@@ -27,12 +27,13 @@ export function ScoreCardLeads() {
         data: dashboardLead,
         setData: setDashboardLead
     } = useFetch({
-        url: "/dashboards/leads?" + new URLSearchParams(
-            paramDateFormatter(
+        url: "/dashboards/leads?" + new URLSearchParams({
+            ...paramDateFormatter(
                 dashboardDateFilter?.from,
                 dashboardDateFilter?.to
-            )
-        ),
+            ),
+            user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
+        }),
         method: "GET",
         dep: [dt]
     });

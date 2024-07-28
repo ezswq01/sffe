@@ -125,33 +125,22 @@ export function Setting(item) {
                 )
             }
             <div>
+            {is('admin') && (
                 <Button
-                    variant="destructive"
-                    onClick={() => {
-                        if (!confirm("Are you sure you want to logout?")) return;
-                        postLogout();
-                    }}
+                    className="float-end"
+                    variant="default"
+                    disabled={postLoading}
+                    onClick={handleSubmit}
                 >
-                    Logout
+                    {postLoading ? (
+                        <Fragment>
+                            <Loader className="w-5 h-5 animate-spin" />
+                        </Fragment>
+                    ) : (
+                        "Save"
+                    )}
                 </Button>
-                {
-                    is('admin') && (
-                        <Button
-                            className="float-end"
-                            variant="default"
-                            disabled={postLoading}
-                            onClick={handleSubmit}
-                        >
-                            {postLoading ? (
-                                <Fragment>
-                                    <Loader className="w-5 h-5 animate-spin" />
-                                </Fragment>
-                            ) : (
-                                "Save"
-                            )}
-                        </Button>
-                    )
-                }
+            )}
             </div>
         </div>
     );

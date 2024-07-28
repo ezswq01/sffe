@@ -3,6 +3,7 @@ import { Loader } from "lucide-react";
 import { useFetch } from "@/hooks/useFetch";
 import moment from "moment";
 import { nFormatter } from "@/helpers/h";
+import { useDataStore } from "@/store/data";
 
 
 const columns = [
@@ -64,10 +65,13 @@ const columns = [
     },
 ]
 export const LeadByWeek = ({ start, end }) => {
+    const { dashboardDateFilter } = useDataStore();
+
     const { data } = useFetch({
         url: "/leads/all?" + new URLSearchParams({
             start: start,
-            end: end
+            end: end,
+            user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
         }),
         method: "GET",
         dep: [start, end]

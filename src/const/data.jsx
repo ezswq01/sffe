@@ -1,6 +1,7 @@
+import { Button } from "@/components/ui/button";
 import { is } from "@/helpers/h";
-import { settingEnv } from "@/lib/utils";
-import {Building, Calculator, Coins, File, Home, Server, User, Wrench} from "lucide-react";
+import { useAuth } from "@/store/login";
+import { Building, Calculator, Coins, File, Home, LogOut, Server, User, Wrench } from "lucide-react";
 
 export const menu = [
     {
@@ -63,6 +64,16 @@ export const menu = [
                 link: "/admin/region",
                 isShow: true
             },
+            {
+                title: "Product",
+                link: "/admin/product",
+                isShow: true
+            },
+            {
+                title: "Segment",
+                link: "/admin/segment",
+                isShow: true
+            },
         ],
     },
     {
@@ -98,6 +109,26 @@ export const menu = [
                 isShow: true
             }
         ],
+    },
+    {
+        title: "Logout",
+        icon: <LogOut className="h-4 w-4" />,
+        element: () => {
+            return (
+                <Button
+                    variant="destructive"
+                    onClick={() => {
+                        if (!confirm(
+                            "Are you sure you want to logout?"
+                        )) return;
+                        useAuth().logout();
+                    }}
+                >
+                    Logout
+                </Button>
+            )
+        },
+        isShow: true,
     }
 ];
 

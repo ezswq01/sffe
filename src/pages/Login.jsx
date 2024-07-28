@@ -64,7 +64,7 @@ export function Login() {
 
     return (
         <div className="w-full lg:grid min-h-screen">
-            <div className="flex items-center justify-center py-12">
+            <div className="flex items-center justify-center py-12 px-6">
                 <div className="mx-auto grid w-[350px] gap-6">
                     <div className="flex flex-col items-center gap-2 text-center">
                         <img 

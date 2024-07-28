@@ -1,6 +1,98 @@
 import { create } from "zustand";
 
 export const useBreadcrumb = create((set, get) => ({
+    segment: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Segment"
+        }
+    ],
+    segmentCreate: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Segment",
+            link: "/admin/segment",
+            seperator: true
+        },
+        {
+            label: "Create"
+        }
+    ],
+    segmentEdit: (id) => {
+        return [
+            {
+                label: "Dashboard",
+                link: "/admin/dashboard",
+                seperator: true
+            },
+            {
+                label: "Segment",
+                link: "/admin/segment",
+                seperator: true
+            },
+            {
+                label: id,
+                seperator: true
+            },
+            {
+                label: "Edit"
+            }
+        ];
+    },
+    product: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Product"
+        }
+    ],
+    productCreate: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Product",
+            link: "/admin/product",
+            seperator: true
+        },
+        {
+            label: "Create"
+        }
+    ],
+    productEdit: (id) => {
+        return [
+            {
+                label: "Dashboard",
+                link: "/admin/dashboard",
+                seperator: true
+            },
+            {
+                label: "Product",
+                link: "/admin/product",
+                seperator: true
+            },
+            {
+                label: id,
+                seperator: true
+            },
+            {
+                label: "Edit"
+            }
+        ];
+    },
     region: [
         {
             label: "Dashboard",

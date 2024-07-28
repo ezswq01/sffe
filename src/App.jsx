@@ -40,6 +40,12 @@ import { DisqualifiedReasonEdit } from "./pages/admin/DisqualifiedReasonEdit";
 import { Region } from "./pages/admin/Region";
 import { RegionCreate } from "./pages/admin/RegionCreate";
 import { RegionEdit } from "./pages/admin/RegionEdit";
+import { Product } from "./pages/admin/Product";
+import { ProductCreate } from "./pages/admin/ProductCreate";
+import { ProductEdit } from "./pages/admin/ProductEdit";
+import { Segment } from "./pages/admin/Segment";
+import { SegmentCreate } from "./pages/admin/SegmentCreate";
+import { SegmentEdit } from "./pages/admin/SegmentEdit";
 
 const router = createBrowserRouter([
     {
@@ -149,6 +155,40 @@ const router = createBrowserRouter([
                                     {
                                         path: ":id/edit",
                                         element: <UserEdit />
+                                    },
+                                ]
+                            },
+                            {
+                                path: "product",
+                                children: [
+                                    {
+                                        path: "",
+                                        element: <Product />
+                                    },
+                                    {
+                                        path: "create",
+                                        element: <ProductCreate />
+                                    },
+                                    {
+                                        path: ":id/edit",
+                                        element: <ProductEdit/>
+                                    },
+                                ]
+                            },
+                            {
+                                path: "segment",
+                                children: [
+                                    {
+                                        path: "",
+                                        element: <Segment />
+                                    },
+                                    {
+                                        path: "create",
+                                        element: <SegmentCreate />
+                                    },
+                                    {
+                                        path: ":id/edit",
+                                        element: <SegmentEdit/>
                                     },
                                 ]
                             },

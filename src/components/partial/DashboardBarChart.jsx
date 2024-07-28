@@ -14,12 +14,13 @@ export function DashboardBarChart({ data }) {
     const {
         data: dashboardProductQuantity
     } = useFetch({
-        url: "/dashboards/products/quantity?" + new URLSearchParams(
-            paramDateFormatter(
+        url: "/dashboards/products/quantity?" + new URLSearchParams({
+            user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
+            ...paramDateFormatter(
                 dashboardDateFilter?.from,
                 dashboardDateFilter?.to
-            )
-        ),
+            ),
+        }),
         method: "GET",
         dep: [dt]
     });
