@@ -92,7 +92,6 @@ export function DatatableInit({
     }, [tableData]);
 
     useEffect(() => {
-        console.log(dataDisplayLength);
         main({
             source: tableData,
             dataDisplayLength,

@@ -17,11 +17,14 @@ export const useDatatableState = () => {
         setData,
         setDataDisplay,
     }) => {
-        const displayPage = dataDisplayPage - 1;
+        const displayPageMin = parseInt(dataDisplayPage) - 1;
+        const displayPage = parseInt(dataDisplayPage);
+        const displayLength = parseInt(dataDisplayLength);
         let result = 
             source
                 .filter((obj) => {
                     return Object.values(obj).find((val) => {
+                        if (dataDisplaySearch == "") return true;
                         const result = typeof val == "string" 
                             ? val
                                 .toLowerCase()
@@ -31,11 +34,11 @@ export const useDatatableState = () => {
                                 ?.toLowerCase()
                                 ?.includes(dataDisplaySearch.toLowerCase());
                         return result;
-                    })
+                    }) != undefined;
                 })
                 .slice(
-                    displayPage * dataDisplayLength, 
-                    dataDisplayPage * dataDisplayLength
+                    displayPageMin * displayLength, 
+                    displayPage * displayLength
                 );
         setData(dataDisplaySearch == "" ? source : result);
         setDataDisplay(result);
