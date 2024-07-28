@@ -24,6 +24,10 @@ const columns = [
         header: "Name"
     },
     {
+        accessor: "region.name",
+        header: "Region"
+    },
+    {
         accessor: "created_at",
         header: "Time",
         content: (d) => {

@@ -37,6 +37,9 @@ import { SalesBudgetEdit } from "./pages/admin/SalesBudgetEdit";
 import { DisqualifiedReason } from "./pages/admin/DisqualifiedReason";
 import { DisqualifiedReasonCreate } from "./pages/admin/DisqualifiedReasonCreate";
 import { DisqualifiedReasonEdit } from "./pages/admin/DisqualifiedReasonEdit";
+import { Region } from "./pages/admin/Region";
+import { RegionCreate } from "./pages/admin/RegionCreate";
+import { RegionEdit } from "./pages/admin/RegionEdit";
 
 const router = createBrowserRouter([
     {
@@ -146,6 +149,23 @@ const router = createBrowserRouter([
                                     {
                                         path: ":id/edit",
                                         element: <UserEdit />
+                                    },
+                                ]
+                            },
+                            {
+                                path: "region",
+                                children: [
+                                    {
+                                        path: "",
+                                        element: <Region />
+                                    },
+                                    {
+                                        path: "create",
+                                        element: <RegionCreate />
+                                    },
+                                    {
+                                        path: ":id/edit",
+                                        element: <RegionEdit />
                                     },
                                 ]
                             },

@@ -18,7 +18,7 @@ export function DashboardPieChartVersionTwo() {
         data, 
         setData
     } = useFetch({
-        url: "/dashboards/leads/disqualified-reason?" + new URLSearchParams(
+        url: "/dashboards/leads/segment?" + new URLSearchParams(
             paramDateFormatter(
                 dashboardDateFilter?.from,
                 dashboardDateFilter?.to
@@ -61,7 +61,7 @@ export function DashboardPieChartVersionTwo() {
     return (
         <Card className="xl:col-span-12">
             <CardHeader className="pb-5">
-                <CardTitle>Disqualified Reason</CardTitle>
+                <CardTitle>Segments</CardTitle>
             </CardHeader>
             <CardContent>
                 {
@@ -78,9 +78,7 @@ export function DashboardPieChartVersionTwo() {
                             <PieChart>
                                 <ChartTooltip
                                     cursor={false}
-                                    content={
-                                        <ChartTooltipContent hideLabel />
-                                    }
+                                    content={<ChartTooltipContent hideLabel />}
                                 />
                                 <ChartLegend
                                     content={<ChartLegendContent nameKey="label" />}

@@ -7,31 +7,38 @@ import { useFetch } from "@/hooks/useFetch";
 import moment from "moment";
 import { rupiah } from "@/lib/utils";
 import { nFormatter } from "@/helpers/h";
-
-const params = new URLSearchParams({
-    month: moment().format("MM"),
-    year: moment().format("YYYY")
-})
+import { useDataStore } from "@/store/data";
+import { LeadByWeek } from "./LeadByWeek";
 
 export function DashboardLineChart({ data }) {
     const open = useModal((state) => state.open);
+
+    const { dt, dashboardDateFilter } = useDataStore();
 
     const {
         data: dashboardValueMonth,
         setData: setDashboardValueMonth
     } = useFetch({
-        url: "/dashboards/products/weeks?" + params.toString(),
+        url: "/dashboards/products/weeks?" + new URLSearchParams({
+            month: moment().format("MM"),
+            year: moment().format("YYYY"),
+            user_ids: dashboardDateFilter?.user_ids 
+            ? dashboardDateFilter.user_ids.map((i) => i.value).join(",")
+            : "",
+        }),
         method: "GET",
-        dep: []
+        dep: [dt]
     });
 
-    function handleClick(e) {
+    function handleClick(e, o) {
+        const start = o.payload.start;
+        const end = o.payload.end;
         open({
             title: "Detail",
             description: "This is a detail",
-            html: <div>Detail</div>,
+            html: <LeadByWeek start={start} end={end} />,
             state: true,
-            width: "768"
+            width: "1200"
         });
     }
 
@@ -64,21 +71,28 @@ export function DashboardLineChart({ data }) {
                                         ({ payload }) => {
                                             return (
                                                 <div className="rounded-lg border bg-background p-2 shadow-sm">
-                                                    <div className="grid">
-                                                        {payload.map((i, k) => (
-                                                            <div
-                                                                className="flex flex-col gap-1"
-                                                                key={k}>
-                                                                <span className="text-[0.70rem] uppercase text-muted-foreground">
-                                                                    VALUE ON WEEK {i?.payload?.week}
-                                                                </span>
-                                                                <span className="font-bold">
-                                                                    {rupiah(i?.payload?.total)}
-                                                                </span>
-                                                            </div>
-                                                        ))}
+                                                <div className="grid">
+                                                {payload.map((i, k) => (
+                                                    <div
+                                                        className="flex flex-col gap-1"
+                                                        key={k}
+                                                    >
+                                                    <span className="text-[0.70rem] uppercase text-muted-foreground">
+                                                        VALUE ON WEEK {i?.payload?.week}
+                                                    </span>
+                                                    <span className="font-bold">
+                                                        {rupiah(
+                                                            dashboardDateFilter.price_type === "adhoc"
+                                                            ? i?.payload?.product_adhoc_val 
+                                                            : dashboardDateFilter.price_type === "reguler"
+                                                            ? i?.payload?.product_reg_val
+                                                            : i?.payload?.total
+                                                        )}
+                                                    </span>
                                                     </div>
+                                                ))}
                                                 </div>
+                                            </div>
                                             );
                                     }}
                                 />
@@ -86,7 +100,11 @@ export function DashboardLineChart({ data }) {
                                     formatter={
                                         () => {
                                             return [
-                                                "TOTAL VALUE"
+                                                dashboardDateFilter.price_type === "adhoc" 
+                                                ? "TOTAL ADHOC" 
+                                                : dashboardDateFilter.price_type === "reguler" 
+                                                ? "TOTAL REGULAR" 
+                                                : "TOTAL VALUE"
                                             ];
                                         }
                                     }
@@ -94,7 +112,13 @@ export function DashboardLineChart({ data }) {
                                 <Line
                                     isAnimationActive={false}
                                     type="monotone"
-                                    dataKey="total"
+                                    dataKey={
+                                        dashboardDateFilter.price_type === "adhoc" 
+                                        ? "product_adhoc_val" 
+                                        : dashboardDateFilter.price_type === "reguler" 
+                                        ? "product_reg_val" 
+                                        : "total"
+                                    }
                                     stroke="#004D98"
                                     dot={<DotValue />}
                                     activeDot={{

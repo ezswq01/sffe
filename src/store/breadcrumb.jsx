@@ -1,6 +1,52 @@
 import { create } from "zustand";
 
 export const useBreadcrumb = create((set, get) => ({
+    region: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Region"
+        }
+    ],
+    regionCreate: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Region",
+            link: "/admin/region",
+            seperator: true
+        },
+        {
+            label: "Create"
+        }
+    ],
+    regionEdit: (id) => {
+        return [
+            {
+                label: "Dashboard",
+                link: "/admin/dashboard",
+                seperator: true
+            },
+            {
+                label: "Region",
+                link: "/admin/region",
+                seperator: true
+            },
+            {
+                label: id,
+                seperator: true
+            },
+            {
+                label: "Edit"
+            }
+        ];
+    },
     dashboard: [
         {
             label: "Dashboard"

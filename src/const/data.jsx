@@ -58,6 +58,11 @@ export const menu = [
                 link: "/admin/disqualified-reason",
                 isShow: true
             },
+            {
+                title: "Region",
+                link: "/admin/region",
+                isShow: true
+            },
         ],
     },
     {

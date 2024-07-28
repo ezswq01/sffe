@@ -48,15 +48,29 @@ export const DashboardPieChart = () => {
 export function PieChartPotential({data}) {
 
     const arr = [];
+    const { dt, dashboardDateFilter } = useDataStore();
+
     data.forEach((d) => {
-        arr.push({
-            name: d?.name + " REG",
-            v: d?.total_reguler
-        });
-        arr.push({
-            name: d?.name + " ADHOC",
-            v: d?.total_adhoc
-        });
+        if (dashboardDateFilter.price_type === 'adhoc') {
+            arr.push({
+                name: d?.name + " ADHOC",
+                v: d?.total_adhoc
+            });
+        } else if (dashboardDateFilter.price_type === 'reguler') {
+            arr.push({
+                name: d?.name + " REG",
+                v: d?.total_reguler
+            });
+        } else {
+            arr.push({
+                name: d?.name + " REG",
+                v: d?.total_reguler
+            });
+            arr.push({
+                name: d?.name + " ADHOC",
+                v: d?.total_adhoc
+            });
+        }
     });
 
     var CanvasJS = CanvasJSReact.CanvasJS;

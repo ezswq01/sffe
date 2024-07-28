@@ -65,6 +65,11 @@ export function BranchEdit() {
         }
     });
 
+    const { data: region } = useFetch({
+        method: "GET",
+        url: "/regions/list?",
+    });
+
     const handleChange = (e) => {
         setInputData({
             ...inputData,
@@ -85,7 +90,7 @@ export function BranchEdit() {
         };
     };
 
-    if (!branch || !data) return <Loader className="w-3 h-3 animate-spin" />;
+    if (!branch || !data || !region) return <Loader className="w-3 h-3 animate-spin" />;
 
     return (
         <div className="max-w-[768px] mx-auto w-full grid gap-4 md:gap-8">
@@ -110,6 +115,26 @@ export function BranchEdit() {
                                 placeholder="Enter name"
                                 value={inputData.name || ""}
                                 onChange={handleChange}
+                            />
+                        </div>
+                        <div className="grid gap-4 mx-1">
+                            <Label htmlFor="">Region</Label>
+                            <CustomSelect
+                                options={toSelect(region)}
+                                isClearable
+                                placeholder="Select region"
+                                menuPlacement="auto"
+                                value={
+                                    region ? toSelect(region)?.find((s) => {
+                                        return s.value == inputData.region_id
+                                    }) : null
+                                }
+                                onChange={(v) => {
+                                    setInputData({
+                                        ...inputData,
+                                        region_id: v?.value
+                                    });
+                                }}
                             />
                         </div>
                     </div>

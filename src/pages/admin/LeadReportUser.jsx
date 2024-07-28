@@ -46,7 +46,7 @@ export const LeadReportUser = () => {
                             "border border-muted-foreground/50"
                         )}
                     >
-                        Regular
+                        Reguler
                     </th>
                     <th
                         className={cx(

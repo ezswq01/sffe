@@ -10,6 +10,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Loader } from "lucide-react";
 import { useDataStore } from "@/store/data";
 import { useFetch } from "@/hooks/useFetch";
+import moment from "moment";
 
 export function Login() {
     const location = useLocation();
@@ -62,17 +63,7 @@ export function Login() {
     }, []);
 
     return (
-        <div className="w-full lg:grid lg:grid-cols-2 min-h-screen">
-            <div className="relative hidden h-full flex-col bg-muted p-10 text-white lg:flex dark:border-r">
-                <div className="absolute inset-0 bg-zinc-900" />
-                <div className="relative z-20 mt-auto">
-                    <blockquote className="space-y-2">
-                        <p className="text-lg">
-                            Cash Handling Company, <span className="italic font-bold uppercase">{setting?.app_name || ""}</span>.
-                        </p>
-                    </blockquote>
-                </div>
-            </div>
+        <div className="w-full lg:grid min-h-screen">
             <div className="flex items-center justify-center py-12">
                 <div className="mx-auto grid w-[350px] gap-6">
                     <div className="flex flex-col items-center gap-2 text-center">
@@ -81,7 +72,7 @@ export function Login() {
                             className="h-[35px] mb-3" 
                         />
                         <p className="text-balance text-muted-foreground">
-                            Enter your credentials below to login to your account
+                            Salesforce's Lead Management System
                         </p>
                     </div>
                     <div className="grid gap-4">
@@ -127,7 +118,7 @@ export function Login() {
                             {postLoading ? <Loader className="animate-spin w-3 h-3" /> : "Login"}
                         </Button>
                         <span className="text-muted-foreground text-sm text-center mt-5">
-                            Copyright 2023, <span className="uppercase">{setting?.app_name || ""}</span>.
+                            Copyright {moment().format("YYYY")}, <span className="uppercase">{setting?.app_name || ""}</span>.
                         </span>
                     </div>
                 </div>

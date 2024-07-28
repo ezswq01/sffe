@@ -57,7 +57,7 @@ export const LeadKanban = () => {
                             variant="default"
                             className="flex items-center gap-1 py-2 px-4"
                             onClick={() => {
-                                setView("kanban");
+                                navigate("/admin/lead/create");
                             }}
                         >
                             <Plus className="w-[12px] md:w-[14px] aspect-square" />

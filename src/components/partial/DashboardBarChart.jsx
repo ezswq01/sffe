@@ -44,7 +44,7 @@ export function DashboardBarChart({ data }) {
                                         x2="0"
                                         y2="2">
                                         <stop
-                                            offset="5%"
+                                            offset="20%"
                                             stopColor="#004D98"
                                             stopOpacity={0.8}
                                         />
@@ -72,14 +72,26 @@ export function DashboardBarChart({ data }) {
                                 />
                                 <Bar
                                     onClick={handleClick}
-                                    dataKey="product_qty"
+                                    dataKey={
+                                        dashboardDateFilter.price_type === "adhoc" 
+                                        ? "product_adhoc_qty"
+                                        : dashboardDateFilter.price_type === "reguler"
+                                        ? "product_reg_qty"
+                                        : "product_total_qty"
+                                    }
                                     radius={[4, 4, 0, 0]}
                                     fill="url(#barColor)"
                                 >
                                     <LabelList 
-                                        dataKey="product_qty" 
-                                        position="top" 
-                                        fill="#004D98"
+                                        dataKey={
+                                            dashboardDateFilter.price_type === "adhoc" 
+                                            ? "product_adhoc_qty"
+                                            : dashboardDateFilter.price_type === "reguler"
+                                            ? "product_reg_qty"
+                                            : "product_total_qty"
+                                        }
+                                        position="center" 
+                                        fill="#FFF"
                                         style={{
                                             fontSize: "0.75rem"
                                         }}
@@ -91,20 +103,26 @@ export function DashboardBarChart({ data }) {
                                         if (active && payload) {
                                             return (
                                                 <div className="rounded-lg border bg-background p-2 shadow-sm">
-                                                    <div className="grid">
-                                                        {payload.map((i, k) => (
-                                                            <div
-                                                                className="flex flex-col gap-1"
-                                                                key={k}>
-                                                                <span className="text-[0.70rem] uppercase text-muted-foreground">
-                                                                    {i?.payload?.name}
-                                                                </span>
-                                                                <span className="font-bold">
-                                                                    {i?.payload?.product_qty}
-                                                                </span>
-                                                            </div>
-                                                        ))}
-                                                    </div>
+                                                <div className="grid">
+                                                {payload.map((i, k) => (
+                                                <div
+                                                    className="flex flex-col gap-1"
+                                                    key={k}>
+                                                    <span className="text-[0.70rem] uppercase text-muted-foreground">
+                                                        {i?.payload?.name}
+                                                    </span>
+                                                    <span className="font-bold">
+                                                        {
+                                                            dashboardDateFilter.price_type === "adhoc"
+                                                            ? i?.payload?.product_adhoc_qty
+                                                            : dashboardDateFilter.price_type === "reguler"
+                                                            ? i?.payload?.product_reg_qty
+                                                            : i?.payload?.product_total_qty
+                                                        }
+                                                    </span>
+                                                </div>
+                                                ))}
+                                                </div>
                                                 </div>
                                             );
                                         }

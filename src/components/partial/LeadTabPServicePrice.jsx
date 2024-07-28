@@ -18,10 +18,12 @@ export const LeadTabServicePrice =({ lead }) => {
 
     const [data, setData] = useState({
         value_price: lead.value_price || "",
-        product_qty: lead.service?.product_qty || "",
         product_reg_val: lead.service?.product_reg_val || "",
         product_adhoc_val: lead.service?.product_adhoc_val || "",
-        margin: lead.service?.margin || ""
+        product_reg_qty: lead.service?.product_reg_qty || "",
+        product_adhoc_qty: lead.service?.product_adhoc_qty || "",
+        product_reg_margin: lead.service?.product_reg_margin || "",
+        product_adhoc_margin: lead.service?.product_adhoc_margin || "",
     });
 
     const {
@@ -43,10 +45,12 @@ export const LeadTabServicePrice =({ lead }) => {
                 lead_service_id: lead.lead_service_id,
                 value_price: data.value_price,
                 service: {
-                    product_qty: data.product_qty,
                     product_reg_val: data.product_reg_val,
                     product_adhoc_val: data.product_adhoc_val,
-                    margin: data.margin
+                    product_reg_qty: data.product_reg_qty,
+                    product_adhoc_qty: data.product_adhoc_qty,
+                    product_reg_margin: data.product_reg_margin,
+                    product_adhoc_margin: data.product_adhoc_margin
                 }
             }
         });
@@ -73,20 +77,33 @@ export const LeadTabServicePrice =({ lead }) => {
                     />
                 </div>
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md ">Qty</h4>
+                    <h4 className="text-md ">Reguler Qty</h4>
                     <Input 
-                        placeholder="Enter your quantity" 
-                        value={data.product_qty}
+                        placeholder="Enter your reguler quantity" 
+                        value={data.product_reg_qty}
                         onChange={(e) => {
                             setData({
                                 ...data,
-                                product_qty: e.target.value
+                                product_reg_qty: e.target.value
                             });
                         }}
                     />
                 </div>
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md ">Reguler</h4>
+                    <h4 className="text-md ">Adhoc Qty</h4>
+                    <Input
+                        placeholder="Enter your adhoc quantity"
+                        value={data.product_adhoc_qty}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                product_adhoc_qty: e.target.value
+                            });
+                        }}
+                    />
+                </div>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md ">Reguler Value</h4>
                     <Input 
                         placeholder="Enter your reguler value" 
                         value={data.product_reg_val}
@@ -99,7 +116,7 @@ export const LeadTabServicePrice =({ lead }) => {
                     />
                 </div>
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md ">Ad Hoc</h4>
+                    <h4 className="text-md ">Ad Hoc Value</h4>
                     <Input 
                         placeholder="Enter your adhoc value" 
                         value={data.product_adhoc_val}
@@ -112,14 +129,27 @@ export const LeadTabServicePrice =({ lead }) => {
                     />
                 </div>
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md ">Est. Margin</h4>
+                    <h4 className="text-md ">Est. Margin Reguler</h4>
                     <Input 
-                        placeholder="Enter your est. margin (%)" 
-                        value={data.margin}
+                        placeholder="Enter your est. margin reguler (%)" 
+                        value={data.product_reg_margin}
                         onChange={(e) => {
                             setData({
                                 ...data,
-                                margin: e.target.value
+                                product_reg_margin: e.target.value
+                            });
+                        }}
+                    />
+                </div>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md ">Est. Margin Adhoc</h4>
+                    <Input 
+                        placeholder="Enter your est. margin adhoc (%)" 
+                        value={data.product_adhoc_margin}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                product_adhoc_margin: e.target.value
                             });
                         }}
                     />

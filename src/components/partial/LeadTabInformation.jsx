@@ -9,6 +9,9 @@ import { CalendarIo } from "../ui/calendar-io";
 import { fetchApi, is } from "@/helpers/h";
 import moment from "moment";
 import { useDataStore } from "@/store/data";
+import { CustomSelect } from "../ui/custom-select";
+import { useFetch } from "@/hooks/useFetch";
+import { toSelect } from "@/lib/utils";
 
 export const LeadTabInformation = ({ lead }) => {
     
@@ -25,13 +28,25 @@ export const LeadTabInformation = ({ lead }) => {
         business_line: lead.information?.business_line || "",
         project_title: lead.information?.project_title || "",
         quotation_number: lead.information?.quotation_number || "",
-        deployment_date: lead.information?.deployment_date || ""
+        deployment_date: lead.information?.deployment_date || "",
+        product_id: lead.product_id || "",
+        segment_id: lead.segment_id || ""
     });
 
     const {
         triggerLead,
         setTriggerLead
     } = useDataStore();
+
+    const {data: segment, setData: setSegment} = useFetch({
+        method: "GET",
+        url: "/segments/list?",
+    });
+
+    const {data: product, setData: setProduct} = useFetch({
+        method: "GET",
+        url: "/products/search?",
+    });
 
     const handleSubmit = async () => {
         postLoadingSet();
@@ -42,7 +57,8 @@ export const LeadTabInformation = ({ lead }) => {
                 title: lead.title,
                 category_id: lead.category_id,
                 segment_id: lead.segment_id,
-                product_id: lead.product_id,
+                product_id: data.product_id,
+                segment_id: data.segment_id,
                 lead_status_id: lead.master_lead_status_id,
                 lead_information_id: lead.lead_information_id,
                 information: {
@@ -50,11 +66,7 @@ export const LeadTabInformation = ({ lead }) => {
                     business_line: data.business_line,
                     project_title: data.project_title,
                     quotation_number: data.quotation_number,
-                    deployment_date: data.deployment_date ? moment(
-                        data.deployment_date
-                    ).format(
-                        "YYYY-MM-DD HH:mm:ss"
-                    ) : null
+                    deployment_date: data.deployment_date ? moment(data.deployment_date).format("YYYY-MM-DD HH:mm:ss") : null
                 }
             }
         });
@@ -67,6 +79,46 @@ export const LeadTabInformation = ({ lead }) => {
     return (
         <div className="p-6 border mt-6 rounded-lg">
             <div className="grid md:grid-cols-2 grid-cols-1 gap-6">
+                <div className="grid gap-4 mx-1">
+                    <h4 className="text-md">Product</h4>
+                    <CustomSelect
+                        options={toSelect(product)}
+                        isClearable
+                        placeholder="Select product"
+                        menuPlacement="auto"
+                        value={
+                            product ? toSelect(product)?.find((s) => {
+                                return s.value == data.product_id
+                            }) : null
+                        }
+                        onChange={(v) => {
+                            setData({
+                                ...data,
+                                product_id: v?.value
+                            });
+                        }}
+                    />
+                </div>
+                <div className="grid gap-4 mx-1">
+                    <h4 className="text-md">Segment</h4>
+                    <CustomSelect
+                        options={toSelect(segment)}
+                        isClearable
+                        placeholder="Select segment"
+                        menuPlacement="auto"
+                        value={
+                            segment ? toSelect(segment)?.find((s) => {
+                                return s.value == data.segment_id
+                            }) : null
+                        }
+                        onChange={(v) => {
+                            setData({
+                                ...data,
+                                segment_id: v?.value
+                            });
+                        }}
+                    />
+                </div>
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Sub Client Name</h4>
                     <Input 

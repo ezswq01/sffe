@@ -150,6 +150,17 @@ export const nFormatter = (num, digits) => {
     return item ? (num / item.value).toFixed(digits).replace(regexp, "").concat(item.symbol) : "0";
 };
 
+export const priceType = [
+    {
+        value: "adhoc",
+        label: "Adhoc"
+    },
+    {
+        value: "reguler",
+        label: "Reguler"
+    }
+];
+
 export const roleOption = () => {
     return [
         {

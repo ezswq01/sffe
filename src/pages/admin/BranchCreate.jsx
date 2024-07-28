@@ -10,6 +10,8 @@ import { useLoading } from "@/store/global";
 import { useNavigate } from "react-router-dom";
 import { fetchApi } from "@/helpers/h";
 import { useFetch } from "@/hooks/useFetch";
+import { toSelect } from "@/lib/utils";
+import { CustomSelect } from "@/components/ui/custom-select";
 
 export function BranchCreate(item) {
 
@@ -26,6 +28,11 @@ export function BranchCreate(item) {
     const { data: branch } = useFetch({
         method: "GET",
         url: "/branches/list?",
+    });
+
+    const { data: region } = useFetch({
+        method: "GET",
+        url: "/regions/list?",
     });
 
     const {
@@ -54,7 +61,7 @@ export function BranchCreate(item) {
         };
     };
 
-    if (!branch) return <Loader className="w-3 h-3 animate-spin" />;
+    if (!branch || !region) return <Loader className="w-3 h-3 animate-spin" />;
 
     return (
         <div className="max-w-[768px] mx-auto w-full grid gap-4 md:gap-8">
@@ -79,6 +86,26 @@ export function BranchCreate(item) {
                                 placeholder="Enter name"
                                 value={inputData.name || ""}
                                 onChange={handleChange}
+                            />
+                        </div>
+                        <div className="grid gap-4 mx-1">
+                            <Label htmlFor="">Region</Label>
+                            <CustomSelect
+                                options={toSelect(region)}
+                                isClearable
+                                placeholder="Select region"
+                                menuPlacement="auto"
+                                value={
+                                    region ? toSelect(region)?.find((s) => {
+                                        return s.value == inputData.region_id
+                                    }) : null
+                                }
+                                onChange={(v) => {
+                                    setInputData({
+                                        ...inputData,
+                                        region_id: v?.value
+                                    });
+                                }}
                             />
                         </div>
                     </div>

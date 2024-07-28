@@ -7,15 +7,9 @@ import { Loader } from "lucide-react";
 import { Fragment } from "react";
 
 export const DashboardQuantityScoreCard = () => {
-    const { 
-        dt,
-        dashboardDateFilter 
-    } = useDataStore();
+    const { dt, dashboardDateFilter } = useDataStore();
 
-    const {
-        data, 
-        setData
-    } = useFetch({
+    const { data, setData } = useFetch({
         url: "/dashboards/products/value?" + new URLSearchParams(
             paramDateFormatter(
                 dashboardDateFilter?.from,
@@ -48,9 +42,8 @@ export const DashboardQuantityScoreCard = () => {
     );
 };
 
-export function ScoreCardProduct({
-    data
-}) {
+export function ScoreCardProduct({ data }) {
+    const { dt, dashboardDateFilter } = useDataStore();
     return (
         <Fragment>
             {data.map((item, index) => (
@@ -58,7 +51,13 @@ export function ScoreCardProduct({
                     <CardHeader className="pb-2">
                         <CardDescription>{item.name}</CardDescription>
                         <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
-                            {nFormatter(item.total, 1)}
+                            {nFormatter(
+                                dashboardDateFilter.price_type === 'adhoc' ? 
+                                item.total_adhoc :
+                                dashboardDateFilter.price_type === 'reguler' ?
+                                item.total_reguler :
+                                item.total, 1
+                            )}
                         </CardTitle>
                     </CardHeader>
                     <CardContent></CardContent>
