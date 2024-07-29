@@ -98,7 +98,6 @@ export function PieChartPotential({data}) {
                         type: "doughnut",
                         toolTipContent: "<b>{label}</b>: {y} (#percent%)",
                         indexLabel: "{label} - #percent%",
-                        click: (e) => handleClick(e),
                         dataPoints: arr.map((d, i) => {
                             return {
                                 y: d.v,
