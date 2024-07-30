@@ -47,7 +47,7 @@ export const fetchApi = async ({
                         strokeWidth="2"
                         className="text-green-500 mt-[1px]"
                     />
-                    <div className="min-w-[250px] max-w-[500px]">{res.data.messages}</div>
+                    <div className="min-w-[250px] max-w-[500px] line-clamp-3">{res.data.messages}</div>
                 </div>
             );
         });
@@ -69,14 +69,15 @@ export const fetchApi = async ({
                                 strokeWidth="2"
                                 className="text-red-500 mt-[1px]"
                             />
-                            <div className="min-w-[250px] max-w-[500px]">
+                            <div className="min-w-[250px] max-w-[500px]  line-clamp-3">
                                 {error.response.data.messages.at(0) || "Server Error"}
                             </div>
                         </div>
                     );
                 },
                 {
-                    duration: 5000
+                    duration: 5000,
+                    position: "top-right",
                 }
             );
             return;
@@ -95,12 +96,13 @@ export const fetchApi = async ({
                                         strokeWidth="2"
                                         className="text-red-500 mt-[1px]"
                                     />
-                                    <div className="min-w-[250px] max-w-[500px]">{m[0]}</div>
+                                    <div className="min-w-[250px] max-w-[500px] line-clamp-3">{m[0]}</div>
                                 </div>
                             );
                         },
                         {
-                            duration: 5000
+                            duration: 5000,
+                            position: "top-right"
                         }
                     );
                 });
@@ -118,14 +120,15 @@ export const fetchApi = async ({
                             strokeWidth="2"
                             className="text-red-500 mt-[1px]"
                         />
-                        <div className="min-w-[250px] max-w-[500px]">
+                        <div className="min-w-[250px] max-w-[500px] line-clamp-3">
                             {error.response?.data.message || "Server Error"}
                         </div>
                     </div>
                 );
             },
             {
-                duration: 5000
+                duration: 5000,
+                position: "top-right"
             }
         );
     }

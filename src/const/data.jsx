@@ -11,7 +11,7 @@ export const menu = [
         isShow: true
     },
     {
-        title: "Lead's List",
+        title: "Leads",
         link: "/admin/lead",
         icon: <Coins className="h-4 w-4" />,
         isShow: true

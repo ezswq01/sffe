@@ -34,13 +34,11 @@ export function LeadCreate(item) {
         product_id: null,
         segment_id: null,
         assigned_user: null,
-        is_published: false,
+        is_published: true,
         lead_status_id: 1
     });
 
     const {
-        user,
-        setUser,
         setLead,
         setTriggerLead,
         triggerLead,
@@ -57,17 +55,6 @@ export function LeadCreate(item) {
         postLoadingSet,
         postLoadingUnset
     } = useLoading();
-
-    useFetch({
-        method: "GET",
-        url: "/users/list?",
-        condition: !user,
-        f: (d) => {
-            if (!user) {
-                setUser(d);
-            }
-        }
-    });
 
     useFetch({
         method: "GET",
@@ -102,6 +89,11 @@ export function LeadCreate(item) {
         }
     });
 
+    const { data: user } = useFetch({
+        method: "GET",
+        url: "/users/list?",
+    });
+
     const handleChange = (e) => {
         setInputData({
             ...inputData,
@@ -116,7 +108,8 @@ export function LeadCreate(item) {
             method: "POST",
             data: {
                 ...inputData,
-                lead_status_id: 1
+                lead_status_id: 1,
+                user_ids: inputData.user_ids?.map((d) => d.value) || []
             }
         })
         postLoadingUnset();
@@ -274,25 +267,22 @@ export function LeadCreate(item) {
                                 }}
                             />
                         </div>
-                        <div className="flex items-center gap-2 mx-1 md:col-span-2 col-span-1">
-                            <Checkbox
-                                id="is_published"
-                                checked={inputData.is_published}
-                                onCheckedChange={(v) => {
+                        <div className="grid gap-4 mx-1">
+                            <Label htmlFor="">Assign Users</Label>
+                            <CustomSelect
+                                options={toSelect(user)}
+                                value={inputData?.user_ids || []}
+                                isClearable
+                                isMulti
+                                placeholder="Select users"
+                                menuPlacement="bottom"
+                                onChange={(v) => {
                                     setInputData({
                                         ...inputData,
-                                        is_published: v
+                                        user_ids: v
                                     });
                                 }}
                             />
-                            <Label 
-                                htmlFor="is_published"
-                                className={cx(
-                                    "text-sm",
-                                )}
-                            >
-                                Is Published
-                            </Label>
                         </div>
                     </div>
                 </CardContent>
