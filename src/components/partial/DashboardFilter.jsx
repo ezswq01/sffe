@@ -23,9 +23,21 @@ export const DashboardFilter = () => {
         dep: []
     });
 
+    const { data: branch } = useFetch({
+        method: "GET",
+        url: "/branches/list?",
+        dep: []
+    });
+
+    const { data: region } = useFetch({
+        method: "GET",
+        url: "/regions/list?",
+        dep: []
+    });
+
     return (
         <div className="xl:col-span-12">
-            <div className={cn("flex lg:flex-row flex-col gap-2")}>
+            <div className={cn("flex lg:flex-row flex-col flex-wrap gap-2")}>
                 <Popover>
                     <PopoverTrigger asChild>
                         <Button
@@ -89,6 +101,36 @@ export const DashboardFilter = () => {
                         setDashboardDateFilter({
                             ...dashboardDateFilter,
                             user_ids: v
+                        });
+                    }}
+                />
+                <CustomSelect
+                    options={toSelect(branch)}
+                    isClearable
+                    placeholder="Select branch"
+                    isMulti
+                    className="w-[280px]"
+                    menuPlacement="auto"
+                    value={branch && dashboardDateFilter.branch_ids ? dashboardDateFilter.branch_ids : []}
+                    onChange={(v) => {
+                        setDashboardDateFilter({
+                            ...dashboardDateFilter,
+                            branch_ids: v
+                        });
+                    }}
+                />
+                <CustomSelect
+                    options={toSelect(region)}
+                    isClearable
+                    placeholder="Select region"
+                    isMulti
+                    className="w-[280px]"
+                    menuPlacement="auto"
+                    value={region && dashboardDateFilter.region_ids ? dashboardDateFilter.region_ids : []}
+                    onChange={(v) => {
+                        setDashboardDateFilter({
+                            ...dashboardDateFilter,
+                            region_ids: v
                         });
                     }}
                 />

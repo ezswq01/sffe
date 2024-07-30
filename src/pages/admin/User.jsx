@@ -24,6 +24,14 @@ const columns = [
         header: "Name"
     },
     {
+        accessor: "branch.name",
+        header: "Branch"
+    },
+    {
+        accessor: "branch.region.id",
+        header: "Region"
+    },
+    {
         accessor: "role",
         header: "Role"
     },
