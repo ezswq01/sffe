@@ -30,8 +30,8 @@ export function Login() {
         data, 
         setData
     ] = useState({
-        email: "admin@admin.com",
-        password: "password"
+        email: "",
+        password: ""
     });
 
     const {
@@ -85,7 +85,7 @@ export function Login() {
                                 id="email"
                                 name="email"
                                 type="email"
-                                placeholder="admin@dirait.com"
+                                placeholder="Enter your email"
                                 required
                             />
                         </div>
