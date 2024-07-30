@@ -70,6 +70,8 @@ export const LeadByStatus = ({ status_id }) => {
         url: "/leads/all?" + new URLSearchParams({
             master_lead_status_id: status_id,
             user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
+            branch_ids: dashboardDateFilter?.branch_ids?.map((i) => i.value).join(",") || "",
+            region_ids: dashboardDateFilter?.region_ids?.map((i) => i.value).join(",") || "",
         }),
         method: "GET",
         dep: [status_id]

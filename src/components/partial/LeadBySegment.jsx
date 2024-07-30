@@ -66,11 +66,12 @@ const columns = [
 ]
 export const LeadBySegment = ({ segment_id }) => {
     const { dashboardDateFilter } = useDataStore();
-
     const { data } = useFetch({
         url: "/leads/all?" + new URLSearchParams({
             segment_id,
             user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
+            branch_ids: dashboardDateFilter?.branch_ids?.map((i) => i.value).join(",") || "",
+            region_ids: dashboardDateFilter?.region_ids?.map((i) => i.value).join(",") || "",
         }),
         method: "GET",
         dep: [segment_id]

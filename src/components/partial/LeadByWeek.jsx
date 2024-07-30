@@ -72,6 +72,8 @@ export const LeadByWeek = ({ start, end }) => {
             start: start,
             end: end,
             user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
+            branch_ids: dashboardDateFilter?.branch_ids?.map((i) => i.value).join(",") || "",
+            region_ids: dashboardDateFilter?.region_ids?.map((i) => i.value).join(",") || "",
         }),
         method: "GET",
         dep: [start, end]
