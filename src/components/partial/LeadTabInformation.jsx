@@ -54,20 +54,19 @@ export const LeadTabInformation = ({ lead }) => {
             url: "/leads/" + params.id,
             method: "PUT",
             data: {
-                title: lead.title,
-                category_id: lead.category_id,
-                segment_id: lead.segment_id,
-                product_id: data.product_id,
-                segment_id: data.segment_id,
-                lead_status_id: lead.master_lead_status_id,
-                lead_information_id: lead.lead_information_id,
-                information: {
-                    sub_client_name: data.sub_client_name,
-                    business_line: data.business_line,
-                    project_title: data.project_title,
-                    quotation_number: data.quotation_number,
-                    deployment_date: data.deployment_date ? moment(data.deployment_date).format("YYYY-MM-DD HH:mm:ss") : null
-                }
+            title: lead.title,
+            category_id: lead.category_id,
+            segment_id: lead.segment_id,
+            product_id: data.product_id,
+            lead_status_id: lead.master_lead_status_id,
+            lead_information_id: lead.lead_information_id,
+            information: {
+            sub_client_name: data.sub_client_name,
+            business_line: data.business_line,
+            project_title: data.project_title,
+            quotation_number: data.quotation_number,
+            deployment_date: data.deployment_date ? moment(data.deployment_date).format("YYYY-MM-DD HH:mm:ss") : null
+            }
             }
         });
         postLoadingUnset();

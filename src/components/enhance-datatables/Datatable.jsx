@@ -106,6 +106,8 @@ export function DatatableInit({
         <div>
                 <Fragment>
                     <DatatableHeader 
+                        sourceData={tableData}
+                        columns={columns}
                         dataDisplayLength={dataDisplayLength}
                         setDataDisplayLength={setDataDisplayLength}
                         dataDisplayPage={dataDisplayPage}

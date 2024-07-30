@@ -2,6 +2,7 @@ import Cookies from "js-cookie";
 
 import { Search } from "lucide-react";
 import { CustomSelect } from "../ui/custom-select";
+import { DownloadButtonExcel } from "../ui/download-button-excel";
 
 const options = [
     { value: 5, label: "5" },
@@ -15,8 +16,21 @@ export default function DatatableHeader({
     dataDisplayLength,
     setDataDisplayPage,
     setDataDisplaySearch,
-    dataDisplaySearch
+    dataDisplaySearch,
+    sourceData,
+    columns
 }) {
+    const colExport = columns;
+    const arrExport = [];
+    sourceData.map((i) => {
+        const obj = {};
+        Object.values(colExport).map((v) => {
+            const accessor = v.accessor;
+            const header = v.header;
+            obj[accessor] = i[accessor];
+        })
+        arrExport.push(obj);
+    })
     return (
         <div className="flex flex-col md:flex-row gap-2 items-start md:items-center mb-3">
             <div className="flex flex-col md:flex-row gap-3 font-medium text-neutral-60 text-sm md:items-center w-full">
@@ -34,7 +48,10 @@ export default function DatatableHeader({
                         }}
                     />
                 </div>
-                <div className="input-with-search w-fit md:ms-auto flex items-center gap-1">
+                <div className="md:ms-auto">
+                    <DownloadButtonExcel data={arrExport} columns={colExport} filename="data" />
+                </div>
+                <div className="w-fit flex items-center gap-1 border px-3 py-1">
                     <input
                         onChange={(e) => {
                             setDataDisplayPage(1);
