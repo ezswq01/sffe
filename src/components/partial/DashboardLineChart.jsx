@@ -54,7 +54,11 @@ export function DashboardLineChart({ data }) {
                         <ResponsiveContainer width="100%" height={350}>
                             <LineChart data={dashboardValueMonth}>
                                 <CartesianGrid strokeDasharray="3 3" />
-                                <XAxis dataKey="name" />
+                                <XAxis dataKey="week" tickFormatter={
+                                    (value) => {
+                                        return "Week" + value;
+                                    }
+                                } />
                                 <YAxis 
                                     style={{
                                         fontSize: "0.75rem"
@@ -94,19 +98,6 @@ export function DashboardLineChart({ data }) {
                                             </div>
                                             );
                                     }}
-                                />
-                                <Legend
-                                    formatter={
-                                        () => {
-                                            return [
-                                                dashboardDateFilter.price_type === "adhoc" 
-                                                ? "TOTAL ADHOC" 
-                                                : dashboardDateFilter.price_type === "reguler" 
-                                                ? "TOTAL REGULAR" 
-                                                : "TOTAL VALUE"
-                                            ];
-                                        }
-                                    }
                                 />
                                 <Line
                                     isAnimationActive={false}

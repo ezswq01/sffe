@@ -64,19 +64,6 @@ export const LeadTabServicePrice =({ lead }) => {
         <div className="p-6 border mt-6 rounded-lg">
             <div className="grid md:grid-cols-2 grid-cols-1 gap-6">
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md ">Potential Value Price</h4>
-                    <Input 
-                        placeholder="Enter your value price" 
-                        value={data.value_price}
-                        onChange={(e) => {
-                            setData({
-                                ...data,
-                                value_price: e.target.value
-                            });
-                        }}
-                    />
-                </div>
-                <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Reguler Qty</h4>
                     <Input 
                         placeholder="Enter your reguler quantity" 
@@ -150,6 +137,20 @@ export const LeadTabServicePrice =({ lead }) => {
                             setData({
                                 ...data,
                                 product_adhoc_margin: e.target.value
+                            });
+                        }}
+                    />
+                </div>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md ">Potential Value Price</h4>
+                    <Input 
+                        disabled
+                        placeholder="Enter your value price" 
+                        value={data.value_price}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                value_price: parseInt(data.product_adhoc_val) + parseInt(data.product_reg_val)
                             });
                         }}
                     />
