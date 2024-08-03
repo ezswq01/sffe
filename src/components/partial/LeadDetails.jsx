@@ -7,7 +7,7 @@ export function LeadDetails({ lead }) {
             <h4 className="text-md font-bold">Details</h4>
             <div className="px-3 py-2 rounded-md bg-muted flex justify-between items-center gap-3">
                 <div className="flex items-center">
-                    <div className="font-medium text-sm">Value</div>
+                    <div className="font-medium text-sm">Sales Budget</div>
                 </div>
                 <div className="font-bold text-sm">{rupiah(lead.value_price || 0)}</div>
             </div>

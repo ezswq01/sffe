@@ -142,17 +142,24 @@ export const LeadTabServicePrice =({ lead }) => {
                     />
                 </div>
                 <div className="flex flex-col gap-5">
-                    <h4 className="text-md ">Potential Value Price</h4>
+                    <h4 className="text-md ">Sales Budget</h4>
                     <Input 
-                        disabled
                         placeholder="Enter your value price" 
                         value={data.value_price}
                         onChange={(e) => {
                             setData({
                                 ...data,
-                                value_price: parseInt(data.product_adhoc_val) + parseInt(data.product_reg_val)
+                                value_price: e.target.value
                             });
                         }}
+                    />
+                </div>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md ">Potential Value Price</h4>
+                    <Input 
+                        disabled
+                        placeholder="Enter your value price" 
+                        value={parseInt(data.product_adhoc_val) + parseInt(data.product_reg_val)}
                     />
                 </div>
             </div>
