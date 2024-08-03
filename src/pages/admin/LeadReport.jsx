@@ -1,13 +1,9 @@
 import { LeadReportFilter } from "@/components/partial/LeadReportFilter";
-import { LeadReportTableBody } from "@/components/partial/LeadReportTableBody";
-import { LeadReportTableHead } from "@/components/partial/LeadReportTableHead";
 import { BreadcrumbIo } from "@/components/ui/breadcrumb-io";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { paramsFilterFormatter } from "@/helpers/h";
 import { useFetch } from "@/hooks/useFetch";
 import { useBreadcrumb } from "@/store/breadcrumb";
 import { useDataStore } from "@/store/data";
-import { Loader } from "lucide-react";
 import { Fragment } from "react";
 import { LeadReportAll } from "./LeadReportAll";
 import { LeadReportUser } from "./LeadReportUser";

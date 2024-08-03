@@ -19,9 +19,12 @@ export const LeadReportUser = () => {
     const {
         data: leadReport,
     } = useFetch({
-        url: "/dashboards/leads/reporting/users?" + new URLSearchParams(
-            paramsFilterFormatter(reportingDataFilter)
-        ),
+        url: "/dashboards/leads/reporting/users?" + new URLSearchParams({
+            ...paramsFilterFormatter(reportingDataFilter),
+            user_ids: reportingDataFilter?.user_ids?.map((i) => i.value).join(",") || "",
+            branch_ids: reportingDataFilter?.branch_ids?.map((i) => i.value).join(",") || "",
+            region_ids: reportingDataFilter?.region_ids?.map((i) => i.value).join(",") || "",
+        }),
         method: "GET",
         dep: [rt],
     });

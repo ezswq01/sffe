@@ -4,40 +4,40 @@ import { cn, toSelect } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Fragment, useState } from "react";
-import { useUser } from "@/store/user";
-import { useContentType } from "@/store/content-type";
+import { Fragment } from "react";
 import { useFetch } from "@/hooks/useFetch";
 import { Loader } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { useProduct } from "@/store/product";
 import { CustomSelect } from "../ui/custom-select";
-import { useSegment } from "@/store/segment";
-import { addDays } from "date-fns";
 import { useDataStore } from "@/store/data";
-import { defaultDate, reportingOption } from "@/helpers/h";
-import {
-    Select,
-    SelectContent,
-    SelectGroup,
-    SelectItem,
-    SelectTrigger,
-    SelectValue
-} from "@/components/ui/select";
+import { reportingOption } from "@/helpers/h";
 
 export const LeadReportFilter = ({date, setDate}) => {
 
     const {
-        user,
-        setUser,
         segment,
-        setSegment,
         product,
-        setProduct,
         reportingTriggers,
         reportingDataFilter: dataFilter,
         setReportingDataFilter: setDataFilter
     } = useDataStore();
+
+    const { data: user } = useFetch({
+        method: "GET",
+        url: "/users/list?",
+        dep: []
+    });
+
+    const { data: branch } = useFetch({
+        method: "GET",
+        url: "/branches/list?",
+        dep: []
+    });
+
+    const { data: region } = useFetch({
+        method: "GET",
+        url: "/regions/list?",
+        dep: []
+    });
 
     if (!user || !product || !segment) return <Loader className="w-3 h-3 animate-spin" />;
 
@@ -49,7 +49,7 @@ export const LeadReportFilter = ({date, setDate}) => {
     };
 
     return (
-        <div className={cn("flex lg:flex-row flex-col gap-2")}>
+        <div className={cn("flex lg:flex-row flex-col flex-wrap gap-2")}>
             <Popover>
                 <PopoverTrigger asChild>
                     <Button
@@ -108,44 +108,51 @@ export const LeadReportFilter = ({date, setDate}) => {
                     });
                 }}
             />
-            {/* <CustomSelect
-                className="whitespace-nowrap min-w-[200px] lg:max-w-[300px]"
-                options={toSelect(product)}
-                value={dataFilter.product_id}
+            <CustomSelect
+                options={toSelect(user)}
                 isClearable
-                placeholder="Select product"
+                placeholder="Select user"
+                isMulti
+                className="w-[280px]"
                 menuPlacement="auto"
-                onChange={(value) => {
+                value={user && dataFilter.user_ids ? dataFilter.user_ids : []}
+                onChange={(v) => {
                     setDataFilter({
                         ...dataFilter,
-                        product_id: value
+                        user_ids: v
                     });
                 }}
             />
             <CustomSelect
-                className="whitespace-nowrap min-w-[200px] lg:max-w-[300px]"
-                options={toSelect(segment)}
-                value={dataFilter.segment_id}
+                options={toSelect(branch)}
                 isClearable
-                placeholder="Select segment"
+                placeholder="Select branch"
+                isMulti
+                className="w-[280px]"
                 menuPlacement="auto"
-                onChange={(value) => {
+                value={branch && dataFilter.branch_ids ? dataFilter.branch_ids : []}
+                onChange={(v) => {
                     setDataFilter({
                         ...dataFilter,
-                        segment_id: value
+                        branch_ids: v
                     });
                 }}
             />
-            <div>
-                <Input
-                    id="company_name"
-                    name="company_name"
-                    type="text"
-                    placeholder="Enter company name"
-                    value={dataFilter.company_name || ""}
-                    onChange={handleChange}
-                />
-            </div> */}
+            <CustomSelect
+                options={toSelect(region)}
+                isClearable
+                placeholder="Select region"
+                isMulti
+                className="w-[280px]"
+                menuPlacement="auto"
+                value={region && dataFilter.region_ids ? dataFilter.region_ids : []}
+                onChange={(v) => {
+                    setDataFilter({
+                        ...dataFilter,
+                        region_ids: v
+                    });
+                }}
+            />
             <Button
                 size="default"
                 variant="default"
