@@ -197,7 +197,7 @@ export function LeadCreate(item) {
                             <Label
                                 htmlFor="value_price"
                             >
-                                Potential Value
+                                Sales Budget
                             </Label>
                             <Input
                                 id="value_price"

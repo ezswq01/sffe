@@ -124,15 +124,15 @@ export const LeadReportUser = () => {
                         <tr>
                             <td
                                 className={cx(
-                                    "px-3 py-1 font-normal text-end bg-primary text-white",
+                                    "px-3 py-1 font-normal text-end",
                                     "border border-muted-foreground/50",
                                 )}
                             >
-                                TOTAL
+                                <span className="font-bold">Total</span>
                             </td>
                             <td
                                 className={cx(
-                                    "px-3 py-1 font-normal text-end bg-primary text-white",
+                                    "px-3 py-1 font-normal text-end",
                                     "border border-muted-foreground/50"
                                 )}
                             >
@@ -140,7 +140,7 @@ export const LeadReportUser = () => {
                             </td>
                             <td
                                 className={cx(
-                                    "px-3 py-1 font-normal text-end bg-primary text-white",
+                                    "px-3 py-1 font-normal text-end",
                                     "border border-muted-foreground/50"
                                 )}
                             >
@@ -148,7 +148,7 @@ export const LeadReportUser = () => {
                             </td>
                             <td
                                 className={cx(
-                                    "px-3 py-1 font-normal text-end bg-primary text-white",
+                                    "px-3 py-1 font-normal text-end",
                                     "border border-muted-foreground/50"
                                 )}
                             >

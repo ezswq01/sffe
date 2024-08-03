@@ -70,12 +70,12 @@ export const LeadReportTableBody = ({products, data}) => {
                     </tr>
                 );
             })}
-            <tr className="bg-primary text-white">
+            <tr>
                 <td 
                     colSpan={2 + products.length * 3}
                     className="text-end border border-muted-foreground/50 px-3 py-1"
                 >
-                    TOTAL
+                    <span className="font-bold">Total</span>
                 </td>
                 <td className="text-end border border-muted-foreground/50 px-3 py-1">
                     {rupiah(

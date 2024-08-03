@@ -7,6 +7,7 @@ import { useDataStore } from "@/store/data";
 import { Fragment } from "react";
 import { LeadReportAll } from "./LeadReportAll";
 import { LeadReportUser } from "./LeadReportUser";
+import { LeadReportUserAll } from "./LeadReportUserAll";
 
 export const LeadReport = () => {
     const breadcrumb = useBreadcrumb((state) => state.leadReport);
@@ -72,12 +73,12 @@ export const LeadReport = () => {
                 <CardContent className="overflow-x-auto">
                     {reportingDataFilter?.display_type == "all_leads" ? (
                         <LeadReportAll />
-                    ) : reportingDataFilter?.display_type == "users" ? (
+                    ) : reportingDataFilter?.display_type == "branch" ? (
                         <LeadReportUser />
+                    ) : reportingDataFilter?.display_type == "users" ? (
+                        <LeadReportUserAll />
                     ) : (
-                        <span>
-                            Please select display type
-                        </span>
+                        <span>Please select display type</span>
                     )}
                 </CardContent>
             </Card>
