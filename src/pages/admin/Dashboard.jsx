@@ -1,4 +1,3 @@
-import { DashboardAreaChart } from "@/components/partial/DashboardAreaChart";
 import { DashboardBarChart } from "@/components/partial/DashboardBarChart";
 import { DashboardFilter } from "@/components/partial/DashboardFilter";
 import { DashboardFunnelChart } from "@/components/partial/DashboardFunnelChart";
@@ -8,9 +7,7 @@ import { DashboardPieChart } from "@/components/partial/DashboardPieChart";
 import { DashboardPieChartVersionTwo } from "@/components/partial/DashboardPieChartVersionTwo";
 import { DashboardPotentialValue } from "@/components/partial/DashboardPotentialValue";
 import { DashboardValueScoreCard } from "@/components/partial/DashboardValueScoreCard";
-import { DashboardSecureLogistic } from "@/components/partial/DashboardSecureLogistic";
-import { addDays } from "date-fns";
-import { useState } from "react";
+import { DashboardSegmentRatio } from "@/components/partial/DashboardSegmentRatio";
 
 export function Dashboard() {
     return (
@@ -19,11 +16,12 @@ export function Dashboard() {
             <DashboardValueScoreCard />
             <DashboardLineChart />
             <DashboardBarChart />
-            <DashboardFunnelChart />
-            <DashboardPieChart />
-            <DashboardPieChartVersionTwo />
-            <DashboardPotentialValue />
             <DashboardLead />
+            <DashboardFunnelChart />
+            <DashboardSegmentRatio />
+            <DashboardPieChartVersionTwo />
+            <DashboardPieChart />
+            <DashboardPotentialValue />
         </div>
     );
 }

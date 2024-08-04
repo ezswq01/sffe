@@ -20,13 +20,14 @@ export const DashboardPotentialValue = () => {
             user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
             branch_ids: dashboardDateFilter?.branch_ids?.map((i) => i.value).join(",") || "",
             region_ids: dashboardDateFilter?.region_ids?.map((i) => i.value).join(",") || "",
+            lead_master_status_ids: "1,2,3"
         }),
         method: "GET",
         dep: [dt]
     });
 
     return (
-        <Card className="xl:col-span-12">
+        <Card className="xl:col-span-6">
             <CardHeader className="pb-5">
                 <CardTitle>Potential Value</CardTitle>
             </CardHeader>
@@ -35,7 +36,7 @@ export const DashboardPotentialValue = () => {
                     !data ? (
                         <Loader className="w-3 h-3 animate-spin" />
                     ) : (
-                        <div className="grid md:grid-cols-4 gap-4">
+                        <div className="grid md:grid-cols-3 gap-4">
                             <ScoreCardProduct data={data} />
                         </div>
                     )

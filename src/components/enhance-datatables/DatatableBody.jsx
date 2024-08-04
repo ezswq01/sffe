@@ -47,14 +47,14 @@ export default function DatatableBody({
  }) {
     return (
         <table className={`border-collapse border border-neutral-20 w-full ${noTruncate 
-                    ? "table-auto" 
+                    ? "table-auto whitespace-nowrap" 
                     : "table-auto md:table-fixed"}
         `}>
             <thead>
                 <tr className="bg-neutral-20">
                     {columns.map((column, index) => (
                         <th 
-                            className="text-left p-3 font-medium text-neutral-60 border-b border-neutral-20"
+                            className="text-left px-5 py-3 font-medium text-neutral-60 border-b border-neutral-20"
                             key={index} 
                             onClick={() => {
                                 handleSort({
@@ -81,15 +81,15 @@ export default function DatatableBody({
             </thead>
             <tbody>
                 {dataDisplay.map((row, rowIndex) => (
-                    <tr 
-                        key={rowIndex}
-                    >
+                    <tr key={rowIndex}>
                         {columns.map((column, columnIndex) => (
                             <td 
-                                key={columnIndex} title={column.cell(row)}
-                                className="border-b border-neutral-20 p-3"
+                                key={columnIndex} title={row[column.accessor]}
+                                className="border-b border-neutral-20 px-5 py-3"
                             >
-                                <div>{column.cell(row)}</div>
+                                <div>
+                                    {column.cell ? column.cell(row) : row[column.accessor]}
+                                </div>
                             </td>
                         ))}
                     </tr>

@@ -27,6 +27,7 @@ export function DashboardPieChartVersionTwo() {
             user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
             branch_ids: dashboardDateFilter?.branch_ids?.map((i) => i.value).join(",") || "",
             region_ids: dashboardDateFilter?.region_ids?.map((i) => i.value).join(",") || "",
+            lead_master_status_ids: "5"
         }),
         method: "GET",
         dep: [dt]
@@ -38,7 +39,7 @@ export function DashboardPieChartVersionTwo() {
         open({
             title: "Lead By Segment",
             description: "For segment: " + e.name,
-            html: <LeadBySegment segment_id={e.id} />,
+            html: <LeadBySegment segment_id={e.id} lead_master_status_ids={"5"} />,
             state: true,
             width: "1400"
         });
@@ -65,9 +66,9 @@ export function DashboardPieChartVersionTwo() {
     });
 
     return (
-        <Card className="xl:col-span-12">
+        <Card className="xl:col-span-6">
             <CardHeader className="pb-5">
-                <CardTitle>Segments</CardTitle>
+                <CardTitle>Account Segment</CardTitle>
             </CardHeader>
             <CardContent>
                 {

@@ -50,9 +50,6 @@ export const LeadReportTableBody = ({products, data}) => {
                             )}
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50">
-                            {rupiah(d.value_price)}
-                        </td>
-                        <td className="px-3 py-1 font-normal border border-muted-foreground/50">
                             {moment(d.lead_information?.deployment_date).format("YYYY-MM-DD")}
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50">

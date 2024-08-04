@@ -22,6 +22,7 @@ export function DashboardBarChart({ data }) {
                 dashboardDateFilter?.from,
                 dashboardDateFilter?.to
             ),
+            lead_master_status_ids: "5"
         }),
         method: "GET",
         dep: [dt]

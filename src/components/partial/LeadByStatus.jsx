@@ -8,60 +8,52 @@ import { useDataStore } from "@/store/data";
 
 const columns = [
     {
-        header: "Title",
+        header: "Region",
+        accessor: "region_name",
+    },
+    {
+        header: "Branch",
+        accessor: "branch_name",
+    },
+    {
+        header: "User",
+        accessor: "user_name",
+    },
+    {
+        header: "Lead Title",
         accessor: "title",
-        cell: (row) => {
-            return row["title"];
-        }
     },
     {
-        header: "Reg Value",
-        accessor: "product_reg_val",
-        cell: (row) => {
-            return nFormatter(row["product_reg_val"], 2);
-        }
+        header: "Product",
+        accessor: "product_name",
     },
     {
-        header: "Adhoc Value",
-        accessor: "product_adhoc_val",
-        cell: (row) => {
-            return nFormatter(row["product_adhoc_val"], 2);
-        }
+        header: "Total Qty",
+        accessor: "total_qty",
     },
     {
-        header: "Reg Qty",
-        accessor: "product_reg_qty",
-        cell: (row) => {
-            return row["product_reg_qty"];
-        }
+        header: "Total Value",
+        accessor: "total_val",
     },
     {
-        header: "Adhoc Qty",
-        accessor: "product_adhoc_qty",
-        cell: (row) => {
-            return row["product_adhoc_qty"];
-        }
+        header: "Deployment Date",
+        accessor: "deployment_date",
     },
     {
-        header: "Reg Margin",
+        header: "Probability",
+        accessor: "probability",
+    },
+    {
+        header: "Est. Margin Reguler",
         accessor: "product_reg_margin",
-        cell: (row) => {
-            return row["product_reg_margin"];
-        }
     },
     {
-        header: "Adhoc Margin",
-        accessor: "product_adhoc_margin",
-        cell: (row) => {
-            return row["product_adhoc_margin"];
-        }
+        header: "Est. Margin Adhoc",
+        accessor: "product_reg_adhoc",
     },
     {
-        header: "Created At",
-        accessor: "created_at",
-        cell: (row) => {
-            return moment(row["created_at"]).format("YYYY MMM DD");
-        }
+        header: "Segment",
+        accessor: "segment_name",
     },
 ]
 export const LeadByStatus = ({ status_id }) => {
@@ -80,17 +72,21 @@ export const LeadByStatus = ({ status_id }) => {
 
     const formattedData = data.map((row) => {
         return {
-            product_reg_val: row.lead_service?.product_reg_val,
-            product_adhoc_val: row.lead_service?.product_adhoc_val,
-            product_reg_qty: row.lead_service?.product_reg_qty,
-            product_adhoc_qty: row.lead_service?.product_adhoc_qty,
-            product_reg_margin: row.lead_service?.product_reg_margin,
-            product_adhoc_margin: row.lead_service?.product_adhoc_margin,
-            created_at: row.created_at,
-            title: row.title,
+            region_name: row.user.branch?.region?.name || "-",
+            branch_name: row.user.branch?.name || "-",
+            user_name: row.user.name || "-",
+            title: row.title || "-",
+            product_name: row.product.name || "-",
+            total_qty: (row.lead_service?.product_reg_qty || 0) + (row.lead_service?.product_adhoc_qty || 0),
+            total_val: (row.lead_service?.product_reg_val || 0) + (row.lead_service?.product_adhoc_val || 0) || "-",
+            deployment_date: moment(row.deployment_date).format("YYYY-MM-DD") || "-",
+            probability: row.probability || "-",
+            product_reg_margin: row.lead_service?.product_reg_margin || "-",
+            product_reg_adhoc: row.lead_service?.product_adhoc_margin || "-",
+            segment_name: row.segment?.name || "-",
         }
     });
     return (
-        <Datatable data={formattedData} columns={columns} />
+        <Datatable data={formattedData} columns={columns} noTruncate/>
     )
 };

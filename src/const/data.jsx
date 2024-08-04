@@ -74,13 +74,6 @@ export const menu = [
                 link: "/admin/segment",
                 isShow: true
             },
-        ],
-    },
-    {
-        title: "User",
-        icon: <User className="h-4 w-4" />,
-        isShow: is("admin"),
-        children: [
             {
                 title: "All User",
                 link: "/admin/user",

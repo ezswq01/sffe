@@ -194,20 +194,6 @@ export function LeadCreate(item) {
                             />
                         </div>
                         <div className="grid gap-4 mx-1">
-                            <Label
-                                htmlFor="value_price"
-                            >
-                                Sales Budget
-                            </Label>
-                            <Input
-                                id="value_price"
-                                name="value_price"
-                                placeholder="Enter potential value"
-                                value={inputData.value_price || ""}
-                                onChange={handleChange}
-                            />
-                        </div>
-                        <div className="grid gap-4 mx-1">
                             <Label htmlFor="">Product</Label>
                             <CustomSelect
                                 options={toSelect(product)}

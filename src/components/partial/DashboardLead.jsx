@@ -7,12 +7,12 @@ import { Fragment } from "react";
 
 export const DashboardLead = () => {
     return (
-        <Card className="xl:col-span-12">
+        <Card className="xl:col-span-6">
             <CardHeader className="pb-5">
                 <CardTitle>Leads</CardTitle>
             </CardHeader>
             <CardContent>
-                <div className="grid md:grid-cols-5 gap-4">
+                <div className="grid md:grid-cols-3 gap-4">
                     <ScoreCardLeads />
                 </div>
             </CardContent>
