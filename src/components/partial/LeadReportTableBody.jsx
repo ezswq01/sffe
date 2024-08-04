@@ -19,7 +19,7 @@ export const LeadReportTableBody = ({products, data}) => {
                                 key={index}
                                 className="px-3 py-1 font-normal border border-muted-foreground/50"
                             >
-                                {d.product_id == product.id ? d.lead_service?.product_qty : "-"}
+                                {d.product_id == product.id ? d.lead_service?.product_reg_qty + d.lead_service?.product_adhoc_qty : "-"}
                             </td>
                         ))}
                         {products.map((product, index) => (
@@ -56,7 +56,7 @@ export const LeadReportTableBody = ({products, data}) => {
                             {d.probability || 0}%
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50">
-                            {d.lead_service?.margin || 0}%
+                            {(d.lead_service?.product_reg_margin + d.lead_service?.product_adhoc_margin) / 2}%
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50">
                             {d.segment?.name || "-"}

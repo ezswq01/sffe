@@ -1,37 +1,286 @@
-import { LeadReportTableBody } from '@/components/partial/LeadReportTableBody'
-import { LeadReportTableHead } from '@/components/partial/LeadReportTableHead'
-import { paramsFilterFormatter } from '@/helpers/h';
-import { useFetch } from '@/hooks/useFetch';
-import { useDataStore } from '@/store/data';
-import { Loader } from 'lucide-react';
+import { LeadReportTableBody } from "@/components/partial/LeadReportTableBody";
+import { LeadReportTableHead } from "@/components/partial/LeadReportTableHead";
+import { Button } from "@/components/ui/button";
+import { paramsFilterFormatter } from "@/helpers/h";
+import { useFetch } from "@/hooks/useFetch";
+import { useDataStore } from "@/store/data";
+import { Loader, Upload } from "lucide-react";
+import moment from "moment";
+import { utils, writeFile } from "xlsx";
 
 export const LeadReportAll = () => {
+    const {product, rt, reportingDataFilter} = useDataStore();
 
-    const {
-        product,
-        rt,
-        reportingDataFilter
-    } = useDataStore();
-
-    const {
-        data: leadReport,
-    } = useFetch({
-        url: "/dashboards/leads/reporting?" + new URLSearchParams({
-            ...paramsFilterFormatter(reportingDataFilter),
-            user_ids: reportingDataFilter?.user_ids?.map((i) => i.value).join(",") || "",
-            branch_ids: reportingDataFilter?.branch_ids?.map((i) => i.value).join(",") || "",
-            region_ids: reportingDataFilter?.region_ids?.map((i) => i.value).join(",") || "",
-        }),
+    const {data: leadReport} = useFetch({
+        url:
+            "/dashboards/leads/reporting?" +
+            new URLSearchParams({
+                ...paramsFilterFormatter(reportingDataFilter),
+                user_ids: reportingDataFilter?.user_ids?.map((i) => i.value).join(",") || "",
+                branch_ids: reportingDataFilter?.branch_ids?.map((i) => i.value).join(",") || "",
+                region_ids: reportingDataFilter?.region_ids?.map((i) => i.value).join(",") || ""
+            }),
         method: "GET",
-        dep: [rt],
+        dep: [rt]
     });
-    
+
     if (!product || !leadReport) return <Loader className="w-3 h-3 animate-spin" />;
 
+    const handleExport = async () => {
+        /* fix headers */
+        const ws = utils.aoa_to_sheet([
+            ["Report Name:", "Branch Leads Report"],
+            ["Region:", reportingDataFilter?.region_ids?.map((i) => i.label).join(", ") || "All"],
+            ["Branch:", reportingDataFilter?.branch_ids?.map((i) => i.label).join(", ") || "All"],
+            ["From:", reportingDataFilter.from],
+            ["To:", reportingDataFilter.to]
+        ]);
+
+        const header1 = [
+            [
+                "No", 
+                "Account/Title", 
+                "Qty", 
+                ...product.map((i) => "").slice(0, -1),
+                "Potential Value", 
+                ...product.map((i) => "").slice(0, -1),
+                "",
+                ...product.map((i) => "").slice(0, -1),
+                "Total Reguler", 
+                "Total Ad Hoc", 
+                "Total Value", 
+                "Deployment Date", 
+                "Probability",
+                "Est. Margin",
+                "Segment",
+                "Remark",
+            ]
+        ];
+
+        utils.sheet_add_json(ws, header1, {
+            origin: "A9",
+            skipHeader: true
+        });
+
+        const header2 = [
+            "", 
+            "", 
+            ...product.map((i) => ""), 
+            "Reguler",
+            ...product.map((i) => "").slice(0, -1), 
+            "Ad Hoc",
+            ...product.map((i) => "").slice(0, -1),
+        ]
+
+        utils.sheet_add_json(ws, [header2], {
+            origin: "A10",
+            skipHeader: true
+        });
+
+        const header3 = [
+            "", 
+            "", 
+            ...product.map((i) => i.name), 
+            ...product.map((i) => i.name), 
+            ...product.map((i) => i.name), 
+            "", 
+            "", 
+            "",
+            "WIN (%)" 
+        ]
+
+        utils.sheet_add_json(ws, [header3], {
+            origin: "A11",
+            skipHeader: true
+        });
+
+        /* merge cells A1:B1 */
+        var merge = [{
+            s: {
+                r: 9, 
+                c: 7
+            },
+            e: {
+                r: 9, 
+                c: (product.length + 6)
+            }
+        },{
+            s: {
+                r: 9, 
+                c: (product.length + 7)
+            },
+            e: {
+                r: 9, 
+                c: (product.length * 2 + 6)
+            }
+        },{
+            s: {
+                r: 8, 
+                c: 0
+            },
+            e: {
+                r: 10, 
+                c: 0
+            }
+        },{
+            s: {
+                r: 8, 
+                c: 1
+            },
+            e: {
+                r: 10, 
+                c: 1
+            }
+        },{
+            s: {
+                r: 8, 
+                c: 2
+            },
+            e: {
+                r: 9, 
+                c: product.length + 1
+            }
+        },{
+            s: {
+                r: 8, 
+                c: product.length + 2
+            },
+            e: {
+                r: 8, 
+                c: (product.length + 2) + (product.length * 2 - 1)
+            }
+        },{
+            s: {
+                r: 8, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 1
+            },
+            e: {
+                r: 10, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 1
+            }
+        }, {
+            s: {
+                r: 8, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 2
+            },
+            e: {
+                r: 10, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 2
+            }
+        }, {
+            s: {
+                r: 8, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 3
+            },
+            e: {
+                r: 10, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 3
+            }
+        }, {
+            s: {
+                r: 8, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 4
+            },
+            e: {
+                r: 9, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 4
+            }
+        }, {
+            s: {
+                r: 8, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 5
+            },
+            e: {
+                r: 10, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 5
+            }
+        }, {
+            s: {
+                r: 8, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 6
+            },
+            e: {
+                r: 10, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 6
+            }
+        }, {
+            s: {
+                r: 8, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 7
+            },
+            e: {
+                r: 10, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 7
+            }
+        }, {
+            s: {
+                r: 8, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 8
+            },
+            e: {
+                r: 10, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 8
+            }
+        }]
+
+        /* add data */
+        const dataObj = leadReport;
+        const dataArr = [];
+        dataObj.map((i, k) => {
+            dataArr.push([
+                k + 1,
+                i.title,
+                ...product.map((j) => i.product_id == j.id ? i.lead_service?.product_reg_qty + i.lead_service?.product_adhoc_qty : "-"),
+                ...product.map((j) => i.product_id == j.id ? i.lead_service?.product_reg_val : "-"),
+                ...product.map((j) => i.product_id == j.id ? i.lead_service?.product_adhoc_val : "-"),
+                i.lead_service?.product_reg_val,
+                i.lead_service?.product_adhoc_val,
+                parseInt(i.lead_service?.product_adhoc_val) + parseInt(i.lead_service?.product_reg_val),
+                moment(i.lead_information?.deployment_date).format("YYYY-MM-DD"),
+                i.probability || 0,
+                (i.lead_service?.product_reg_margin + i.lead_service?.product_adhoc_margin) / 2,
+                i.segment?.name || "-",
+                i.note
+            ]);
+        });
+
+        utils.sheet_add_json(ws, dataArr, {
+            origin: "A12",
+            skipHeader: true
+        });
+
+        /* add merges */
+        if (!ws["!merges"]) ws["!merges"] = [];
+        merge.forEach((m) => ws["!merges"].push(m));
+
+        /* generate workbook */
+        var wb = utils.book_new();
+        utils.book_append_sheet(wb, ws, "sheet1");
+
+        /* generate file and download */
+        const wbout = writeFile(wb, "test.xlsx", {bookType: "xlsx", bookSST: false, type: "array"});
+    };
+
     return (
-        <table className="w-full border-collapse rounded-md border border-muted-foreground/50">
-            <LeadReportTableHead products={product} />
-            <LeadReportTableBody data={leadReport} products={product} />
-        </table>
-    )
-}
+        <>
+            <div className="pb-4">
+                <Button
+                    size="default"
+                    variant="default"
+                    onClick={handleExport}
+                >
+                    <div className="flex items-center gap-2">
+                        <Upload className="w-4 h-4" />
+                        <span>Export</span>
+                    </div>
+                </Button>
+            </div>
+            <div className="overflow-x-auto">
+                <table className="w-full border-collapse rounded-md border border-muted-foreground/50">
+                    <LeadReportTableHead products={product} />
+                    <LeadReportTableBody data={leadReport} products={product} />
+                </table>
+            </div>
+        </>
+    );
+};

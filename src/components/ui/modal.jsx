@@ -56,7 +56,7 @@ export const Modal = () => {
                                 : "md:items-start"}
                 `}>
                 <div
-                    className={`h-fit w-full ${content.width ? "my-[24px] mx-[24px]" : ""}`}
+                    className={`h-fit w-full ${content.width ? "my-[24px] px-[24px]" : ""}`}
                     style={{
                         maxWidth: content.width ? content.width + "px" : "auto",
                         zIndex: 33

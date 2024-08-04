@@ -70,16 +70,14 @@ export const LeadReport = () => {
                 <CardHeader>
                     <CardTitle>Lead Report</CardTitle>
                 </CardHeader>
-                <CardContent className="overflow-x-auto">
+                <CardContent>
                     {reportingDataFilter?.display_type == "all_leads" ? (
                         <LeadReportAll />
                     ) : reportingDataFilter?.display_type == "branch" ? (
                         <LeadReportUser />
                     ) : reportingDataFilter?.display_type == "users" ? (
                         <LeadReportUserAll />
-                    ) : (
-                        <span>Please select display type</span>
-                    )}
+                    ) : (<span>Please select display type</span>)}
                 </CardContent>
             </Card>
         </Fragment>

@@ -13,7 +13,7 @@ export const CalculatorOne = () => {
                 </CardHeader>
                 <CardContent>
                     <iframe 
-                        className="w-full aspect-[16/6]"
+                className="w-full min-h-[500px]"
                         src="https://docs.google.com/spreadsheets/d/1tJ78u9X1ci4D5oz-Hl3FQqjzt0tCD8EBv3pXlbqxrgA/edit?usp=sharing"        
                     />
                 </CardContent>
