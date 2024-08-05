@@ -8,17 +8,20 @@ import { Loader, Upload } from "lucide-react";
 import moment from "moment";
 import { utils, writeFile } from "xlsx";
 
-export const LeadReportUserAll = () => {
+export const LeadReportMonthlySummary = () => {
     const {product, rt, reportingDataFilter} = useDataStore();
 
     const {data: leadReport} = useFetch({
         url:
-            "/dashboards/leads/reporting/users-all?" +
+            "/dashboards/leads/reporting/monthly-summary?" +
             new URLSearchParams({
                 ...paramsFilterFormatter(reportingDataFilter),
                 user_ids: reportingDataFilter?.user_ids?.map((i) => i.value).join(",") || "",
                 branch_ids: reportingDataFilter?.branch_ids?.map((i) => i.value).join(",") || "",
-                region_ids: reportingDataFilter?.region_ids?.map((i) => i.value).join(",") || ""
+                region_ids: reportingDataFilter?.region_ids?.map((i) => i.value).join(",") || "",
+                segment_ids: reportingDataFilter?.segment_ids?.map((i) => i.value).join(",") || "",
+                product_ids: reportingDataFilter?.product_ids?.map((i) => i.value).join(",") || "",
+                master_lead_status_ids: reportingDataFilter?.master_lead_status_ids?.map((i) => i.value).join(",") || "",
             }),
         method: "GET",
         dep: [rt]
@@ -32,6 +35,9 @@ export const LeadReportUserAll = () => {
             ["Report Name:", "User Leads Report"],
             ["Region:", reportingDataFilter?.region_ids?.map((i) => i.label).join(", ") || "All"],
             ["Branch:", reportingDataFilter?.branch_ids?.map((i) => i.label).join(", ") || "All"],
+            ["Segment:", reportingDataFilter?.segment_ids?.map((i) => i.label).join(", ") || "All"],
+            ["Product:", reportingDataFilter?.product_ids?.map((i) => i.label).join(", ") || "All"],
+            ["Status:", reportingDataFilter?.master_lead_status_ids?.map((i) => i.label).join(", ") || "All"],
             ["From:", reportingDataFilter.from],
             ["To:", reportingDataFilter.to]
         ]);
@@ -41,9 +47,7 @@ export const LeadReportUserAll = () => {
         const dataArr = [];
         dataObj.map((i) => {
             dataArr.push({
-                "Region": i.region_name,
-                "Branch": i.branch_name,
-                "User": i.name,
+                "Month": i.name,
                 "Reguler": parseInt(i.total_reguler),
                 "AdHoc": parseInt(i.total_adhoc),
                 "Total Value": parseInt(i.total_value),
@@ -53,9 +57,7 @@ export const LeadReportUserAll = () => {
         });
 
         dataArr.push({
-            "Region": "",
-            "Branch": "",
-            "User": "Total",
+            "": "",
             "Reguler": leadReport.reduce((acc, d) => acc + parseInt(d.total_reguler), 0),
             "AdHoc": leadReport.reduce((acc, d) => acc + parseInt(d.total_adhoc), 0),
             "Total Value": leadReport.reduce((acc, d) => acc + parseInt(d.total_value), 0),
@@ -71,13 +73,13 @@ export const LeadReportUserAll = () => {
         });
 
         utils.sheet_add_json(ws, dataArr, {
-            origin: "A8"
+            origin: "A12"
         });
 
         /* generate XLSX file and send to client */
         const wb = utils.book_new();
-        utils.book_append_sheet(wb, ws, "user_leads_report_" + moment().format("YYYYMMDD"));
-        writeFile(wb, "user_leads_report_" + moment().format("YYYYMMDD") + ".xlsx");
+        utils.book_append_sheet(wb, ws, "Sheet 1");
+        writeFile(wb, "monthly_summary" + moment().format("YYYYMMDD") + ".xlsx");
     };
 
     return (
@@ -100,27 +102,11 @@ export const LeadReportUserAll = () => {
                         <tr>
                             <th
                                 className={cx(
-                                    "px-3 py-1 font-normal",
+                                    "px-3 py-1 font-normal text-start",
                                     "border border-muted-foreground/50"
                                 )}
                             >
-                                Region
-                            </th>
-                            <th
-                                className={cx(
-                                    "px-3 py-1 font-normal",
-                                    "border border-muted-foreground/50"
-                                )}
-                            >
-                                Branch
-                            </th>
-                            <th
-                                className={cx(
-                                    "px-3 py-1 font-normal text-end",
-                                    "border border-muted-foreground/50"
-                                )}
-                            >
-                                User
+                                Month
                             </th>
                             <th
                                 className={cx(
@@ -146,14 +132,14 @@ export const LeadReportUserAll = () => {
                             >
                                 Total Value
                             </th>
-                            <th
+                            {/* <th
                                 className={cx(
                                     "px-3 py-1 font-normal text-end",
                                     "border border-muted-foreground/50"
                                 )}
                             >
                                 Sales Budget
-                            </th>
+                            </th> */}
                             <th
                                 className={cx(
                                     "px-3 py-1 font-normal text-end",
@@ -170,23 +156,6 @@ export const LeadReportUserAll = () => {
                                 <td
                                     className={cx(
                                         "px-3 py-1 font-normal",
-                                        "border border-muted-foreground/50",
-                                        "uppercase"
-                                    )}
-                                >
-                                    {d.region_name || "Unknown"}
-                                </td>
-                                <td
-                                    className={cx(
-                                        "px-3 py-1 font-normal text-end",
-                                        "border border-muted-foreground/50"
-                                    )}
-                                >
-                                    {d.branch_name}
-                                </td>
-                                <td
-                                    className={cx(
-                                        "px-3 py-1 font-normal text-end",
                                         "border border-muted-foreground/50"
                                     )}
                                 >
@@ -216,14 +185,14 @@ export const LeadReportUserAll = () => {
                                 >
                                     {rupiah(d.total_value)}
                                 </td>
-                                <td
+                                {/* <td
                                     className={cx(
                                         "px-3 py-1 font-normal text-end",
                                         "border border-muted-foreground/50"
                                     )}
                                 >
                                     {rupiah(d.value_price)}
-                                </td>
+                                </td> */}
                                 <td
                                     className={cx(
                                         "px-3 py-1 font-normal text-end",
@@ -236,7 +205,7 @@ export const LeadReportUserAll = () => {
                         ))}
                         <tr>
                             <td
-                                colSpan={3}
+                                colSpan={1}
                                 className={cx(
                                     "px-3 py-1 font-normal text-end",
                                     "border border-muted-foreground/50"
@@ -277,7 +246,7 @@ export const LeadReportUserAll = () => {
                                     leadReport.reduce((acc, d) => acc + parseInt(d.total_value), 0)
                                 )}
                             </td>
-                            <td
+                            {/* <td
                                 className={cx(
                                     "px-3 py-1 font-normal text-end",
                                     "border border-muted-foreground/50"
@@ -286,7 +255,7 @@ export const LeadReportUserAll = () => {
                                 {rupiah(
                                     leadReport.reduce((acc, d) => acc + parseInt(d.value_price), 0)
                                 )}
-                            </td>
+                            </td> */}
                             <td
                                 className={cx(
                                     "px-3 py-1 font-normal text-end",

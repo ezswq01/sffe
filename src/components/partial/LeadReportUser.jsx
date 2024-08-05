@@ -94,7 +94,7 @@ export const LeadReportUser = () => {
                         <tr>
                             <th
                                 className={cx(
-                                    "px-3 py-1 font-normal",
+                                    "px-3 py-1 font-normal text-start",
                                     "border border-muted-foreground/50"
                                 )}
                             >

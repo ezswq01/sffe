@@ -5,9 +5,10 @@ import { useFetch } from "@/hooks/useFetch";
 import { useBreadcrumb } from "@/store/breadcrumb";
 import { useDataStore } from "@/store/data";
 import { Fragment } from "react";
-import { LeadReportAll } from "./LeadReportAll";
-import { LeadReportUser } from "./LeadReportUser";
-import { LeadReportUserAll } from "./LeadReportUserAll";
+import { LeadReportAll } from "@/components/partial/LeadReportAll";
+import { LeadReportUser } from "@/components/partial/LeadReportUser";
+import { LeadReportUserAll } from "@/components/partial/LeadReportUserAll";
+import { LeadReportMonthlySummary } from "@/components/partial/LeadReportMonthlySummary";
 
 export const LeadReport = () => {
     const breadcrumb = useBreadcrumb((state) => state.leadReport);
@@ -73,8 +74,8 @@ export const LeadReport = () => {
                 <CardContent>
                     {reportingDataFilter?.display_type == "all_leads" ? (
                         <LeadReportAll />
-                    ) : reportingDataFilter?.display_type == "branch" ? (
-                        <LeadReportUser />
+                    ) : reportingDataFilter?.display_type == "monthly_summary" ? (
+                        <LeadReportMonthlySummary />
                     ) : reportingDataFilter?.display_type == "users" ? (
                         <LeadReportUserAll />
                     ) : (<span>Please select display type</span>)}

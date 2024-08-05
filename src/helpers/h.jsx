@@ -219,9 +219,9 @@ export function paramsFilterFormatter(data) {
 
 export function reportingOption() {
     return [
-        {value: "all_leads", label: "All Leads Report"},
-        {value: "branch", label: "Branch Report"},
-        {value: "users", label: "Users Report"},
+        {value: "all_leads", label: "Leads Detail"},
+        {value: "monthly_summary", label: "Monthly Summary"},
+        {value: "users", label: "Individual Summary"},
     ];
 }
 

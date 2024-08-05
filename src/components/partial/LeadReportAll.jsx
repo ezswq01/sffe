@@ -18,7 +18,10 @@ export const LeadReportAll = () => {
                 ...paramsFilterFormatter(reportingDataFilter),
                 user_ids: reportingDataFilter?.user_ids?.map((i) => i.value).join(",") || "",
                 branch_ids: reportingDataFilter?.branch_ids?.map((i) => i.value).join(",") || "",
-                region_ids: reportingDataFilter?.region_ids?.map((i) => i.value).join(",") || ""
+                region_ids: reportingDataFilter?.region_ids?.map((i) => i.value).join(",") || "",
+                segment_ids: reportingDataFilter?.segment_ids?.map((i) => i.value).join(",") || "",
+                product_ids: reportingDataFilter?.product_ids?.map((i) => i.value).join(",") || "",
+                master_lead_status_ids: reportingDataFilter?.master_lead_status_ids?.map((i) => i.value).join(",") || "",
             }),
         method: "GET",
         dep: [rt]
@@ -32,6 +35,9 @@ export const LeadReportAll = () => {
             ["Report Name:", "Branch Leads Report"],
             ["Region:", reportingDataFilter?.region_ids?.map((i) => i.label).join(", ") || "All"],
             ["Branch:", reportingDataFilter?.branch_ids?.map((i) => i.label).join(", ") || "All"],
+            ["Segment:", reportingDataFilter?.segment_ids?.map((i) => i.label).join(", ") || "All"],
+            ["Product:", reportingDataFilter?.product_ids?.map((i) => i.label).join(", ") || "All"],
+            ["Status:", reportingDataFilter?.master_lead_status_ids?.map((i) => i.label).join(", ") || "All"],
             ["From:", reportingDataFilter.from],
             ["To:", reportingDataFilter.to]
         ]);
@@ -39,7 +45,7 @@ export const LeadReportAll = () => {
         const header1 = [
             [
                 "No", 
-                "Account/Title", 
+                "Leads", 
                 "Qty", 
                 ...product.map((i) => "").slice(0, -1),
                 "Potential Value", 
@@ -50,15 +56,15 @@ export const LeadReportAll = () => {
                 "Total Ad Hoc", 
                 "Total Value", 
                 "Deployment Date", 
-                "Probability",
-                "Est. Margin",
+                "WIN Probability (%)",
+                "Est. Margin (%)",
                 "Segment",
                 "Remark",
             ]
         ];
 
         utils.sheet_add_json(ws, header1, {
-            origin: "A9",
+            origin: "A12",
             skipHeader: true
         });
 
@@ -73,7 +79,7 @@ export const LeadReportAll = () => {
         ]
 
         utils.sheet_add_json(ws, [header2], {
-            origin: "A10",
+            origin: "A13",
             skipHeader: true
         });
 
@@ -86,139 +92,138 @@ export const LeadReportAll = () => {
             "", 
             "", 
             "",
-            "WIN (%)" 
+            "" 
         ]
 
         utils.sheet_add_json(ws, [header3], {
-            origin: "A11",
+            origin: "A14",
             skipHeader: true
         });
 
-        /* merge cells A1:B1 */
         var merge = [{
             s: {
-                r: 9, 
+                r: 12,
                 c: 7
             },
             e: {
-                r: 9, 
+                r: 12,
                 c: (product.length + 6)
             }
         },{
             s: {
-                r: 9, 
+                r: 12,
                 c: (product.length + 7)
             },
             e: {
-                r: 9, 
+                r: 12,
                 c: (product.length * 2 + 6)
             }
         },{
             s: {
-                r: 8, 
+                r: 11, 
                 c: 0
             },
             e: {
-                r: 10, 
+                r: 13,
                 c: 0
             }
         },{
             s: {
-                r: 8, 
+                r: 11, 
                 c: 1
             },
             e: {
-                r: 10, 
+                r: 13,
                 c: 1
             }
         },{
             s: {
-                r: 8, 
+                r: 11, 
                 c: 2
             },
             e: {
-                r: 9, 
+                r: 12,
                 c: product.length + 1
             }
         },{
             s: {
-                r: 8, 
+                r: 11, 
                 c: product.length + 2
             },
             e: {
-                r: 8, 
+                r: 11, 
                 c: (product.length + 2) + (product.length * 2 - 1)
             }
         },{
             s: {
-                r: 8, 
+                r: 11, 
                 c: (product.length + 2) + (product.length * 2 - 1) + 1
             },
             e: {
-                r: 10, 
+                r: 13,
                 c: (product.length + 2) + (product.length * 2 - 1) + 1
             }
         }, {
             s: {
-                r: 8, 
+                r: 11, 
                 c: (product.length + 2) + (product.length * 2 - 1) + 2
             },
             e: {
-                r: 10, 
+                r: 13,
                 c: (product.length + 2) + (product.length * 2 - 1) + 2
             }
         }, {
             s: {
-                r: 8, 
+                r: 11, 
                 c: (product.length + 2) + (product.length * 2 - 1) + 3
             },
             e: {
-                r: 10, 
+                r: 13,
                 c: (product.length + 2) + (product.length * 2 - 1) + 3
             }
         }, {
             s: {
-                r: 8, 
+                r: 11, 
                 c: (product.length + 2) + (product.length * 2 - 1) + 4
             },
             e: {
-                r: 9, 
+                r: 13,
                 c: (product.length + 2) + (product.length * 2 - 1) + 4
             }
         }, {
             s: {
-                r: 8, 
+                r: 11, 
                 c: (product.length + 2) + (product.length * 2 - 1) + 5
             },
             e: {
-                r: 10, 
+                r: 13,
                 c: (product.length + 2) + (product.length * 2 - 1) + 5
             }
         }, {
             s: {
-                r: 8, 
+                r: 11, 
                 c: (product.length + 2) + (product.length * 2 - 1) + 6
             },
             e: {
-                r: 10, 
+                r: 13,
                 c: (product.length + 2) + (product.length * 2 - 1) + 6
             }
         }, {
             s: {
-                r: 8, 
+                r: 11, 
                 c: (product.length + 2) + (product.length * 2 - 1) + 7
             },
             e: {
-                r: 10, 
+                r: 13,
                 c: (product.length + 2) + (product.length * 2 - 1) + 7
             }
         }, {
             s: {
-                r: 8, 
+                r: 11, 
                 c: (product.length + 2) + (product.length * 2 - 1) + 8
             },
             e: {
-                r: 10, 
+                r: 13,
                 c: (product.length + 2) + (product.length * 2 - 1) + 8
             }
         }]
@@ -245,7 +250,7 @@ export const LeadReportAll = () => {
         });
 
         utils.sheet_add_json(ws, dataArr, {
-            origin: "A12",
+            origin: "A15",
             skipHeader: true
         });
 
@@ -255,10 +260,12 @@ export const LeadReportAll = () => {
 
         /* generate workbook */
         var wb = utils.book_new();
-        utils.book_append_sheet(wb, ws, "sheet1");
+        utils.book_append_sheet(wb, ws, "Sheet 1");
 
         /* generate file and download */
-        const wbout = writeFile(wb, "test.xlsx", {bookType: "xlsx", bookSST: false, type: "array"});
+        const wbout = writeFile(wb, "leads_detail_" + moment().format("YYYYMMDD") + ".xlsx", {
+            bookType: "xlsx", bookSST: false, type: "array"
+        });
     };
 
     return (

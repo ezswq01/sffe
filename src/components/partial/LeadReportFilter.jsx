@@ -14,8 +14,6 @@ import { reportingOption } from "@/helpers/h";
 export const LeadReportFilter = ({date, setDate}) => {
 
     const {
-        segment,
-        product,
         reportingTriggers,
         reportingDataFilter: dataFilter,
         setReportingDataFilter: setDataFilter
@@ -36,6 +34,24 @@ export const LeadReportFilter = ({date, setDate}) => {
     const { data: region } = useFetch({
         method: "GET",
         url: "/regions/list?",
+        dep: []
+    });
+
+    const { data: product } = useFetch({
+        method: "GET",
+        url: "/products/list?",
+        dep: []
+    });
+
+    const { data: segment } = useFetch({
+        method: "GET",
+        url: "/segments/list?",
+        dep: []
+    });
+
+    const { data: leadStatus } = useFetch({
+        method: "GET",
+        url: "/lead-statuses/list?",
         dep: []
     });
 
@@ -91,7 +107,7 @@ export const LeadReportFilter = ({date, setDate}) => {
                 </PopoverContent>
             </Popover>
             <CustomSelect
-                className="whitespace-nowrap min-w-[200px] lg:max-w-[300px]"
+                className="w-[280px]"
                 options={reportingOption()}
                 value={
                     reportingOption().find(
@@ -150,6 +166,51 @@ export const LeadReportFilter = ({date, setDate}) => {
                     setDataFilter({
                         ...dataFilter,
                         region_ids: v
+                    });
+                }}
+            />
+            <CustomSelect
+                options={toSelect(product)}
+                isClearable
+                placeholder="Select product"
+                isMulti
+                className="w-[280px]"
+                menuPlacement="auto"
+                value={product && dataFilter.product_ids ? dataFilter.product_ids : []}
+                onChange={(v) => {
+                    setDataFilter({
+                        ...dataFilter,
+                        product_ids: v
+                    });
+                }}
+            />
+            <CustomSelect
+                options={toSelect(segment)}
+                isClearable
+                placeholder="Select segment"
+                isMulti
+                className="w-[280px]"
+                menuPlacement="auto"
+                value={segment && dataFilter.segment_ids ? dataFilter.segment_ids : []}
+                onChange={(v) => {
+                    setDataFilter({
+                        ...dataFilter,
+                        segment_ids: v
+                    });
+                }}
+            />
+            <CustomSelect
+                options={toSelect(leadStatus)}
+                isClearable
+                placeholder="Select lead status"
+                isMulti
+                className="w-[280px]"
+                menuPlacement="auto"
+                value={leadStatus && dataFilter.master_lead_status_ids ? dataFilter.master_lead_status_ids : []}
+                onChange={(v) => {
+                    setDataFilter({
+                        ...dataFilter,
+                        master_lead_status_ids: v
                     });
                 }}
             />

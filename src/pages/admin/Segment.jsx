@@ -27,7 +27,7 @@ const columns = [
         accessor: "created_at",
         header: "Time",
         content: (d) => {
-            return moment(d.created_at).format("YYYY-MM-DD HH:mm:ss")
+            return d.created_at ? moment(d.created_at).format("YYYY-MM-DD HH:mm:ss") : "-";
         }
     }
 ]

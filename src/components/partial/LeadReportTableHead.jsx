@@ -12,7 +12,7 @@ export const LeadReportTableHead = ({products}) => {
                     className="px-3 py-1 font-normal border border-muted-foreground/50"
                     rowSpan={3}
                 >
-                    Account/Title
+                    Leads
                 </th>
                 <th
                     className="px-3 py-1 font-normal border border-muted-foreground/50"
@@ -54,16 +54,16 @@ export const LeadReportTableHead = ({products}) => {
                 </th>
                 <th
                     className="px-3 py-1 font-normal border border-muted-foreground/50"
-                    rowSpan={2}
+                    rowSpan={3}
                     colSpan={1}
                 >
-                    Probability
+                    WIN Probability (%)
                 </th>
                 <th
                     className="px-3 py-1 font-normal border border-muted-foreground/50"
                     rowSpan={3}
                 >
-                    Est. Margin
+                    Est. Margin (%)
                 </th>
                 <th
                     className="px-3 py-1 font-normal border border-muted-foreground/50"
@@ -122,13 +122,6 @@ export const LeadReportTableHead = ({products}) => {
                         {product.name}
                     </th>
                 ))}
-                <th
-                    rowSpan={1}
-                    colSpan={1}
-                    className="px-3 py-1 font-normal border border-muted-foreground/50"
-                >
-                    Win (%)
-                </th>
             </tr>
         </thead>
     );
