@@ -152,14 +152,14 @@ export const LeadReportUserAll = () => {
                             >
                                 Total Value
                             </th>
-                            {/* <th
+                            <th
                                 className={cx(
                                     "px-3 py-1 font-normal text-end",
                                     "border border-muted-foreground/50"
                                 )}
                             >
                                 Sales Budget
-                            </th> */}
+                            </th>
                             <th
                                 className={cx(
                                     "px-3 py-1 font-normal text-end",
@@ -222,14 +222,14 @@ export const LeadReportUserAll = () => {
                                 >
                                     {rupiah(d.total_value)}
                                 </td>
-                                {/* <td
+                                <td
                                     className={cx(
                                         "px-3 py-1 font-normal text-end",
                                         "border border-muted-foreground/50"
                                     )}
                                 >
                                     {rupiah(d.value_price)}
-                                </td> */}
+                                </td>
                                 <td
                                     className={cx(
                                         "px-3 py-1 font-normal text-end",
@@ -283,7 +283,7 @@ export const LeadReportUserAll = () => {
                                     leadReport.reduce((acc, d) => acc + parseInt(d.total_value), 0)
                                 )}
                             </td>
-                            {/* <td
+                            <td
                                 className={cx(
                                     "px-3 py-1 font-normal text-end",
                                     "border border-muted-foreground/50"
@@ -292,7 +292,7 @@ export const LeadReportUserAll = () => {
                                 {rupiah(
                                     leadReport.reduce((acc, d) => acc + parseInt(d.value_price), 0)
                                 )}
-                            </td> */}
+                            </td>
                             <td
                                 className={cx(
                                     "px-3 py-1 font-normal text-end",
