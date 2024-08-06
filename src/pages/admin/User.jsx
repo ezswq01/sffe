@@ -28,7 +28,7 @@ const columns = [
         header: "Branch"
     },
     {
-        accessor: "branch.region.id",
+        accessor: "branch.region.name",
         header: "Region"
     },
     {

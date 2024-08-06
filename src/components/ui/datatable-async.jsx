@@ -52,6 +52,10 @@ export const DatatableAsync = (props) => {
     }
 
     useEffect(() => {
+        handleFetch({});
+    }, [filter.page])
+
+    useEffect(() => {
 
         // RESET
         resetStore();
@@ -157,9 +161,8 @@ export const DatatableAsync = (props) => {
                                 onClick={() => {
                                     setFilter({
                                         ...filter,
-                                        page: filter.page - 1
+                                        page: parseInt(filter.page) - 1
                                     });
-                                    handleFetch({})
                                 }}
                                 disabled={filter.page == 1}
                                 className={cx(
@@ -179,9 +182,8 @@ export const DatatableAsync = (props) => {
                                 onClick={() => {
                                     setFilter({
                                         ...filter,
-                                        page: filter.page + 1
+                                        page: parseInt(filter.page) + 1
                                     });
-                                    handleFetch({})
                                 }}
                                 disabled={filter.last_page == filter.page}
                                 className={cx(
