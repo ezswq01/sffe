@@ -1,23 +1,59 @@
 import Datatable from "../enhance-datatables/Datatable";
+import moment from "moment";
 import { Loader } from "lucide-react";
 import { useFetch } from "@/hooks/useFetch";
-import moment from "moment";
-import { nFormatter } from "@/helpers/h";
 import { useDataStore } from "@/store/data";
+import { Badge } from "../ui/badge";
 
 
 const columns = [
     {
         header: "Region",
         accessor: "region_name",
+        cell: (row) => {
+            const arr = row.region_name.split(", ");
+            return (
+                <div>
+                    {arr.map((i, index) => (
+                        <Badge key={index} className="mr-1" variant="secondary">
+                            {i}
+                        </Badge>
+                    ))}
+                </div>
+            )
+        }
     },
     {
         header: "Branch",
         accessor: "branch_name",
+        cell: (row) => {
+            const arr = row.branch_name.split(", ");
+            return (
+                <div>
+                    {arr.map((i, index) => (
+                        <Badge key={index} className="mr-1" variant="secondary">
+                            {i}
+                        </Badge>
+                    ))}
+                </div>
+            )
+        }
     },
     {
         header: "User",
         accessor: "user_name",
+        cell: (row) => {
+            const arr = row.user_name.split(", ");
+            return (
+                <div>
+                    {arr.map((i, index) => (
+                        <Badge key={index} className="mr-1" variant="secondary">
+                            {i}
+                        </Badge>
+                    ))}
+                </div>
+            )
+        }
     },
     {
         header: "Lead Title",
