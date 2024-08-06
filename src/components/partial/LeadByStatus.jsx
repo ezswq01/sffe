@@ -4,59 +4,61 @@ import { Loader } from "lucide-react";
 import { useFetch } from "@/hooks/useFetch";
 import { nFormatter } from "@/helpers/h";
 import { useDataStore } from "@/store/data";
-
-
-const columns = [
-    {
-        header: "Region",
-        accessor: "region_name",
-    },
-    {
-        header: "Branch",
-        accessor: "branch_name",
-    },
-    {
-        header: "User",
-        accessor: "user_name",
-    },
-    {
-        header: "Lead Title",
-        accessor: "title",
-    },
-    {
-        header: "Product",
-        accessor: "product_name",
-    },
-    {
-        header: "Total Qty",
-        accessor: "total_qty",
-    },
-    {
-        header: "Total Value",
-        accessor: "total_val",
-    },
-    {
-        header: "Deployment Date",
-        accessor: "deployment_date",
-    },
-    {
-        header: "Probability",
-        accessor: "probability",
-    },
-    {
-        header: "Est. Margin Reguler",
-        accessor: "product_reg_margin",
-    },
-    {
-        header: "Est. Margin Adhoc",
-        accessor: "product_reg_adhoc",
-    },
-    {
-        header: "Segment",
-        accessor: "segment_name",
-    },
-]
 export const LeadByStatus = ({ status_id }) => {
+    const columns = [
+        {
+            header: "Region",
+            accessor: "region_name",
+        },
+        {
+            header: "Branch",
+            accessor: "branch_name",
+        },
+        {
+            header: "User",
+            accessor: "user_name",
+        },
+        {
+            header: "Lead Title",
+            accessor: "title",
+        },
+        ...(status_id == 4 ? [{
+            header: "Disqualified Reason",
+            accessor: "disqualified_reason",
+        }] : []),
+        {
+            header: "Product",
+            accessor: "product_name",
+        },
+        {
+            header: "Total Qty",
+            accessor: "total_qty",
+        },
+        {
+            header: "Total Value",
+            accessor: "total_val",
+        },
+        {
+            header: "Deployment Date",
+            accessor: "deployment_date",
+        },
+        {
+            header: "Probability",
+            accessor: "probability",
+        },
+        {
+            header: "Est. Margin Reguler",
+            accessor: "product_reg_margin",
+        },
+        {
+            header: "Est. Margin Adhoc",
+            accessor: "product_reg_adhoc",
+        },
+        {
+            header: "Segment",
+            accessor: "segment_name",
+        },
+    ]
     const { dashboardDateFilter } = useDataStore();
     const { data } = useFetch({
         url: "/leads/all?" + new URLSearchParams({
@@ -84,6 +86,7 @@ export const LeadByStatus = ({ status_id }) => {
             product_reg_margin: row.lead_service?.product_reg_margin || "-",
             product_reg_adhoc: row.lead_service?.product_adhoc_margin || "-",
             segment_name: row.segment?.name || "-",
+            disqualified_reason: row.disqualified_reason || "-",
         }
     });
     return (
