@@ -35,15 +35,13 @@ export const DashboardPieChart = () => {
                 <CardTitle>Potential Value</CardTitle>
             </CardHeader>
             <CardContent>
-                {
-                    !data ? (
-                        <Loader className="w-3 h-3 animate-spin" />
-                    ) : (
-                        <div className="flex justify-center">
-                            <PieChartPotential data={data} />
-                        </div>
-                    )
-                }
+                {!data ? (
+                    <Loader className="w-3 h-3 animate-spin" />
+                ) : (
+                    <div>
+                        <PieChartPotential data={data} />
+                    </div>
+                )}
             </CardContent>
         </Card>
     );
@@ -52,6 +50,7 @@ export const DashboardPieChart = () => {
 export function PieChartPotential({data}) {
 
     const arr = [];
+    const { open } = useModal();
     const { dt, dashboardDateFilter } = useDataStore();
 
     data.forEach((d) => {
@@ -80,17 +79,6 @@ export function PieChartPotential({data}) {
     var CanvasJS = CanvasJSReact.CanvasJS;
     var CanvasJSChart = CanvasJSReact.CanvasJSChart;
 
-    const { open } = useModal();
-    
-    function handleClick(e) {
-        open({
-            title: "Detail",
-            description: "This is a detail",
-            html: <div>Detail</div>,
-            state: true,
-            width: "768"
-        });
-    }
 
     return (
         <Fragment>

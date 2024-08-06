@@ -73,10 +73,18 @@ export const LeadByStatus = ({ status_id }) => {
     if (!data) return <Loader className="w-3 h-3 animate-spin" />;
 
     const formattedData = data.map((row) => {
+        const region = {};
+        row.user_lead_assigned.forEach((i) => {
+            region[i.branch.region.name] = true;
+        })
+        const branch = {};
+        row.user_lead_assigned.forEach((i) => {
+            branch[i.branch.name] = true;
+        })
         return {
-            region_name: row.user.branch?.region?.name || "-",
-            branch_name: row.user.branch?.name || "-",
-            user_name: row.user.name || "-",
+            region_name: Object.keys(region).join(", ") || "-",
+            branch_name: Object.keys(branch).join(", ") || "-",
+            user_name: row.user_lead_assigned?.map((i) => i.name).join(", ") || "-",
             title: row.title || "-",
             product_name: row.product.name || "-",
             total_qty: (row.lead_service?.product_reg_qty || 0) + (row.lead_service?.product_adhoc_qty || 0),
