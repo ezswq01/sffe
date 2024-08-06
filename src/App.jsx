@@ -46,6 +46,9 @@ import { ProductEdit } from "./pages/admin/ProductEdit";
 import { Segment } from "./pages/admin/Segment";
 import { SegmentCreate } from "./pages/admin/SegmentCreate";
 import { SegmentEdit } from "./pages/admin/SegmentEdit";
+import { Category } from "./pages/admin/Category";
+import { CategoryCreate } from "./pages/admin/CategoryCreate";
+import { CategoryEdit } from "./pages/admin/CategoryEdit";
 
 const router = createBrowserRouter([
     {
@@ -189,6 +192,23 @@ const router = createBrowserRouter([
                                     {
                                         path: ":id/edit",
                                         element: <SegmentEdit/>
+                                    },
+                                ]
+                            },
+                            {
+                                path: "category",
+                                children: [
+                                    {
+                                        path: "",
+                                        element: <Category />
+                                    },
+                                    {
+                                        path: "create",
+                                        element: <CategoryCreate />
+                                    },
+                                    {
+                                        path: ":id/edit",
+                                        element: <CategoryEdit/>
                                     },
                                 ]
                             },

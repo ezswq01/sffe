@@ -1,6 +1,52 @@
 import { create } from "zustand";
 
 export const useBreadcrumb = create((set, get) => ({
+    category: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Category"
+        }
+    ],
+    categoryCreate: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Category",
+            link: "/admin/category",
+            seperator: true
+        },
+        {
+            label: "Create"
+        }
+    ],
+    categoryEdit: (id) => {
+        return [
+            {
+                label: "Dashboard",
+                link: "/admin/dashboard",
+                seperator: true
+            },
+            {
+                label: "Category",
+                link: "/admin/category",
+                seperator: true
+            },
+            {
+                label: id,
+                seperator: true
+            },
+            {
+                label: "Edit"
+            }
+        ];
+    },
     segment: [
         {
             label: "Dashboard",

@@ -83,7 +83,12 @@ export const menu = [
                 title: "Sales Budget",
                 link: "/admin/sales-budget",
                 isShow: true
-            }
+            },
+            {
+                title: "Category",
+                link: "/admin/category",
+                isShow: true
+            },
         ],
     },
     {
