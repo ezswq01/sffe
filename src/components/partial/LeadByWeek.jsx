@@ -80,6 +80,10 @@ const columns = [
         accessor: "probability",
     },
     {
+        header: "Sales Budget",
+        accessor: "sales_budget",
+    },
+    {
         header: "Est. Margin Reguler",
         accessor: "product_reg_margin",
     },
@@ -131,6 +135,7 @@ export const LeadByWeek = ({ start, end }) => {
             product_reg_margin: row.lead_service?.product_reg_margin || "-",
             product_reg_adhoc: row.lead_service?.product_adhoc_margin || "-",
             segment_name: row.segment?.name || "-",
+            sales_budget: row.sales_budget || 0,
         }
     });
     return (

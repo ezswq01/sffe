@@ -37,8 +37,9 @@ export const DatatableAsync = (props) => {
 
     const handleFetch = async ({ cancelToken = null }) => {
         setLoading(true);
+        const mark = url.indexOf("?") > -1 ? "&" : "?";
         const res = await fetchApi({
-            url: url + "?" + new URLSearchParams(filter),
+            url: url + mark + new URLSearchParams(filter).toString(),
             method: "GET",
             cancelToken: cancelToken,
         });
@@ -53,7 +54,7 @@ export const DatatableAsync = (props) => {
 
     useEffect(() => {
         handleFetch({});
-    }, [filter.page])
+    }, [filter.page, url])
 
     useEffect(() => {
 

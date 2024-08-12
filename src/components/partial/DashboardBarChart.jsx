@@ -31,7 +31,7 @@ export function DashboardBarChart({ data }) {
     return (
         <Card className="xl:col-span-6">
             <CardHeader>
-                <CardTitle>Product Quantity</CardTitle>
+                <CardTitle>Account Product Quantity</CardTitle>
             </CardHeader>
             <CardContent>
                 {

@@ -19,6 +19,7 @@ export const LeadTabPIC = ({ lead }) => {
         name: lead.pic?.name || "",
         contact: lead.pic?.contact || "",
         job_position: lead.pic?.job_position || "",
+        email: lead.pic?.email || "",
     });
 
     const {
@@ -42,6 +43,7 @@ export const LeadTabPIC = ({ lead }) => {
                     name: data.name,
                     contact: data.contact,
                     job_position: data.job_position,
+                    email: data.email,
                 }
             }
         });
@@ -76,6 +78,20 @@ export const LeadTabPIC = ({ lead }) => {
                             setData({
                                 ...data,
                                 contact: e.target.value
+                            });
+                        }}
+                    />
+                </div>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md ">Email</h4>
+                    <Input 
+                        placeholder="Enter your pic email here" 
+                        type="email"
+                        value={data.email}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                email: e.target.value
                             });
                         }}
                     />

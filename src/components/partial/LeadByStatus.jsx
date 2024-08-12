@@ -83,6 +83,10 @@ export const LeadByStatus = ({ status_id }) => {
             accessor: "probability",
         },
         {
+            header: "Sales Budget",
+            accessor: "sales_budget",
+        },
+        {
             header: "Est. Margin Reguler",
             accessor: "product_reg_margin",
         },
@@ -131,6 +135,7 @@ export const LeadByStatus = ({ status_id }) => {
             product_reg_adhoc: row.lead_service?.product_adhoc_margin || "-",
             segment_name: row.segment?.name || "-",
             disqualified_reason: row.disqualified_reason || "-",
+            sales_budget: row.sales_budget || 0,
         }
     });
     return (

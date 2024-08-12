@@ -7,7 +7,7 @@ import { BreadcrumbIo } from "@/components/ui/breadcrumb-io";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useLoading } from "@/store/global";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { fetchApi, monthlyOptions, roleOption } from "@/helpers/h";
 import { CustomSelect } from "@/components/ui/custom-select";
 import { useDataStore } from "@/store/data";
@@ -19,41 +19,33 @@ export function SalesBudgetEdit(item) {
 
     const navigate = useNavigate();
     const params = useParams();  
+    const searchParams = useSearchParams();
     const breadcrumb = useBreadcrumb((state) => state.salesBudgetEdit);
+    const currentYear = searchParams.at(0).get("year");
 
-    const [
-        inputData, 
-        setInputData
-    ] = useState({
+    const [ inputData, setInputData ] = useState({
         data: monthlyOptions.map((i) => ({
             month: i.value,
-            year: moment().year(),
+            year: currentYear,
             amount: 0
         })),
     });
 
-    const {
-        data,
-        setData
-    } = useFetch({
+    const { data, setData } = useFetch({
         method: "GET",
-        url: "/sales-budgets/" + params.id,
+        url: "/sales-budgets/" + params.id + "?year=" + currentYear,
         f: (d) => {
             setInputData({
                 data: monthlyOptions.map((i) => ({
+                    year: currentYear || moment().year(),
                     month: d?.sales_budgets?.find((j) => j.month == i.value)?.month || i.value,
-                    year: d?.sales_budgets?.find((j) => j.month == i.value)?.year || moment().year(),
                     amount: d?.sales_budgets?.find((j) => j.month == i.value)?.amount || 0
                 }))
             });
         }
     });
 
-    const {
-        postLoading,
-        postLoadingSet,
-        postLoadingUnset
-    } = useLoading();
+    const { postLoading, postLoadingSet, postLoadingUnset } = useLoading();
 
     const handleChange = (e) => {
         setInputData({

@@ -55,6 +55,12 @@ export const LeadReportTableHead = ({products}) => {
                 <th
                     className="px-3 py-1 font-normal border border-muted-foreground/50"
                     rowSpan={3}
+                >
+                    Sales Budget
+                </th>
+                <th
+                    className="px-3 py-1 font-normal border border-muted-foreground/50"
+                    rowSpan={3}
                     colSpan={1}
                 >
                     WIN Probability (%)

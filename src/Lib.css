@@ -12,7 +12,12 @@
     min-height: 200px;
     width: 100% !important;
 }
+
 .recharts-pie, 
 .recharts-pie * {
     outline: none !important;
+}
+
+.canvasjs-chart-credit {
+    display: none !important;
 }

@@ -56,6 +56,7 @@ export const LeadReportAll = () => {
                 "Total Ad Hoc", 
                 "Total Value", 
                 "Deployment Date", 
+                "Sales Budget.", 
                 "WIN Probability (%)",
                 "Est. Margin (%)",
                 "Segment",
@@ -226,6 +227,15 @@ export const LeadReportAll = () => {
                 r: 13,
                 c: (product.length + 2) + (product.length * 2 - 1) + 8
             }
+        }, {
+            s: {
+                r: 11, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 9
+            },
+            e: {
+                r: 13,
+                c: (product.length + 2) + (product.length * 2 - 1) + 9
+            }
         }]
 
         /* add data */
@@ -242,6 +252,7 @@ export const LeadReportAll = () => {
                 i.lead_service?.product_adhoc_val,
                 parseInt(i.lead_service?.product_adhoc_val) + parseInt(i.lead_service?.product_reg_val),
                 moment(i.lead_information?.deployment_date).format("YYYY-MM-DD"),
+                i.sales_budget,
                 i.probability || 0,
                 (i.lead_service?.product_reg_margin + i.lead_service?.product_adhoc_margin) / 2,
                 i.segment?.name || "-",

@@ -45,7 +45,7 @@ export function DashboardLineChart({ data }) {
     return (
         <Card className="xl:col-span-6">
             <CardHeader>
-                <CardTitle>Value This Month</CardTitle>
+                <CardTitle>Account Value per Week</CardTitle>
             </CardHeader>
             <CardContent>
                 {

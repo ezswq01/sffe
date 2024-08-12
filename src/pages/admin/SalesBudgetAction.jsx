@@ -10,7 +10,7 @@ import {
     DropdownMenuItem
 } from "@/components/ui/dropdown-menu";
 
-export const SalesBudgetAction = ({ data }) => {
+export const SalesBudgetAction = ({ data, year }) => {
 
     const { refreshDatatable } = useDatatableAsync();
 
@@ -26,7 +26,7 @@ export const SalesBudgetAction = ({ data }) => {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
                     <Link 
-                        to={"/admin/sales-budget/" + data.id + "/edit"}
+                        to={"/admin/sales-budget/" + data.id + "/edit?year=" + year}
                         className="flex gap-[8px] items-center w-full"
                     >
                         <PenSquare size="16" />

@@ -28,7 +28,7 @@ export const DashboardValueScoreCard = () => {
         <Card className="xl:col-span-12">
             <CardHeader className="pb-2">
                 <CardTitle>
-                    Score Card Value
+                    Account Value
                 </CardTitle>
             </CardHeader>
             <CardContent>

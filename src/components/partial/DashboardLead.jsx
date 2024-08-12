@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { paramDateFormatter } from "@/helpers/h";
+import { nFormatter, paramDateFormatter } from "@/helpers/h";
 import { useFetch } from "@/hooks/useFetch";
 import { useDataStore } from "@/store/data";
 import { Loader } from "lucide-react";
@@ -9,7 +9,7 @@ export const DashboardLead = () => {
     return (
         <Card className="xl:col-span-6">
             <CardHeader className="pb-5">
-                <CardTitle>Leads</CardTitle>
+                <CardTitle>Leads Value</CardTitle>
             </CardHeader>
             <CardContent>
                 <div className="grid md:grid-cols-3 gap-4">
@@ -27,7 +27,7 @@ export function ScoreCardLeads() {
         data: dashboardLead,
         setData: setDashboardLead
     } = useFetch({
-        url: "/dashboards/leads?" + new URLSearchParams({
+        url: "/dashboards/leads/value?" + new URLSearchParams({
             ...paramDateFormatter(
                 dashboardDateFilter?.from,
                 dashboardDateFilter?.to
@@ -46,47 +46,67 @@ export function ScoreCardLeads() {
 
     return (
         <Fragment>
-            <Card className="bg-blue-300/50">
+            <Card className="bg-[#8F9499]">
                 <CardHeader className="pb-2">
-                    <CardDescription className="text-primary">New</CardDescription>
-                    <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
-                        {dashboardLead.find((data) => data.id === 1)?.lead_count}
+                    <CardDescription className="text-white">New</CardDescription>
+                    <CardTitle className="text-4xl md:text-3xl lg:text-4xl text-white">
+                        {nFormatter(
+                            dashboardLead.find(
+                                (data) => data.id === 1
+                            )?.total_value
+                        )}
                     </CardTitle>
                 </CardHeader>
                 <CardContent></CardContent>
             </Card>
-            <Card className="bg-violet-300/50">
+            <Card className="bg-[#738699]">
                 <CardHeader className="pb-2">
-                    <CardDescription className="text-primary">Prospect</CardDescription>
-                    <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
-                        {dashboardLead.find((data) => data.id === 2)?.lead_count}
+                    <CardDescription className="text-white">Prospect</CardDescription>
+                    <CardTitle className="text-4xl md:text-3xl lg:text-4xl text-white">
+                        {nFormatter(
+                            dashboardLead.find(
+                                (data) => data.id === 2
+                            )?.total_value
+                        )}
                     </CardTitle>
                 </CardHeader>
                 <CardContent></CardContent>
             </Card>
-            <Card className="bg-yellow-300/50">
+            <Card className="bg-[#266099]">
                 <CardHeader className="pb-2">
-                    <CardDescription className="text-primary">Hot Prospect</CardDescription>
-                    <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
-                        {dashboardLead.find((data) => data.id === 3)?.lead_count}
+                    <CardDescription className="text-white">Hot Prospect</CardDescription>
+                    <CardTitle className="text-4xl md:text-3xl lg:text-4xl text-white">
+                        {nFormatter(
+                            dashboardLead.find(
+                                (data) => data.id === 3
+                            )?.total_value
+                        )}
                     </CardTitle>
                 </CardHeader>
                 <CardContent></CardContent>
             </Card>
-            <Card className="bg-red-300/50">
+            <Card className="bg-[#4D7399]">
                 <CardHeader className="pb-2">
-                    <CardDescription className="text-primary">Disqualified</CardDescription>
-                    <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
-                        {dashboardLead.find((data) => data.id === 4)?.lead_count}
+                    <CardDescription className="text-white">Disqualified</CardDescription>
+                    <CardTitle className="text-4xl md:text-3xl lg:text-4xl text-white">
+                        {nFormatter(
+                            dashboardLead.find(
+                                (data) => data.id === 4
+                            )?.total_value
+                        )}
                     </CardTitle>
                 </CardHeader>
                 <CardContent></CardContent>
             </Card>
-            <Card className="bg-green-300/50">
+            <Card className="bg-[#004D98]">
                 <CardHeader className="pb-2">
-                    <CardDescription className="text-primary">Account</CardDescription>
-                    <CardTitle className="text-4xl md:text-3xl lg:text-4xl">
-                        {dashboardLead.find((data) => data.id === 5)?.lead_count}
+                    <CardDescription className="text-white">Account</CardDescription>
+                    <CardTitle className="text-4xl md:text-3xl lg:text-4xl text-white">
+                        {nFormatter(
+                            dashboardLead.find(
+                                (data) => data.id === 5
+                            )?.total_value
+                        )}
                     </CardTitle>
                 </CardHeader>
                 <CardContent></CardContent>

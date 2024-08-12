@@ -53,7 +53,7 @@ export const LeadReportUserAll = () => {
                 "Reguler": parseInt(i.total_reguler),
                 "AdHoc": parseInt(i.total_adhoc),
                 "Total Value": parseInt(i.total_value),
-                "Sales Budget": parseInt(i.value_price),
+                "Sales Budget": parseInt(i.sales_budget),
                 "% Achievement": (i.total_leads_with_master_lead_id_5 / i.total_leads) * 100
             });
         });
@@ -65,7 +65,7 @@ export const LeadReportUserAll = () => {
             "Reguler": leadReport.reduce((acc, d) => acc + parseInt(d.total_reguler), 0),
             "AdHoc": leadReport.reduce((acc, d) => acc + parseInt(d.total_adhoc), 0),
             "Total Value": leadReport.reduce((acc, d) => acc + parseInt(d.total_value), 0),
-            "Sales Budget": leadReport.reduce((acc, d) => acc + parseInt(d.value_price), 0),
+            "Sales Budget": leadReport.reduce((acc, d) => acc + parseInt(d.sales_budget), 0),
             "% Achievement":
                 (leadReport.reduce(
                     (acc, d) => acc + parseInt(d.total_leads_with_master_lead_id_5),
@@ -228,7 +228,7 @@ export const LeadReportUserAll = () => {
                                         "border border-muted-foreground/50"
                                     )}
                                 >
-                                    {rupiah(d.value_price)}
+                                    {rupiah(d.sales_budget)}
                                 </td>
                                 <td
                                     className={cx(
@@ -290,7 +290,7 @@ export const LeadReportUserAll = () => {
                                 )}
                             >
                                 {rupiah(
-                                    leadReport.reduce((acc, d) => acc + parseInt(d.value_price), 0)
+                                    leadReport.reduce((acc, d) => acc + parseInt(d.sales_budget), 0)
                                 )}
                             </td>
                             <td
