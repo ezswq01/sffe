@@ -1,0 +1,273 @@
+import { LeadReportTableHead } from "@/components/partial/LeadReportTableHead";
+import { Button } from "@/components/ui/button";
+import { paramsFilterFormatter } from "@/helpers/h";
+import { useFetch } from "@/hooks/useFetch";
+import { useDataStore } from "@/store/data";
+import { Loader, Upload } from "lucide-react";
+import moment from "moment";
+import { utils, writeFile } from "xlsx";
+import { LeadReportTableBodyMonthlyDetail } from "./LeadReportTableBodyMonthlyDetail";
+import { LeadReportTableHeadMonthlyDetail } from "./LeadReportTableHeadMonthlyDetail";
+
+export const LeadReportIndividualDetail = () => {
+    const {product, rt, reportingDataFilter} = useDataStore();
+
+    const {data: leadReport} = useFetch({
+        url:
+            "/dashboards/leads/reporting/user-detail?" +
+            new URLSearchParams({
+                ...paramsFilterFormatter(reportingDataFilter),
+                user_ids: reportingDataFilter?.user_ids?.map((i) => i.value).join(",") || "",
+                branch_ids: reportingDataFilter?.branch_ids?.map((i) => i.value).join(",") || "",
+                region_ids: reportingDataFilter?.region_ids?.map((i) => i.value).join(",") || "",
+                segment_ids: reportingDataFilter?.segment_ids?.map((i) => i.value).join(",") || "",
+                product_ids: reportingDataFilter?.product_ids?.map((i) => i.value).join(",") || "",
+                master_lead_status_ids: reportingDataFilter?.master_lead_status_ids?.map((i) => i.value).join(",") || "",
+            }),
+        method: "GET",
+        dep: [rt]
+    });
+
+    if (!product || !leadReport) return <Loader className="w-3 h-3 animate-spin" />;
+
+    const handleExport = async () => {
+        /* fix headers */
+        const ws = utils.aoa_to_sheet([
+            ["Report Name:", "Branch Leads Report"],
+            ["Region:", reportingDataFilter?.region_ids?.map((i) => i.label).join(", ") || "All"],
+            ["Branch:", reportingDataFilter?.branch_ids?.map((i) => i.label).join(", ") || "All"],
+            ["Segment:", reportingDataFilter?.segment_ids?.map((i) => i.label).join(", ") || "All"],
+            ["Product:", reportingDataFilter?.product_ids?.map((i) => i.label).join(", ") || "All"],
+            ["Status:", reportingDataFilter?.master_lead_status_ids?.map((i) => i.label).join(", ") || "All"],
+            ["From:", reportingDataFilter.from],
+            ["To:", reportingDataFilter.to]
+        ]);
+
+        const header1 = [
+            [
+                "No", 
+                "Leads", 
+                "Qty", 
+                ...product.map((i) => "").slice(0, -1),
+                "Potential Value", 
+                ...product.map((i) => "").slice(0, -1),
+                "",
+                ...product.map((i) => "").slice(0, -1),
+                "Total Reguler", 
+                "Total Ad Hoc", 
+                "Total Value", 
+                "Sales Budget.", 
+                "Achievement (%)",
+                "Est. Margin (%)",
+            ]
+        ];
+
+        utils.sheet_add_json(ws, header1, {
+            origin: "A12",
+            skipHeader: true
+        });
+
+        const header2 = [
+            "", 
+            "", 
+            ...product.map((i) => ""), 
+            "Reguler",
+            ...product.map((i) => "").slice(0, -1), 
+            "Ad Hoc",
+            ...product.map((i) => "").slice(0, -1),
+        ]
+
+        utils.sheet_add_json(ws, [header2], {
+            origin: "A13",
+            skipHeader: true
+        });
+
+        const header3 = [
+            "", 
+            "", 
+            ...product.map((i) => i.name), 
+            ...product.map((i) => i.name), 
+            ...product.map((i) => i.name), 
+            "", 
+            "", 
+            "",
+            "" 
+        ]
+
+        utils.sheet_add_json(ws, [header3], {
+            origin: "A14",
+            skipHeader: true
+        });
+
+        var merge = [{
+            s: {
+                r: 12,
+                c: 7
+            },
+            e: {
+                r: 12,
+                c: (product.length + 6)
+            }
+        },{
+            s: {
+                r: 12,
+                c: (product.length + 7)
+            },
+            e: {
+                r: 12,
+                c: (product.length * 2 + 6)
+            }
+        },{
+            s: {
+                r: 11, 
+                c: 0
+            },
+            e: {
+                r: 13,
+                c: 0
+            }
+        },{
+            s: {
+                r: 11, 
+                c: 1
+            },
+            e: {
+                r: 13,
+                c: 1
+            }
+        },{
+            s: {
+                r: 11, 
+                c: 2
+            },
+            e: {
+                r: 12,
+                c: product.length + 1
+            }
+        },{
+            s: {
+                r: 11, 
+                c: product.length + 2
+            },
+            e: {
+                r: 11, 
+                c: (product.length + 2) + (product.length * 2 - 1)
+            }
+        },{
+            s: {
+                r: 11, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 1
+            },
+            e: {
+                r: 13,
+                c: (product.length + 2) + (product.length * 2 - 1) + 1
+            }
+        }, {
+            s: {
+                r: 11, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 2
+            },
+            e: {
+                r: 13,
+                c: (product.length + 2) + (product.length * 2 - 1) + 2
+            }
+        }, {
+            s: {
+                r: 11, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 3
+            },
+            e: {
+                r: 13,
+                c: (product.length + 2) + (product.length * 2 - 1) + 3
+            }
+        }, {
+            s: {
+                r: 11, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 4
+            },
+            e: {
+                r: 13,
+                c: (product.length + 2) + (product.length * 2 - 1) + 4
+            }
+        }, {
+            s: {
+                r: 11, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 5
+            },
+            e: {
+                r: 13,
+                c: (product.length + 2) + (product.length * 2 - 1) + 5
+            }
+        }, {
+            s: {
+                r: 11, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 6
+            },
+            e: {
+                r: 13,
+                c: (product.length + 2) + (product.length * 2 - 1) + 6
+            }
+        }]
+
+        /* add data */
+        const dataObj = leadReport;
+        const dataArr = [];
+        dataObj.map((i, k) => {
+            console.log(i);
+            dataArr.push([
+                k + 1,
+                i.name,
+                ...product.map((j) => i.product.find(p => p.product_id == j.id)?.product_reg_qty + i.product.find(p => p.product_id == j.id)?.product_adhoc_qty),
+                ...product.map((j) => i.product.find(p => p.product_id == j.id)?.product_reg_val),
+                ...product.map((j) => i.product.find(p => p.product_id == j.id)?.product_adhoc_val),
+                i.total_reguler,
+                i.total_adhoc,
+                parseInt(i.total_adhoc) + parseInt(i.total_reguler),
+                i.sales_budget,
+                i.achievement || 0,
+                (i.margin_reguler + i.margin_adhoc) / 2,
+            ]);
+        });
+
+        utils.sheet_add_json(ws, dataArr, {
+            origin: "A15",
+            skipHeader: true
+        });
+
+        /* add merges */
+        if (!ws["!merges"]) ws["!merges"] = [];
+        merge.forEach((m) => ws["!merges"].push(m));
+
+        /* generate workbook */
+        var wb = utils.book_new();
+        utils.book_append_sheet(wb, ws, "Sheet 1");
+
+        /* generate file and download */
+        const wbout = writeFile(wb, "leads_detail_" + moment().format("YYYYMMDD") + ".xlsx", {
+            bookType: "xlsx", bookSST: false, type: "array"
+        });
+    };
+
+    return (
+        <>
+            <div className="pb-4">
+                <Button
+                    size="default"
+                    variant="default"
+                    onClick={handleExport}
+                >
+                    <div className="flex items-center gap-2">
+                        <Upload className="w-4 h-4" />
+                        <span>Export</span>
+                    </div>
+                </Button>
+            </div>
+            <div className="overflow-x-auto">
+                <table className="w-full border-collapse rounded-md border border-muted-foreground/50">
+                    <LeadReportTableHeadMonthlyDetail products={product} />
+                    <LeadReportTableBodyMonthlyDetail data={leadReport} products={product} />
+                </table>
+            </div>
+        </>
+    );
+};

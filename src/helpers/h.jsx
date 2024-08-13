@@ -221,7 +221,9 @@ export function reportingOption() {
     return [
         {value: "all_leads", label: "Leads Detail"},
         {value: "monthly_summary", label: "Monthly Summary"},
+        {value: "monthly_detail", label: "Monthly Detail"},
         {value: "users", label: "Individual Summary"},
+        {value: "user_detail", label: "Individual Detail"},
     ];
 }
 

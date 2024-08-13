@@ -13,7 +13,7 @@ export const LeadReportMonthlySummary = () => {
 
     const {data: leadReport} = useFetch({
         url:
-            "/dashboards/leads/reporting/monthly-summary?" +
+            "/dashboards/leads/reporting/monthly-detail?" +
             new URLSearchParams({
                 ...paramsFilterFormatter(reportingDataFilter),
                 user_ids: reportingDataFilter?.user_ids?.map((i) => i.value).join(",") || "",
@@ -199,7 +199,12 @@ export const LeadReportMonthlySummary = () => {
                                         "border border-muted-foreground/50"
                                     )}
                                 >
-                                    {(d.total_leads_with_master_lead_id_5 / d.total_leads) * 100}%
+                                    {
+                                        d.total_leads_with_master_lead_id_5 === 0 
+                                        && d.total_leads === 0
+                                        ? 0 
+                                        : (d.total_leads_with_master_lead_id_5 / d.total_leads) * 100
+                                    }%
                                 </td>
                             </tr>
                         ))}

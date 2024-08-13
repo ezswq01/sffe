@@ -9,6 +9,8 @@ import { LeadReportAll } from "@/components/partial/LeadReportAll";
 import { LeadReportUser } from "@/components/partial/LeadReportUser";
 import { LeadReportUserAll } from "@/components/partial/LeadReportUserAll";
 import { LeadReportMonthlySummary } from "@/components/partial/LeadReportMonthlySummary";
+import { LeadReportMonthlyDetail } from "@/components/partial/LeadReportMonthlyDetail";
+import { LeadReportIndividualDetail } from "@/components/partial/LeadReportIndividualDetail";
 
 export const LeadReport = () => {
     const breadcrumb = useBreadcrumb((state) => state.leadReport);
@@ -76,6 +78,10 @@ export const LeadReport = () => {
                         <LeadReportAll />
                     ) : reportingDataFilter?.display_type == "monthly_summary" ? (
                         <LeadReportMonthlySummary />
+                    ) : reportingDataFilter?.display_type == "monthly_detail" ? (
+                        <LeadReportMonthlyDetail />
+                    ) : reportingDataFilter?.display_type == "user_detail" ? (
+                        <LeadReportIndividualDetail />
                     ) : reportingDataFilter?.display_type == "users" ? (
                         <LeadReportUserAll />
                     ) : (<span>Please select display type</span>)}
