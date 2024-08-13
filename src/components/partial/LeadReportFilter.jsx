@@ -10,6 +10,7 @@ import { Loader } from "lucide-react";
 import { CustomSelect } from "../ui/custom-select";
 import { useDataStore } from "@/store/data";
 import { reportingOption } from "@/helpers/h";
+import { Input } from "../ui/input";
 
 export const LeadReportFilter = ({date, setDate}) => {
 
@@ -65,47 +66,43 @@ export const LeadReportFilter = ({date, setDate}) => {
     };
 
     return (
-        <div className={cn("flex lg:flex-row flex-col flex-wrap gap-2")}>
-            <Popover>
-                <PopoverTrigger asChild>
-                    <Button
-                        id="date"
-                        variant={"outline"}
-                        className={cn(
-                            "justify-start text-left font-normal min-w-[280px]",
-                            !dataFilter?.from && "text-muted-foreground"
-                        )}
-                    >
-                        <CalendarIcon className="mr-2 h-4 w-4" />
-                        {dataFilter?.from && dataFilter?.to ? (
-                            <Fragment>
-                                {formatDate(dataFilter?.from)} -{" "}
-                                {formatDate(dataFilter?.to)}
-                            </Fragment>
-                        ) : (
-                            <span>Pick a date</span>
-                        )}
-                    </Button>
-                </PopoverTrigger>
-                <PopoverContent
-                    className="w-auto p-0"
-                    align="start"
-                >
-                    <Calendar
-                        initialFocus
-                        mode="range"
-                        numberOfMonths={2}
-                        defaultMonth={dataFilter?.from}
-                        selected={dataFilter}
-                        onSelect={(e) => {
-                            setDataFilter({
-                                ...dataFilter,
-                                ...e
-                            });
-                        }}
-                    />
-                </PopoverContent>
-            </Popover>
+        <div className={cn("flex lg:flex-row flex-col flex-wrap gap-2 items-center")}>
+            <div className="flex px-2 py-1 border rounded-md gap-2">
+                <span>From</span>
+                <input
+                    id="from-date"
+                    type="date"
+                    placeholder="From date"
+                    className="w-fit bg-white outline-none"
+                    value={dataFilter?.from ? (
+                        moment(dataFilter.from).format("YYYY-MM-DD")
+                    ) : ""}
+                    onChange={(e) => {
+                        setDataFilter({
+                            ...dataFilter,
+                            from: new Date(e.target.value)
+                        });
+                    }}
+                />
+            </div>
+            <div className="flex px-2 py-1 border rounded-md gap-2">
+                <span>To</span>
+                <input
+                    id="to-date"
+                    type="date"
+                    placeholder="To date"
+                    className="w-fit bg-white outline-none"
+                    value={dataFilter?.to ? (
+                        moment(dataFilter.to).format("YYYY-MM-DD")
+                    ) : ""}
+                    onChange={(e) => {
+                        setDataFilter({
+                            ...dataFilter,
+                            to: new Date(e.target.value)
+                        });
+                    }}
+                />
+            </div>
             <CustomSelect
                 className="w-[280px]"
                 options={reportingOption()}

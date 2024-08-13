@@ -12,6 +12,7 @@ import { useDataStore } from "@/store/data";
 import { priceType } from "@/helpers/h";
 import { CustomSelect } from "../ui/custom-select";
 import { useFetch } from "@/hooks/useFetch";
+import { Input } from "../ui/input";
 
 export const DashboardFilter = () => {
 
@@ -37,40 +38,43 @@ export const DashboardFilter = () => {
 
     return (
         <div className="xl:col-span-12">
-            <div className={cn("flex lg:flex-row flex-col flex-wrap gap-2")}>
-                <Popover>
-                    <PopoverTrigger asChild>
-                        <Button
-                            id="dashboardDateFilter"
-                            variant={"outline"}
-                            className={cn("justify-start text-left font-normal w-[280px]", !dashboardDateFilter && "text-muted-foreground")}>
-                            <CalendarIcon className="mr-2 h-4 w-4" />
-                            {dashboardDateFilter?.from ? (
-                                dashboardDateFilter.to ? (
-                                    <Fragment>
-                                        {formatDate(dashboardDateFilter.from)} - {formatDate(dashboardDateFilter.to)}
-                                    </Fragment>
-                                ) : (
-                                    formatDate(dashboardDateFilter.from)
-                                )
-                            ) : (
-                                <span>Pick a date</span>
-                            )}
-                        </Button>
-                    </PopoverTrigger>
-                    <PopoverContent
-                        className="w-auto p-0"
-                        align="start">
-                        <Calendar
-                            initialFocus
-                            mode="range"
-                            defaultMonth={dashboardDateFilter?.from}
-                            selected={dashboardDateFilter}
-                            onSelect={setDashboardDateFilter}
-                            numberOfMonths={2}
-                        />
-                    </PopoverContent>
-                </Popover>
+            <div className={cn("flex lg:flex-row flex-col flex-wrap gap-2 items-center")}>
+                <div className="flex px-2 py-1 border rounded-md gap-2 bg-white">
+                    <span>From</span>
+                    <input
+                        id="from-date"
+                        type="date"
+                        placeholder="From date"
+                        className="w-fit bg-white outline-none"
+                        value={dashboardDateFilter?.from ? (
+                            moment(dashboardDateFilter.from).format("YYYY-MM-DD")
+                        ) : ""}
+                        onChange={(e) => {
+                            setDashboardDateFilter({
+                                ...dashboardDateFilter,
+                                from: new Date(e.target.value)
+                            });
+                        }}
+                    />
+                </div>
+                <div className="flex px-2 py-1 border rounded-md gap-2 bg-white">
+                    <span>To</span>
+                    <input
+                        id="to-date"
+                        type="date"
+                        placeholder="To date"
+                        className="w-fit bg-white outline-none"
+                        value={dashboardDateFilter?.to ? (
+                            moment(dashboardDateFilter.to).format("YYYY-MM-DD")
+                        ) : ""}
+                        onChange={(e) => {
+                            setDashboardDateFilter({
+                                ...dashboardDateFilter,
+                                to: new Date(e.target.value)
+                            });
+                        }}
+                    />
+                </div>
                 <CustomSelect
                     options={priceType}
                     isClearable
