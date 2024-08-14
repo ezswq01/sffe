@@ -65,11 +65,6 @@ export const LeadTabNote =({ lead }) => {
                     />
                 </div>
             </div>
-            {
-                is('head_of_business_development')                  ||
-                is('business_development_and_commercial_director')  ||
-                is('admin')                                         ? (
-                    <>
                         <Separator className="my-6" />
                         <div className="flex justify-end">
                             <Button
@@ -96,9 +91,6 @@ export const LeadTabNote =({ lead }) => {
                                 )}
                             </Button>
                         </div>
-                    </>
-                ) : null 
-            }
         </div>
     );
 };

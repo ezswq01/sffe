@@ -33,13 +33,6 @@ export const LeadTabAddress = ({ lead }) => {
     } = useDataStore();
 
     const handleSubmit = async () => {
-        if (
-            !is('admin')                                         &&
-            !is('head_of_business_development')                  &&
-            !is('business_development_and_commercial_director')
-        ) {
-            return toast("You are not allowed to perform this action");
-        }
         postLoadingSet();
         const res = await fetchApi({
             url: "/leads/" + params.id,
@@ -177,11 +170,6 @@ export const LeadTabAddress = ({ lead }) => {
                     />
                 </div>
             </div>
-            {
-                is('head_of_business_development')                  ||
-                is('business_development_and_commercial_director')  ||
-                is('admin')                                         ? (
-                    <>
                         <Separator className="my-6" />
                         <div className="flex justify-end">
                             <Button
@@ -208,9 +196,6 @@ export const LeadTabAddress = ({ lead }) => {
                                 )}
                             </Button>
                         </div>
-                    </>
-                ) : null 
-            }
         </div>
     );
 };
