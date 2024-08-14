@@ -11,6 +11,7 @@ import { CustomSelect } from "../ui/custom-select";
 import { useDataStore } from "@/store/data";
 import { reportingOption } from "@/helpers/h";
 import { Input } from "../ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 
 export const LeadReportFilter = ({date, setDate}) => {
 
@@ -65,44 +66,75 @@ export const LeadReportFilter = ({date, setDate}) => {
         });
     };
 
+    const yearOptions = new Array(5).fill(0).map(
+        (_, i) => ({
+            value: moment().subtract(i, 'years').format("YYYY"),
+            label: moment().subtract(i, 'years').format("YYYY")
+        })
+    );
+
     return (
         <div className={cn("flex lg:flex-row flex-col flex-wrap gap-2 items-center")}>
-            <div className="flex px-2 py-1 border rounded-md gap-2">
-                <span>From</span>
-                <input
-                    id="from-date"
-                    type="date"
-                    placeholder="From date"
-                    className="w-fit bg-white outline-none"
-                    value={dataFilter?.from ? (
-                        moment(dataFilter.from).format("YYYY-MM-DD")
-                    ) : ""}
-                    onChange={(e) => {
+            {dataFilter?.display_type === 'monthly_summary' || dataFilter?.display_type === 'monthly_detail' ? (
+                <Select
+                    onValueChange={(v) => {
                         setDataFilter({
                             ...dataFilter,
-                            from: new Date(e.target.value)
+                            year: v
                         });
                     }}
-                />
-            </div>
-            <div className="flex px-2 py-1 border rounded-md gap-2">
-                <span>To</span>
-                <input
-                    id="to-date"
-                    type="date"
-                    placeholder="To date"
-                    className="w-fit bg-white outline-none"
-                    value={dataFilter?.to ? (
-                        moment(dataFilter.to).format("YYYY-MM-DD")
-                    ) : ""}
-                    onChange={(e) => {
-                        setDataFilter({
-                            ...dataFilter,
-                            to: new Date(e.target.value)
-                        });
-                    }}
-                />
-            </div>
+                >
+                    <SelectTrigger className="w-[280px]">
+                        <SelectValue placeholder="Select Year" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {yearOptions.map((y) => (
+                            <SelectItem key={y.value} value={y.value}>
+                                {y.label}
+                            </SelectItem>
+                        ))}
+                    </SelectContent>
+              </Select>
+            ) : (
+                <>
+                    <div className="flex px-2 py-1 border rounded-md gap-2">
+                        <span>From</span>
+                        <input
+                            id="from-date"
+                            type="date"
+                            placeholder="From date"
+                            className="w-fit bg-white outline-none"
+                            value={dataFilter?.from ? (
+                                moment(dataFilter.from).format("YYYY-MM-DD")
+                            ) : ""}
+                            onChange={(e) => {
+                                setDataFilter({
+                                    ...dataFilter,
+                                    from: new Date(e.target.value)
+                                });
+                            }}
+                        />
+                    </div>
+                    <div className="flex px-2 py-1 border rounded-md gap-2">
+                        <span>To</span>
+                        <input
+                            id="to-date"
+                            type="date"
+                            placeholder="To date"
+                            className="w-fit bg-white outline-none"
+                            value={dataFilter?.to ? (
+                                moment(dataFilter.to).format("YYYY-MM-DD")
+                            ) : ""}
+                            onChange={(e) => {
+                                setDataFilter({
+                                    ...dataFilter,
+                                    to: new Date(e.target.value)
+                                });
+                            }}
+                        />
+                    </div>
+                </>
+            )}
             <CustomSelect
                 className="w-[280px]"
                 options={reportingOption()}

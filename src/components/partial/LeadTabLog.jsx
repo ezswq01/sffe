@@ -37,14 +37,45 @@ export const LeadTabLog =({ lead }) => {
                                         onClick={() => {
                                             open({
                                                 html: (
-                                                    <pre>
-                                                        {JSON.stringify(log, null, 2)}
-                                                    </pre>
+                                                    <div className="grid grid-cols-2 gap-4">
+                                                        <div>
+                                                            <p className="text-sm uppercase font-bold">Type</p>
+                                                            <p className="text-sm">{log.type}</p>
+                                                        </div>
+                                                        <div>
+                                                            <p className="text-sm uppercase font-bold">Created At</p>
+                                                            <p className="text-sm">{moment(log.created_at).format("DD MMM YYYY HH:mm")}</p>
+                                                        </div>
+                                                        <div>
+                                                            <p className="text-sm uppercase font-bold">Message</p>
+                                                            <p className="text-sm">{log.message}</p>
+                                                        </div>
+                                                        <div>
+                                                            <p className="text-sm uppercase font-bold">Move Note</p>
+                                                            <p className="text-sm">{log.move_note || "No moving note found"}</p>
+                                                        </div>
+                                                        <div>
+                                                            <p className="text-sm uppercase font-bold">By</p>
+                                                            <p className="text-sm">{log.user.name}</p>
+                                                        </div>
+                                                        {log.disqualified_note && (
+                                                            <div>
+                                                                <p className="text-sm uppercase font-bold">Disqualified Note</p>
+                                                                <p className="text-sm text-destructive">{log.disqualified_note || "No disqualified note found"}</p>
+                                                            </div>
+                                                        )}
+                                                        {log.type === 'assign' && (
+                                                            <div>
+                                                                <p className="text-sm uppercase font-bold">Disqualified Note</p>
+                                                                <p className="text-sm text-destructive">{log.input.user_lead_assigned.map((u, i) => u.name).join(", ")}</p>
+                                                            </div>
+                                                        )}
+                                                    </div>
                                                 ),
                                                 state: true,
                                                 title: "Detail Logs",
                                                 description: "",
-                                                width: "600"
+                                                width: "768"
                                             })
                                         }}
                                     >

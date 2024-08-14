@@ -49,7 +49,7 @@ export function DashboardPieChartVersionTwo() {
     return (
         <Card className="xl:col-span-6">
             <CardHeader className="pb-5">
-                <CardTitle>Potential Segment</CardTitle>
+                <CardTitle>Account Segment</CardTitle>
             </CardHeader>
             <CardContent>
                 {!data ? (

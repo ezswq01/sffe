@@ -56,10 +56,10 @@ export const LeadReportTableBody = ({products, data}) => {
                             {rupiah(d.sales_budget)}
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
-                            {d.probability || 0}%
+                            {d.probability.toFixed(2) || 0}%
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
-                            {(d.lead_service?.product_reg_margin + d.lead_service?.product_adhoc_margin) / 2}%
+                            {((d.lead_service?.product_reg_margin + d.lead_service?.product_adhoc_margin) / 2).toFixed(2)}%
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
                             {d.segment?.name || "-"}

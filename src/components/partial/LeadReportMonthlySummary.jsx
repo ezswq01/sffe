@@ -200,10 +200,10 @@ export const LeadReportMonthlySummary = () => {
                                     )}
                                 >
                                     {
-                                        d.total_leads_with_master_lead_id_5 === 0 
+                                        (d.total_leads_with_master_lead_id_5 === 0 
                                         && d.total_leads === 0
                                         ? 0 
-                                        : (d.total_leads_with_master_lead_id_5 / d.total_leads) * 100
+                                        : (d.total_leads_with_master_lead_id_5 / d.total_leads) * 100).toFixed(2)
                                     }%
                                 </td>
                             </tr>

@@ -4,6 +4,7 @@ import { useModal } from "@/store/modal";
 import { useHideOverflow } from "@/hooks/useHideOverflow";
 import { useOutsideClick } from "@/hooks/useClickOutside";
 import { DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Button } from "./button";
 
 export const Modal = () => {
     const close = useModal((state) => state.close);
@@ -68,6 +69,14 @@ export const Modal = () => {
                         id="modal-content"
                         className="w-full">
                         <div className="bg-white p-6 rounded-lg">
+                            <Button
+                                size="sm"
+                                variant="secondary"
+                                className="float-end mb-6"
+                                onClick={close}
+                            >   
+                                Close
+                            </Button>
                             <h1 className="text-lg font-bold">{content.title}</h1>
                             <h6 className="text-sm text-muted-foreground mb-6">{content.description}</h6>
                             {content.html}

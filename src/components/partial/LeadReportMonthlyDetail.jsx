@@ -224,7 +224,7 @@ export const LeadReportMonthlyDetail = () => {
                 i.total_adhoc,
                 parseInt(i.total_adhoc) + parseInt(i.total_reguler),
                 i.sales_budget,
-                i.achievement || 0,
+                i.achievement.toFixed(2) || 0,
                 (i.margin_reguler + i.margin_adhoc) / 2,
             ]);
         });
