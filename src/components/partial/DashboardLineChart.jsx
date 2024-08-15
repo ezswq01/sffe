@@ -6,7 +6,7 @@ import { Loader } from "lucide-react";
 import { useFetch } from "@/hooks/useFetch";
 import moment from "moment";
 import { rupiah } from "@/lib/utils";
-import { nFormatter } from "@/helpers/h";
+import { nFormatter, paramDateFormatter } from "@/helpers/h";
 import { useDataStore } from "@/store/data";
 import { LeadByWeek } from "./LeadByWeek";
 
@@ -19,8 +19,10 @@ export function DashboardLineChart({ data }) {
         data: dashboardValueMonth,
     } = useFetch({
         url: "/dashboards/products/weeks?" + new URLSearchParams({
-            month: moment().format("MM"),
-            year: moment().format("YYYY"),
+            ...paramDateFormatter(
+                dashboardDateFilter?.from,
+                dashboardDateFilter?.to
+            ),
             user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
             branch_ids: dashboardDateFilter?.branch_ids?.map((i) => i.value).join(",") || "",
             region_ids: dashboardDateFilter?.region_ids?.map((i) => i.value).join(",") || "",
