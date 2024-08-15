@@ -113,7 +113,7 @@ export function DashboardLineChart({ data }) {
                                         : "total"
                                     }
                                     stroke="#004D98"
-                                    dot={<DotValue />}
+                                    // dot={<DotValue />}
                                     activeDot={{
                                         r: 8,
                                         onClick: handleClick
