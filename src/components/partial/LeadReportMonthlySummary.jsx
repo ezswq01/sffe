@@ -62,7 +62,7 @@ export const LeadReportMonthlySummary = () => {
             "AdHoc": leadReport.reduce((acc, d) => acc + parseInt(d.total_adhoc), 0),
             "Total Value": leadReport.reduce((acc, d) => acc + parseInt(d.total_value), 0),
             "Sales Budget": leadReport.reduce((acc, d) => acc + parseInt(d.sales_budget), 0),
-            "% Achievement": leadReport.reduce((acc, d) => acc + d.achievement, 0).toFixed(2) * 100
+            "% Achievement": (leadReport.reduce((acc, d) => acc + d.achievement, 0) * 100).toFixed(2)
         });
 
         utils.sheet_add_json(ws, dataArr, {
