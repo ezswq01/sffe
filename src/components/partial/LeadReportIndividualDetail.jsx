@@ -56,8 +56,6 @@ export const LeadReportIndividualDetail = () => {
                 "Total Reguler", 
                 "Total Ad Hoc", 
                 "Total Value", 
-                "Sales Budget.", 
-                "Achievement (%)",
                 "Est. Margin (%)",
             ]
         ];
@@ -189,24 +187,6 @@ export const LeadReportIndividualDetail = () => {
                 r: 13,
                 c: (product.length + 2) + (product.length * 2 - 1) + 4
             }
-        }, {
-            s: {
-                r: 11, 
-                c: (product.length + 2) + (product.length * 2 - 1) + 5
-            },
-            e: {
-                r: 13,
-                c: (product.length + 2) + (product.length * 2 - 1) + 5
-            }
-        }, {
-            s: {
-                r: 11, 
-                c: (product.length + 2) + (product.length * 2 - 1) + 6
-            },
-            e: {
-                r: 13,
-                c: (product.length + 2) + (product.length * 2 - 1) + 6
-            }
         }]
 
         /* add data */
@@ -223,8 +203,6 @@ export const LeadReportIndividualDetail = () => {
                 i.total_reguler,
                 i.total_adhoc,
                 parseInt(i.total_adhoc) + parseInt(i.total_reguler),
-                i.sales_budget,
-                i.achievement.toFixed(2) || 0,
                 (i.margin_reguler + i.margin_adhoc) / 2,
             ]);
         });

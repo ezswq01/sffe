@@ -54,12 +54,6 @@ export const LeadReportTableBodyMonthlyDetail = ({products, data}) => {
                             )}
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
-                            {rupiah(d.sales_budget)}
-                        </td>
-                        <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
-                            {d.achievement.toFixed(2) || 0}%
-                        </td>
-                        <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
                             {((d.margin_reguler + d.margin_adhoc) / 2).toFixed(2)}%
                         </td>
                     </tr>
