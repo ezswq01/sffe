@@ -57,11 +57,11 @@ export function DashboardLineChart({ data }) {
                         <ResponsiveContainer width="100%" height={350}>
                             <LineChart data={dashboardValueMonth}>
                                 <CartesianGrid strokeDasharray="3 3" />
-                                <XAxis dataKey="week" tickFormatter={
+                                {/* <XAxis dataKey="week" tickFormatter={
                                     (value) => {
-                                        return "W: " + value;
+                                        return value;
                                     }
-                                } />
+                                } /> */}
                                 <YAxis 
                                     style={{
                                         fontSize: "0.75rem"
