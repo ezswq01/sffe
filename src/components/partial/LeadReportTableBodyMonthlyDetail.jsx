@@ -6,6 +6,7 @@ export const LeadReportTableBodyMonthlyDetail = ({products, data}) => {
     return (
         <tbody>
             {data.map((d, i) => {
+                console.log(d);
                 return (
                     <tr key={i}>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50">

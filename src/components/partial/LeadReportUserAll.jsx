@@ -54,9 +54,11 @@ export const LeadReportUserAll = () => {
                 "AdHoc": parseInt(i.total_adhoc),
                 "Total Value": parseInt(i.total_value),
                 "Sales Budget": parseInt(i.sales_budget),
-                "% Achievement": (i.total_leads_with_master_lead_id_5 / i.total_leads) * 100
+                "% Achievement": i.achievement?.toFixed(2) || 0
             });
         });
+
+        console.log(leadReport);
 
         dataArr.push({
             "Region": "",
@@ -66,14 +68,7 @@ export const LeadReportUserAll = () => {
             "AdHoc": leadReport.reduce((acc, d) => acc + parseInt(d.total_adhoc), 0),
             "Total Value": leadReport.reduce((acc, d) => acc + parseInt(d.total_value), 0),
             "Sales Budget": leadReport.reduce((acc, d) => acc + parseInt(d.sales_budget), 0),
-            "% Achievement":
-                (leadReport.reduce(
-                    (acc, d) => acc + parseInt(d.total_leads_with_master_lead_id_5),
-                    0
-                ) /
-                leadReport.reduce(
-                    (acc, d) => acc + parseInt(d.total_leads), 0
-                )) * 100
+            "% Achievement": leadReport.reduce((acc, d) => acc + d.achievement, 0)?.toFixed(2)
         });
 
         utils.sheet_add_json(ws, dataArr, {
@@ -236,7 +231,7 @@ export const LeadReportUserAll = () => {
                                         "border border-muted-foreground/50"
                                     )}
                                 >
-                                    {(d.total_leads_with_master_lead_id_5 / d.total_leads) * 100}%
+                                    {d.achievement?.toFixed(2)}%
                                 </td>
                             </tr>
                         ))}
@@ -299,19 +294,8 @@ export const LeadReportUserAll = () => {
                                     "border border-muted-foreground/50"
                                 )}
                             >
-                                {(
-                                    (leadReport.reduce(
-                                        (acc, d) =>
-                                            acc + parseInt(d.total_leads_with_master_lead_id_5),
-                                        0
-                                    ) /
-                                        leadReport.reduce(
-                                            (acc, d) => acc + parseInt(d.total_leads),
-                                            0
-                                        )) *
-                                    100
-                                ).toFixed(2)}
-                                %
+                                {console.log(leadReport)}
+                                {leadReport.reduce((acc, d) => acc + d.achievement, 0)?.toFixed(2)}%
                             </td>
                         </tr>
                     </tbody>
