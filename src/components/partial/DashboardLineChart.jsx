@@ -57,11 +57,11 @@ export function DashboardLineChart({ data }) {
                         <ResponsiveContainer width="100%" height={350}>
                             <LineChart data={dashboardValueMonth}>
                                 <CartesianGrid strokeDasharray="3 3" />
-                                <XAxis dataKey="week" tickFormatter={
+                                {/* <XAxis dataKey="week" tickFormatter={
                                     (value) => {
                                         return "Week" + value;
                                     }
-                                } />
+                                } /> */}
                                 <YAxis 
                                     style={{
                                         fontSize: "0.75rem"
@@ -113,7 +113,7 @@ export function DashboardLineChart({ data }) {
                                         : "total"
                                     }
                                     stroke="#004D98"
-                                    // dot={<DotValue />}
+                                    dot={<DotValue />}
                                     activeDot={{
                                         r: 8,
                                         onClick: handleClick
