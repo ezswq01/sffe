@@ -255,7 +255,7 @@ export const LeadReportMonthlySummary = () => {
                                     "border border-muted-foreground/50"
                                 )}
                             >
-                                {leadReport.reduce((acc, d) => acc + d.achievement, 0).toFixed(2) * 100}%
+                                {(leadReport.reduce((acc, d) => acc + d.achievement, 0) * 100).toFixed(2)}%
                             </td>
                         </tr>
                     </tbody>
