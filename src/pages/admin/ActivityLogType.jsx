@@ -45,8 +45,8 @@ export const ActivityLogType = () => {
             <BreadcrumbIo breadcrumbs={breadcrumb} />
             <Card>
                 <CardHeader>
-                    <CardTitle>Disqualified Reasons</CardTitle>
-                    <CardDescription>List of disqualified reasons in our application</CardDescription>
+                    <CardTitle>Activity Types</CardTitle>
+                    <CardDescription>List of activity types in our application</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <div className="mb-5">
@@ -57,7 +57,7 @@ export const ActivityLogType = () => {
                             onClick={() => navigate("/admin/activity-log-type/create")}
                         >
                             <Plus className="w-[12px] md:w-[14px] aspect-square" />
-                            Add New Disqualified Reason
+                            Add New Activity Type
                         </Button>
                     </div>
                     <DatatableAsync
