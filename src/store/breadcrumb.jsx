@@ -1,6 +1,52 @@
 import { create } from "zustand";
 
 export const useBreadcrumb = create((set, get) => ({
+    activityLogType: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Activity Log Type"
+        }
+    ],
+    activityLogTypeCreate: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Activity Log Type",
+            link: "/admin/activity-log-type",
+            seperator: true
+        },
+        {
+            label: "Create"
+        }
+    ],
+    activityLogTypeEdit: (id) => {
+        return [
+            {
+                label: "Dashboard",
+                link: "/admin/dashboard",
+                seperator: true
+            },
+            {
+                label: "Activity Log Type",
+                link: "/admin/activity-log-type",
+                seperator: true
+            },
+            {
+                label: id,
+                seperator: true
+            },
+            {
+                label: "Edit"
+            }
+        ];
+    },
     category: [
         {
             label: "Dashboard",

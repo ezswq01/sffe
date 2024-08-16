@@ -49,6 +49,9 @@ import { SegmentEdit } from "./pages/admin/SegmentEdit";
 import { Category } from "./pages/admin/Category";
 import { CategoryCreate } from "./pages/admin/CategoryCreate";
 import { CategoryEdit } from "./pages/admin/CategoryEdit";
+import { ActivityLogTypeCreate } from "./pages/admin/ActivityLogTypeCreate";
+import { ActivityLogTypeEdit } from "./pages/admin/ActivityLogTypeEdit";
+import { ActivityLogType } from "./pages/admin/ActivityLogType";
 
 const router = createBrowserRouter([
     {
@@ -243,6 +246,23 @@ const router = createBrowserRouter([
                                     {
                                         path: ":id/edit",
                                         element: <BranchEdit />
+                                    },
+                                ]
+                            },
+                            {
+                                path: "activity-log-type",
+                                children: [
+                                    {
+                                        path: "",
+                                        element: <ActivityLogType />
+                                    },
+                                    {
+                                        path: "create",
+                                        element: <ActivityLogTypeCreate />
+                                    },
+                                    {
+                                        path: ":id/edit",
+                                        element: <ActivityLogTypeEdit />
                                     },
                                 ]
                             },

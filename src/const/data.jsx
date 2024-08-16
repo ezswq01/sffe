@@ -55,6 +55,11 @@ export const menu = [
                 isShow: true
             },
             {
+                title: "Activity Log Type",
+                link: "/admin/activity-log-type",
+                isShow: true
+            },
+            {
                 title: "Disqualified Reason",
                 link: "/admin/disqualified-reason",
                 isShow: true
