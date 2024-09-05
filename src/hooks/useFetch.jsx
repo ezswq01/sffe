@@ -16,7 +16,7 @@ export const useFetch = ({
     f = (res) => res,
     rf = (res) => res,
     condition = true
-}) => {
+}, onLoad = () => {}) => {
     const [data, setData] = useState(null)
     useEffect(() => {
         rf();
@@ -35,6 +35,7 @@ export const useFetch = ({
                 })
                 f(dataKey(res));
                 setData(dataKey(res));
+                onLoad(dataKey(res));
             } catch (error) {
                 console.log(error);
                 toast.error("Server error. Please contact your admin.");

@@ -46,29 +46,29 @@ export const LeadShow = () => {
                     <div className="bg-white p-4 rounded-lg grid gap-5">
                         <h1 className="font-bold text-lg mb-5">{lead.title}</h1>
                         <Tabs defaultValue="lead">
-                            <TabsList className="flex items-center justify-start flex-wrap h-auto space-y-1">
-                                <TabsTrigger className="min-w-[150px]" value="lead">
+                            <TabsList className="flex items-center justify-start flex-wrap h-auto gap-2">
+                                <TabsTrigger className="min-w-[150px] justify-start border" value="lead">
                                     <span className="font-medium">Lead</span>
                                 </TabsTrigger>
-                                <TabsTrigger className="min-w-[150px]" value="address">
+                                <TabsTrigger className="min-w-[150px] justify-start border" value="address">
                                     <span className="font-medium">Address</span>
                                 </TabsTrigger>
-                                <TabsTrigger className="min-w-[150px]" value="pic">
+                                <TabsTrigger className="min-w-[150px] justify-start border" value="pic">
                                     <span className="font-medium">PIC</span>
                                 </TabsTrigger>
-                                <TabsTrigger className="min-w-[150px]" value="information">
+                                <TabsTrigger className="min-w-[150px] justify-start border" value="information">
                                     <span className="font-medium">Information</span>
                                 </TabsTrigger>
-                                <TabsTrigger className="min-w-[150px]" value="myNotes">
+                                <TabsTrigger className="min-w-[150px] justify-start border" value="myNotes">
                                     <span className="font-medium">My Notes</span>
                                 </TabsTrigger>
-                                <TabsTrigger className="min-w-[150px]" value="servicePrice">
+                                <TabsTrigger className="min-w-[150px] justify-start border" value="servicePrice">
                                     <span className="font-medium">Service Price</span>
                                 </TabsTrigger>
-                                <TabsTrigger className="min-w-[150px]" value="activityLog">
+                                <TabsTrigger className="min-w-[150px] justify-start border" value="activityLog">
                                     <span className="font-medium">Activity Logs</span>
                                 </TabsTrigger>
-                                <TabsTrigger className="min-w-[150px]" value="log">
+                                <TabsTrigger className="min-w-[150px] justify-start border" value="log">
                                     <span className="font-medium">Logs</span>
                                 </TabsTrigger>
                             </TabsList>

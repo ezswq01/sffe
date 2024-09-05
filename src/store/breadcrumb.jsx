@@ -93,6 +93,52 @@ export const useBreadcrumb = create((set, get) => ({
             }
         ];
     },
+    company: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Company"
+        }
+    ],
+    companyCreate: [
+        {
+            label: "Dashboard",
+            link: "/admin/dashboard",
+            seperator: true
+        },
+        {
+            label: "Company",
+            link: "/admin/company",
+            seperator: true
+        },
+        {
+            label: "Create"
+        }
+    ],
+    companyEdit: (id) => {
+        return [
+            {
+                label: "Dashboard",
+                link: "/admin/dashboard",
+                seperator: true
+            },
+            {
+                label: "Company",
+                link: "/admin/company",
+                seperator: true
+            },
+            {
+                label: id,
+                seperator: true
+            },
+            {
+                label: "Edit"
+            }
+        ];
+    },
     segment: [
         {
             label: "Dashboard",

@@ -17,7 +17,7 @@ export const menu = [
         isShow: true
     },
     {
-        title: "Report",
+        title: "Staging Leads",
         link: "/admin/lead-report",
         icon: <File className="h-4 w-4" />,
         isShow: true
@@ -92,6 +92,11 @@ export const menu = [
             {
                 title: "Category",
                 link: "/admin/category",
+                isShow: true
+            },
+            {
+                title: "Company",
+                link: "/admin/company",
                 isShow: true
             },
         ],

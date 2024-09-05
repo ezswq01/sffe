@@ -30,7 +30,8 @@ export const LeadTabInformation = ({ lead }) => {
         quotation_number: lead.information?.quotation_number || "",
         deployment_date: lead.information?.deployment_date || "",
         product_id: lead.product_id || "",
-        segment_id: lead.segment_id || ""
+        company_id: lead.company_id || "",
+        segment_id: lead.segment_id || "",
     });
 
     const {
@@ -48,25 +49,31 @@ export const LeadTabInformation = ({ lead }) => {
         url: "/products/search?",
     });
 
+    const {data: company, setData: setCompany} = useFetch({
+        method: "GET",
+        url: "/companies/list?",
+    });
+
     const handleSubmit = async () => {
         postLoadingSet();
         const res = await fetchApi({
-            url: "/leads/" + params.id,
-            method: "PUT",
-            data: {
-            title: lead.title,
-            category_id: lead.category_id,
-            segment_id: lead.segment_id,
-            product_id: data.product_id,
-            lead_status_id: lead.master_lead_status_id,
-            lead_information_id: lead.lead_information_id,
-            information: {
-            sub_client_name: data.sub_client_name,
-            business_line: data.business_line,
-            project_title: data.project_title,
-            quotation_number: data.quotation_number,
-            deployment_date: data.deployment_date ? moment(data.deployment_date).format("YYYY-MM-DD HH:mm:ss") : null
-            }
+                url: "/leads/" + params.id,
+                method: "PUT",
+                data: {
+                title: lead.title,
+                category_id: lead.category_id,
+                segment_id: data.segment_id,
+                product_id: data.product_id,
+                company_id: data.company_id,
+                lead_status_id: lead.master_lead_status_id,
+                lead_information_id: lead.lead_information_id,
+                information: {
+                    sub_client_name: data.sub_client_name,
+                    business_line: data.business_line,
+                    project_title: data.project_title,
+                    quotation_number: data.quotation_number,
+                    deployment_date: data.deployment_date ? moment(data.deployment_date).format("YYYY-MM-DD HH:mm:ss") : null
+                }
             }
         });
         postLoadingUnset();
@@ -78,6 +85,26 @@ export const LeadTabInformation = ({ lead }) => {
     return (
         <div className="p-6 border mt-6 rounded-lg">
             <div className="grid md:grid-cols-2 grid-cols-1 gap-6">
+                <div className="grid gap-4 mx-1">
+                    <h4 className="text-md">Company</h4>
+                    <CustomSelect
+                        options={toSelect(company)}
+                        isClearable
+                        placeholder="Select company"
+                        menuPlacement="auto"
+                        value={
+                            company ? toSelect(company)?.find((s) => {
+                                return s.value == data.company_id
+                            }) : null
+                        }
+                        onChange={(v) => {
+                            setData({
+                                ...data,
+                                company_id: v?.value
+                            });
+                        }}
+                    />
+                </div>
                 <div className="grid gap-4 mx-1">
                     <h4 className="text-md">Product</h4>
                     <CustomSelect
@@ -183,32 +210,32 @@ export const LeadTabInformation = ({ lead }) => {
                     />
                 </div>
             </div>
-                        <Separator className="my-6" />
-                        <div className="flex justify-end">
-                            <Button
-                                className="flex gap-2"
-                                onClick={handleSubmit}
-                                disabled={postLoading}
-                            >
-                                {postLoading ? (
-                                    <>
-                                        <Loader
-                                            strokeWidth="4"
-                                            className="animate-spin w-4 h-4"
-                                        />
-                                        Saving...
-                                    </>
-                                ) : (
-                                    <>
-                                        <Plus
-                                            strokeWidth="4"
-                                            className="w-4 h-4"
-                                        />
-                                        Save
-                                    </>
-                                )}
-                            </Button>
-                        </div>
+            <Separator className="my-6" />
+            <div className="flex justify-end">
+                <Button
+                    className="flex gap-2"
+                    onClick={handleSubmit}
+                    disabled={postLoading}
+                >
+                    {postLoading ? (
+                        <>
+                            <Loader
+                                strokeWidth="4"
+                                className="animate-spin w-4 h-4"
+                            />
+                            Saving...
+                        </>
+                    ) : (
+                        <>
+                            <Plus
+                                strokeWidth="4"
+                                className="w-4 h-4"
+                            />
+                            Save
+                        </>
+                    )}
+                </Button>
+            </div>
         </div>
     );
 };

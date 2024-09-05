@@ -52,6 +52,9 @@ import { CategoryEdit } from "./pages/admin/CategoryEdit";
 import { ActivityLogTypeCreate } from "./pages/admin/ActivityLogTypeCreate";
 import { ActivityLogTypeEdit } from "./pages/admin/ActivityLogTypeEdit";
 import { ActivityLogType } from "./pages/admin/ActivityLogType";
+import { Company } from "./pages/admin/Company";
+import { CompanyCreate } from "./pages/admin/CompanyCreate";
+import { CompanyEdit } from "./pages/admin/CompanyEdit";
 
 const router = createBrowserRouter([
     {
@@ -195,6 +198,23 @@ const router = createBrowserRouter([
                                     {
                                         path: ":id/edit",
                                         element: <SegmentEdit/>
+                                    },
+                                ]
+                            },
+                            {
+                                path: "company",
+                                children: [
+                                    {
+                                        path: "",
+                                        element: <Company />
+                                    },
+                                    {
+                                        path: "create",
+                                        element: <CompanyCreate />
+                                    },
+                                    {
+                                        path: ":id/edit",
+                                        element: <CompanyEdit/>
                                     },
                                 ]
                             },

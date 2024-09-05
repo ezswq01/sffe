@@ -98,30 +98,18 @@ export function StatusMove({ id }) {
                     onChange={(v) => {
                         setData({
                             ...data,
-                            lead_status_id: v?.value
-                        });
-                    }}
-                />
-            </div>
-            <div className="grid gap-4 mx-1">
-                <Label
-                    htmlFor="probability"
-                    className="required"
-                >
-                    WIN Probability
-                </Label>
-                <CustomSelect
-                    options={toSelect(winProbability, "value", "name")}
-                    isClearable
-                    placeholder="Select WIN Probability"
-                    menuPlacement="auto"
-                    value={toSelect(winProbability, "value", "name")?.find((s) => {
-                        return s.value == data.probability;
-                    })}
-                    onChange={(v) => {
-                        setData({
-                            ...data,
-                            probability: v?.value
+                            lead_status_id: v?.value,
+                            probability: v?.value === 1
+                                ? "20"
+                                : v?.value === 2
+                                ? "40"
+                                : v?.value === 3
+                                ? "60"
+                                : v?.value === 4
+                                ? "0"
+                                : v?.value === 5
+                                ? "100"
+                                : "0"
                         });
                     }}
                 />

@@ -22,10 +22,9 @@ export function LeadCreate(item) {
     const navigate = useNavigate();
     const breadcrumb = useBreadcrumb((state) => state.leadCreate);
 
-    const [
-        inputData, 
-        setInputData
-    ] = useState({
+    const { setLead, setTriggerLead, triggerLead } = useDataStore();
+    const { postLoading, postLoadingSet, postLoadingUnset } = useLoading();
+    const [ inputData, setInputData ] = useState({
         title: "",
         first_name: "",
         last_name: "",
@@ -35,58 +34,33 @@ export function LeadCreate(item) {
         segment_id: null,
         assigned_user: null,
         is_published: true,
-        lead_status_id: 1
+        lead_status_id: 1,
+        information: {
+            sub_client_name: ""
+        },
+        service: {
+            category: "adhoc"
+        }
     });
 
-    const {
-        setLead,
-        setTriggerLead,
-        triggerLead,
-        segment,
-        setSegment,
-        product,
-        setProduct,
-        category,
-        setCategory
-    } = useDataStore();
+    const { data: company } = useFetch({
+        method: "GET",
+        url: "/companies/list?",
+    });
 
-    const {
-        postLoading,
-        postLoadingSet,
-        postLoadingUnset
-    } = useLoading();
-
-    useFetch({
+    const { data: segment } = useFetch({
         method: "GET",
         url: "/segments/list?",
-        condition: !segment,
-        f: (d) => {
-            if (!segment) {
-                setSegment(d);
-            }
-        }
     });
 
-    useFetch({
+    const { data: category } = useFetch({
         method: "GET",
         url: "/categories/list?",
-        condition: !category,
-        f: (d) => {
-            if (!category) {
-                setCategory(d);
-            }
-        }
     });
 
-    useFetch({
+    const { data: product } = useFetch({
         method: "GET",
         url: "/products/search?",
-        condition: !product,
-        f: (d) => {
-            if (!product) {
-                setProduct(d);
-            }
-        }
     });
 
     const { data: user } = useFetch({
@@ -127,8 +101,14 @@ export function LeadCreate(item) {
         || !product
     ) return <Loader className="w-3 h-3 animate-spin" />;
 
+    const leadServiceOptions = [
+        {value: "adhoc", label: "Adhoc"},
+        {value: "reg", label: "Reguler"},
+        {value: "both", label: "Both"},
+    ]
+
     return (
-        <div className="max-w-[768px] mx-auto w-full grid gap-4 md:gap-8">
+        <div className="max-w-[1200px] mx-auto w-full grid gap-4 md:gap-8">
             <BreadcrumbIo breadcrumbs={breadcrumb} />
             <Card>
                 <CardHeader>
@@ -136,8 +116,8 @@ export function LeadCreate(item) {
                     <CardDescription>* Required</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div className="grid gap-4 mx-1">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div className="flex flex-col gap-4 mx-1">
                             <Label
                                 htmlFor="title"
                                 className="required"
@@ -152,7 +132,7 @@ export function LeadCreate(item) {
                                 onChange={handleChange}
                             />
                         </div>
-                        <div className="grid gap-4 mx-1">
+                        <div className="flex flex-col gap-4 mx-1">
                             <Label
                                 htmlFor="first_name"
                                 className="required"
@@ -167,7 +147,7 @@ export function LeadCreate(item) {
                                 onChange={handleChange}
                             />
                         </div>
-                        <div className="grid gap-4 mx-1">
+                        <div className="flex flex-col gap-4 mx-1">
                             <Label
                                 htmlFor="last_name"
                                 className="required"
@@ -182,8 +162,8 @@ export function LeadCreate(item) {
                                 onChange={handleChange}
                             />
                         </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="email">Email</Label>
+                        <div className="flex flex-col gap-4 mx-1">
+                            <Label className="required" htmlFor="email">Email</Label>
                             <Input
                                 id="email"
                                 name="email"
@@ -193,8 +173,27 @@ export function LeadCreate(item) {
                                 onChange={handleChange}
                             />
                         </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="">Product</Label>
+                        <div className="flex flex-col gap-4 mx-1">
+                            <Label className="required" htmlFor="sub_client_name">Sub Client Name</Label>
+                            <Input
+                                id="sub_client_name"
+                                name="sub_client_name"
+                                type="text"
+                                placeholder="Enter sub client name"
+                                value={inputData.information?.sub_client_name || ""}
+                                onChange={(e) => {
+                                    setInputData({
+                                        ...inputData,
+                                        information: {
+                                            ...inputData.information,
+                                            sub_client_name: e.target.value
+                                        }
+                                    });
+                                }}
+                            />
+                        </div>
+                        <div className="flex flex-col gap-4 mx-1">
+                            <Label className="required" htmlFor="">Product</Label>
                             <CustomSelect
                                 options={toSelect(product)}
                                 isClearable
@@ -213,8 +212,8 @@ export function LeadCreate(item) {
                                 }}
                             />
                         </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="">Segment</Label>
+                        <div className="flex flex-col gap-4 mx-1">
+                            <Label className="required" htmlFor="">Segment</Label>
                             <CustomSelect
                                 options={toSelect(segment)}
                                 isClearable
@@ -233,8 +232,8 @@ export function LeadCreate(item) {
                                 }}
                             />
                         </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="">Category</Label>
+                        <div className="flex flex-col gap-4 mx-1">
+                            <Label className="required" htmlFor="">Category</Label>
                             <CustomSelect
                                 options={toSelect(category)}
                                 isClearable
@@ -253,8 +252,8 @@ export function LeadCreate(item) {
                                 }}
                             />
                         </div>
-                        <div className="grid gap-4 mx-1">
-                            <Label htmlFor="">Assign Users</Label>
+                        <div className="flex flex-col gap-4 mx-1">
+                            <Label className="required" htmlFor="">Assign Users</Label>
                             <CustomSelect
                                 options={toSelect(user)}
                                 value={inputData?.user_ids || []}
@@ -269,6 +268,62 @@ export function LeadCreate(item) {
                                     });
                                 }}
                             />
+                        </div>
+                        <div className="flex flex-col gap-4 mx-1">
+                            <Label className="required" htmlFor="">Service Category</Label>
+                            <CustomSelect
+                                options={leadServiceOptions}
+                                isClearable
+                                placeholder="Select Category"
+                                menuPlacement="auto"
+                                value={
+                                    leadServiceOptions ? leadServiceOptions?.find((s) => {
+                                        return s.value == inputData.service?.category
+                                    }) : null
+                                }
+                                onChange={(v) => {
+                                    setInputData({
+                                        ...inputData,
+                                        service: {
+                                            ...inputData.service,
+                                            category: v?.value
+                                        }
+                                    });
+                                }}
+                            />
+                        </div>
+                        <div className="flex flex-col gap-4 mx-1">
+                            <Label className="required" htmlFor="">Company</Label>
+                            <div className="flex flex-col">
+                                <CustomSelect
+                                    options={toSelect(company)}
+                                    isClearable
+                                    placeholder="Select company"
+                                    menuPlacement="auto"
+                                    value={
+                                        company ? toSelect(company)?.find((s) => {
+                                            return s.value == inputData.company_id
+                                        }) : null
+                                    }
+                                    onChange={(v) => {
+                                        setInputData({
+                                            ...inputData,
+                                            company_id: v?.value
+                                        });
+                                    }}
+                                />
+                                <span className="text-xs text-muted-foreground">
+                                    Can't find your company?<Button
+                                        variant="link"
+                                        className="text-blue-500 text-xs px-1"
+                                        onClick={() => {
+                                            navigate("/admin/company/create");
+                                        }}
+                                    >
+                                        Create Company
+                                    </Button>
+                                </span>
+                            </div>
                         </div>
                     </div>
                 </CardContent>

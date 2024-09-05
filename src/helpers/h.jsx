@@ -82,7 +82,7 @@ export const fetchApi = async ({
         }
 
         // validation
-        if (error.response?.status == 422) {
+        if (error.response?.status == 422 && error.response.data.messages) {
             for (let key in error.response.data.messages) {
                 Object.values(error.response.data.messages[key]).map((m) => {
                     toast(
@@ -104,6 +104,26 @@ export const fetchApi = async ({
                     );
                 });
             }
+            return;
+        }
+
+        // validation
+        if (error.response?.status == 422 && error.response.data.error) {
+            Object.values(error.response.data.error).map((m) => {
+                toast(
+                    <div className="flex items-start gap-12 capitalize">
+                        <CircleAlert
+                            size="18"
+                            strokeWidth="2"
+                            className="text-red-500 mt-[1px]"
+                        />
+                        <div className="min-w-250 max-w-250">{m[0]}</div>
+                    </div>,
+                    {
+                        position: "top-right",
+                    }
+                );
+            });
             return;
         }
 

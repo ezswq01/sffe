@@ -71,7 +71,7 @@ export const LeadReport = () => {
             </Card>
             <Card className="whitespace-nowrap">
                 <CardHeader>
-                    <CardTitle>Lead Report</CardTitle>
+                    <CardTitle>Staging Leads</CardTitle>
                 </CardHeader>
                 <CardContent>
                     {reportingDataFilter?.display_type == "all_leads" ? (
