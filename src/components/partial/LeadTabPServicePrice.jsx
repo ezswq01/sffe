@@ -44,12 +44,24 @@ export const LeadTabServicePrice = ({lead}) => {
             value_price: data.value_price,
             service: {
                category: data.category,
-               product_reg_val: data.category === "both" || data.category === "reg" ? data.product_reg_val : 0,
-               product_reg_qty: data.category === "both" || data.category === "reg" ? data.product_reg_qty : 0,
-               product_reg_margin: data.category === "both" || data.category === "reg" ? data.product_reg_margin : 0,
-               product_adhoc_val: data.category === "both" || data.category === "adhoc" ? data.product_adhoc_val : 0,
-               product_adhoc_qty: data.category === "both" || data.category === "adhoc" ? data.product_adhoc_qty : 0,
-               product_adhoc_margin: data.category === "both" || data.category === "adhoc" ? data.product_adhoc_margin : 0
+               product_reg_val: data.category === "both" || data.category === "reg" 
+                  ? data.product_reg_val 
+                  : 0,
+               product_reg_qty: data.category === "both" || data.category === "reg" 
+                  ? data.product_reg_qty 
+                  : 0,
+               product_reg_margin: data.category === "both" || data.category === "reg" 
+                  ? data.product_reg_margin 
+                  : 0,
+               product_adhoc_val: data.category === "both" || data.category === "adhoc" 
+                  ? data.product_adhoc_val 
+                  : 0,
+               product_adhoc_qty: data.category === "both" || data.category === "adhoc" 
+                  ? data.product_adhoc_qty 
+                  : 0,
+               product_adhoc_margin: data.category === "both" || data.category === "adhoc" 
+                  ? data.product_adhoc_margin 
+                  : 0
             }
          }
       });

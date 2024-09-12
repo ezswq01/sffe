@@ -17,6 +17,7 @@ import { LeadTabInformation } from "@/components/partial/LeadTabInformation";
 import { useDataStore } from "@/store/data";
 import { LeadTabLog } from "@/components/partial/LeadTabLog";
 import { LeadTabActivity } from "@/components/partial/LeadTabActivity";
+import { LeadTabProgress } from "@/components/partial/LeadTabProgress";
 
 export const LeadShow = () => {
     const breadcrumb = useBreadcrumb((state) => state.leadShow);
@@ -62,6 +63,9 @@ export const LeadShow = () => {
                                 <TabsTrigger className="min-w-[150px] justify-start border" value="myNotes">
                                     <span className="font-medium">My Notes</span>
                                 </TabsTrigger>
+                                <TabsTrigger className="min-w-[150px] justify-start border" value="progress">
+                                    <span className="font-medium">Lead Progress</span>
+                                </TabsTrigger>
                                 {lead.master_lead_status_id !== 1 && (
                                     <TabsTrigger className="min-w-[150px] justify-start border" value="servicePrice">
                                         <span className="font-medium">Service Price</span>
@@ -85,6 +89,9 @@ export const LeadShow = () => {
                             </TabsContent>
                             <TabsContent value="myNotes">
                                 <LeadTabNote lead={lead} />
+                            </TabsContent>
+                            <TabsContent value="progress">
+                                <LeadTabProgress lead={lead} />
                             </TabsContent>
                             <TabsContent value="servicePrice">
                                 <LeadTabServicePrice lead={lead} />
