@@ -7,6 +7,7 @@ import { Separator } from "../ui/separator";
 import { fetchApi } from "@/helpers/h";
 import { useDataStore } from "@/store/data";
 import { Slider } from "../ui/slider";
+import { Textarea } from "../ui/textarea";
 
 export const LeadTabProgress = ({lead}) => {
    const postLoading = useLoading((state) => state.postLoading);
@@ -15,7 +16,8 @@ export const LeadTabProgress = ({lead}) => {
    const params = useParams();
 
    const [data, setData] = useState({
-      progress: lead.progress || ""
+      progress: lead.progress || "",
+      progress_note: ""
    });
 
    const {triggerLead, setTriggerLead} = useDataStore();
@@ -32,7 +34,8 @@ export const LeadTabProgress = ({lead}) => {
             product_id: lead.product_id,
             lead_status_id: lead.master_lead_status_id,
             lead_service_id: lead.lead_service_id,
-            progress: data.progress
+            progress: data.progress,
+            progress_note: data.progress_note
          }
       });
       postLoadingUnset();
@@ -44,7 +47,7 @@ export const LeadTabProgress = ({lead}) => {
    return (
       <div className="p-6 border mt-6 rounded-lg">
          <div className="flex flex-col gap-6">
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-2">
                <h4 className="text-md ">Progress</h4>
                <Slider
                   defaultValue={[data.progress || 0]}
@@ -58,6 +61,24 @@ export const LeadTabProgress = ({lead}) => {
                   }}
                />
                <span className="text-xs">{data.progress || 0}%</span>
+            </div>
+            <div className="flex flex-col gap-2">
+               <h4 className="text-md ">Progress Note</h4>
+               <Textarea
+                  placeholder="Enter your progress note here" 
+                  value={data.progress_note}
+                  onChange={(e) => {
+                     setData({
+                        ...data,
+                        progress_note: e.target.value
+                     });
+                  }}
+               />
+            </div>
+            <Separator />
+            <div className="flex flex-col gap-2">
+               <h4 className="text-md ">Last Progress Note</h4>
+               <p>{lead?.progress_note}</p>
             </div>
          </div>
          <Separator className="my-6" />

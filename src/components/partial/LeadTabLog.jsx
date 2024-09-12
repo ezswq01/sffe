@@ -6,7 +6,6 @@ import {useModal} from "@/store/modal";
 
 export const LeadTabLog = ({lead}) => {
    const {open} = useModal();
-
    return (
       <div className="p-6 border mt-6 rounded-lg">
          <div className="flex flex-col gap-6">
@@ -29,6 +28,7 @@ export const LeadTabLog = ({lead}) => {
                         <p className="text-sm">{log.message}</p>
                         <p className="text-sm">{log.move_note || "No moving note found"}</p>
                         <p className="text-sm">PROGRESS: {log.input?.progress || 0}%</p>
+                        <p className="text-sm">PROGRESS NOTE: {log.input?.progress_note}</p>
                         {log.disqualified_note && (
                            <p className="text-sm text-destructive">
                               {log.disqualified_note || "No disqualified note found"}
@@ -73,6 +73,10 @@ export const LeadTabLog = ({lead}) => {
                                           <div>
                                              <p className="text-sm uppercase font-bold">Progress</p>
                                              <p className="text-sm">{log.input?.progress || 0}%</p>
+                                          </div>
+                                          <div>
+                                             <p className="text-sm uppercase font-bold">Progress Note</p>
+                                             <p className="text-sm">{log.input?.progress_note}</p>
                                           </div>
                                           {log.disqualified_note && (
                                              <div>
