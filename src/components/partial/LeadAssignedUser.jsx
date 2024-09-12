@@ -18,7 +18,7 @@ export function LeadAssignedUser({ lead }) {
 
     return (
         <div className="flex flex-col gap-2">
-            <h4 className="text-md font-bold">Assigned Users</h4>
+            <h4 className="text-md font-bold">Account Owners</h4>
             <div className="px-3 py-2 rounded-md bg-muted flex justify-between items-center gap-3">
                 <div className="flex items-center flex-wrap gap-2 capitalize">
                     {lead.user_lead_assigned.map((u) => (
@@ -33,37 +33,6 @@ export function LeadAssignedUser({ lead }) {
                             <Link className="uppercase leading-[28px]">{u.name}</Link>
                         </div>
                     ))}
-                    {
-                        is('head_of_business_development')                  ||
-                        is('business_development_and_commercial_director')  ||
-                        is('business_development_manager')                  ||
-                        is('business_development_executive')                ||
-                        is('admin')                                         ? (
-                            <>
-                                <div
-                                    className={cx(
-                                        "text-sm text-blue-400 px-2 py-1",
-                                        "text-primary rounded-md flex gap-4 items-center"
-                                    )}
-                                >
-                                    <button
-                                        className="text-primary h-[28px]"
-                                        onClick={(e) => {
-                                            open({
-                                                title: "Assign User",
-                                                description: "Assign a user to this lead",
-                                                html: <AddUserForm lead={lead} />,
-                                                state: true,
-                                                width: "600"
-                                            });
-                                        }}
-                                    >
-                                        <Plus className="w-5 h-5" />
-                                    </button>
-                                </div>
-                            </>
-                        ) : null 
-                    }
                 </div>
             </div>
         </div>

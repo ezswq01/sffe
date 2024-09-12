@@ -99,6 +99,11 @@ export const menu = [
                 link: "/admin/company",
                 isShow: true
             },
+            {
+                title: "Sub Company",
+                link: "/admin/sub-company",
+                isShow: true
+            },
         ],
     },
     {

@@ -31,7 +31,11 @@ export const LeadTabInformation = ({ lead }) => {
         deployment_date: lead.information?.deployment_date || "",
         product_id: lead.product_id || "",
         company_id: lead.company_id || "",
+        sub_company_id: lead.sub_company_id || "",
         segment_id: lead.segment_id || "",
+        target_deployment_quantity: lead.information?.target_deployment_quantity,
+        actual_deployment_quantity: lead.information?.actual_deployment_quantity,
+        unit_deployment_quantity: lead.information?.unit_deployment_quantity,
     });
 
     const {
@@ -54,6 +58,13 @@ export const LeadTabInformation = ({ lead }) => {
         url: "/companies/list?",
     });
 
+    const { data: sub_company } = useFetch({
+        method: "GET",
+        url: "/companies/sub-companies/" + data.company_id,
+        dep: [data.company_id],
+        condition: data.company_id ? true : false
+    });
+
     const handleSubmit = async () => {
         postLoadingSet();
         const res = await fetchApi({
@@ -65,6 +76,7 @@ export const LeadTabInformation = ({ lead }) => {
                 segment_id: data.segment_id,
                 product_id: data.product_id,
                 company_id: data.company_id,
+                sub_company_id: data.sub_company_id,
                 lead_status_id: lead.master_lead_status_id,
                 lead_information_id: lead.lead_information_id,
                 information: {
@@ -72,7 +84,10 @@ export const LeadTabInformation = ({ lead }) => {
                     business_line: data.business_line,
                     project_title: data.project_title,
                     quotation_number: data.quotation_number,
-                    deployment_date: data.deployment_date ? moment(data.deployment_date).format("YYYY-MM-DD HH:mm:ss") : null
+                    deployment_date: data.deployment_date ? moment(data.deployment_date).format("YYYY-MM-DD HH:mm:ss") : null,
+                    target_deployment_quantity: data.target_deployment_quantity,
+                    actual_deployment_quantity: data.actual_deployment_quantity,
+                    unit_deployment_quantity: data.unit_deployment_quantity,
                 }
             }
         });
@@ -101,6 +116,25 @@ export const LeadTabInformation = ({ lead }) => {
                             setData({
                                 ...data,
                                 company_id: v?.value
+                            });
+                        }}
+                    />
+                </div>
+                <div className="grid gap-4 mx-1">
+                    <h4 className="text-md">Sub Company</h4>
+                    <CustomSelect
+                        options={sub_company ? toSelect(sub_company) : []}
+                        isClearable
+                        isDisabled={!data.company_id}
+                        placeholder="Select sub client"
+                        menuPlacement="auto"
+                        value={toSelect(sub_company)?.find((s) => {
+                            return s.value == data.sub_company_id
+                        }) || null}
+                        onChange={(v) => {
+                            setData({
+                                ...data,
+                                sub_company_id: v?.value
                             });
                         }}
                     />
@@ -193,6 +227,47 @@ export const LeadTabInformation = ({ lead }) => {
                             setData({
                                 ...data,
                                 quotation_number: e.target.value
+                            });
+                        }}
+                    />
+                </div>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md ">Target Deployment Quantity</h4>
+                    <Input 
+                        placeholder="Enter your deployment quantity" 
+                        type="number"
+                        value={data.target_deployment_quantity}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                target_deployment_quantity: e.target.value
+                            });
+                        }}
+                    />
+                </div>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md ">Actual Deployment Quantity</h4>
+                    <Input 
+                        placeholder="Enter your actual deployment quantity" 
+                        type="number"
+                        value={data.actual_deployment_quantity}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                actual_deployment_quantity: e.target.value
+                            });
+                        }}
+                    />
+                </div>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md ">Unit Deployment Quantity</h4>
+                    <Input 
+                        placeholder="Enter your unit deployment quantity" 
+                        value={data.unit_deployment_quantity}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                unit_deployment_quantity: e.target.value
                             });
                         }}
                     />

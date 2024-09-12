@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 import { cx } from "class-variance-authority";
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import { Button } from "../ui/button";
 import { SortableItem } from "@/components/ui/dnd-kit";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -23,6 +23,7 @@ import {
     useSensors
 } from "@dnd-kit/core";
 import { is } from "@/helpers/h";
+import { Input } from "../ui/input";
 
 export const LeadKanban = () => {
     const navigate = useNavigate();
@@ -40,10 +41,8 @@ export const LeadKanban = () => {
     );
 
     // data
-    const {
-        lead: data,
-        setLead: setData
-    } = useDataStore();
+    const { lead: data, setLead: setData } = useDataStore();
+    const [ inputSearch, setInputSearch ] = useState("");
 
     return (
         <Fragment>
@@ -66,7 +65,22 @@ export const LeadKanban = () => {
                     </div>
                 ) : null
             }
-            <div className="w-full overflow-x-auto pb-4">
+            <Input
+                className="w-full max-w-[400px] mb-5"
+                placeholder="Search leads"
+                value={inputSearch}
+                onChange={(e) => {
+                    setInputSearch(e.target.value);
+                }}
+            />
+            <div className={cx(
+                "w-full overflow-x-auto pb-4",
+                is('admin') 
+                || is('head_of_business_development') 
+                || is('business_development_and_commercial_director') 
+                    ? "h-[calc(100vh-96px-96px-40px-20px-100px-1rem-1.25rem-1.25rem)] overflow-y-auto" 
+                    : "h-[calc(100vh-96px-96px-40px-20px-100px-1rem-1.25rem)] overflow-y-auto" 
+            )}>
                 <div className="flex items-start gap-5">
                     {data.map((item) => (
                         <div id={item.id} key={item.id} className="h-full">
@@ -121,7 +135,12 @@ export const LeadKanban = () => {
                                                 items={item.leads}
                                                 strategy={verticalListSortingStrategy}
                                             >
-                                                {item.leads.map((lead) => (
+                                                {item.leads.filter((v) => {
+                                                    if (inputSearch == "") return true;
+                                                    const is_title_contained = v.title?.toLowerCase().includes(inputSearch?.toLowerCase());
+                                                    const is_created_at_contained = v.created_at?.toLowerCase().includes(inputSearch?.toLowerCase());
+                                                    return is_title_contained || is_created_at_contained; 
+                                                }).map((lead) => (
                                                     <SortableItem id={lead.id} key={lead.id} className="h-full">
                                                         <KanbanCard lead={lead} />
                                                     </SortableItem>

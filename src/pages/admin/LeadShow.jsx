@@ -62,9 +62,11 @@ export const LeadShow = () => {
                                 <TabsTrigger className="min-w-[150px] justify-start border" value="myNotes">
                                     <span className="font-medium">My Notes</span>
                                 </TabsTrigger>
-                                <TabsTrigger className="min-w-[150px] justify-start border" value="servicePrice">
-                                    <span className="font-medium">Service Price</span>
-                                </TabsTrigger>
+                                {lead.master_lead_status_id !== 1 && (
+                                    <TabsTrigger className="min-w-[150px] justify-start border" value="servicePrice">
+                                        <span className="font-medium">Service Price</span>
+                                    </TabsTrigger>
+                                )}
                                 <TabsTrigger className="min-w-[150px] justify-start border" value="activityLog">
                                     <span className="font-medium">Activity Logs</span>
                                 </TabsTrigger>

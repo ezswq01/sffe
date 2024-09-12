@@ -35,6 +35,8 @@ export function LeadCreate(item) {
         assigned_user: null,
         is_published: true,
         lead_status_id: 1,
+        company_id: "",
+        sub_company_id: "",
         information: {
             sub_client_name: ""
         },
@@ -46,6 +48,13 @@ export function LeadCreate(item) {
     const { data: company } = useFetch({
         method: "GET",
         url: "/companies/list?",
+    });
+
+    const { data: sub_company } = useFetch({
+        method: "GET",
+        url: "/companies/sub-companies/" + inputData.company_id,
+        dep: [inputData.company_id],
+        condition: inputData.company_id ? true : false
     });
 
     const { data: segment } = useFetch({
@@ -83,7 +92,7 @@ export function LeadCreate(item) {
             data: {
                 ...inputData,
                 lead_status_id: 1,
-                user_ids: inputData.user_ids?.map((d) => d.value) || []
+                user_ids: [inputData.user_ids]
             }
         })
         postLoadingUnset();
@@ -117,6 +126,72 @@ export function LeadCreate(item) {
                 </CardHeader>
                 <CardContent>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div className="flex flex-col gap-4 mx-1">
+                            <Label className="required" htmlFor="">Client</Label>
+                            <div className="flex flex-col">
+                                <CustomSelect
+                                    options={toSelect(company)}
+                                    isClearable
+                                    placeholder="Select client"
+                                    menuPlacement="auto"
+                                    value={
+                                        company ? toSelect(company)?.find((s) => {
+                                            return s.value == inputData.company_id
+                                        }) : null
+                                    }
+                                    onChange={(v) => {
+                                        setInputData({
+                                            ...inputData,
+                                            company_id: v?.value,
+                                            sub_company_id: ""
+                                        });
+                                    }}
+                                />
+                                <span className="text-xs text-muted-foreground">
+                                    Can't find your company?<Button
+                                        variant="link"
+                                        className="text-blue-500 text-xs px-1"
+                                        onClick={() => {
+                                            navigate("/admin/company/create");
+                                        }}
+                                    >
+                                        Create Company
+                                    </Button>
+                                </span>
+                            </div>
+                        </div>
+                        <div className="flex flex-col gap-4 mx-1">
+                            <Label className="required" htmlFor="">Sub Client</Label>
+                            <div className="flex flex-col">
+                                <CustomSelect
+                                    options={sub_company ? toSelect(sub_company) : []}
+                                    isClearable
+                                    isDisabled={!inputData.company_id}
+                                    placeholder="Select sub client"
+                                    menuPlacement="auto"
+                                    value={toSelect(sub_company)?.find((s) => {
+                                        return s.value == inputData.sub_company_id
+                                    }) || null}
+                                    onChange={(v) => {
+                                        setInputData({
+                                            ...inputData,
+                                            sub_company_id: v?.value
+                                        });
+                                    }}
+                                />
+                                <span className="text-xs text-muted-foreground">
+                                    Can't find your sub company?<Button
+                                        variant="link"
+                                        className="text-blue-500 text-xs px-1"
+                                        onClick={() => {
+                                            navigate("/admin/sub-company/create");
+                                        }}
+                                    >
+                                        Create Sub Company
+                                    </Button>
+                                </span>
+                            </div>
+                        </div>
                         <div className="flex flex-col gap-4 mx-1">
                             <Label
                                 htmlFor="title"
@@ -171,25 +246,6 @@ export function LeadCreate(item) {
                                 placeholder="Enter email"
                                 value={inputData.email || ""}
                                 onChange={handleChange}
-                            />
-                        </div>
-                        <div className="flex flex-col gap-4 mx-1">
-                            <Label className="required" htmlFor="sub_client_name">Sub Client Name</Label>
-                            <Input
-                                id="sub_client_name"
-                                name="sub_client_name"
-                                type="text"
-                                placeholder="Enter sub client name"
-                                value={inputData.information?.sub_client_name || ""}
-                                onChange={(e) => {
-                                    setInputData({
-                                        ...inputData,
-                                        information: {
-                                            ...inputData.information,
-                                            sub_client_name: e.target.value
-                                        }
-                                    });
-                                }}
                             />
                         </div>
                         <div className="flex flex-col gap-4 mx-1">
@@ -253,18 +309,20 @@ export function LeadCreate(item) {
                             />
                         </div>
                         <div className="flex flex-col gap-4 mx-1">
-                            <Label className="required" htmlFor="">Assign Users</Label>
+                            <Label className="required" htmlFor="">Account Owners</Label>
                             <CustomSelect
                                 options={toSelect(user)}
-                                value={inputData?.user_ids || []}
+                                value={toSelect(user)?.find((d) => {
+                                    return inputData.user_ids == d.value
+                                })}
                                 isClearable
-                                isMulti
                                 placeholder="Select users"
                                 menuPlacement="bottom"
                                 onChange={(v) => {
+                                    console.log(v?.value);
                                     setInputData({
                                         ...inputData,
-                                        user_ids: v
+                                        user_ids: v?.value
                                     });
                                 }}
                             />
@@ -291,39 +349,6 @@ export function LeadCreate(item) {
                                     });
                                 }}
                             />
-                        </div>
-                        <div className="flex flex-col gap-4 mx-1">
-                            <Label className="required" htmlFor="">Company</Label>
-                            <div className="flex flex-col">
-                                <CustomSelect
-                                    options={toSelect(company)}
-                                    isClearable
-                                    placeholder="Select company"
-                                    menuPlacement="auto"
-                                    value={
-                                        company ? toSelect(company)?.find((s) => {
-                                            return s.value == inputData.company_id
-                                        }) : null
-                                    }
-                                    onChange={(v) => {
-                                        setInputData({
-                                            ...inputData,
-                                            company_id: v?.value
-                                        });
-                                    }}
-                                />
-                                <span className="text-xs text-muted-foreground">
-                                    Can't find your company?<Button
-                                        variant="link"
-                                        className="text-blue-500 text-xs px-1"
-                                        onClick={() => {
-                                            navigate("/admin/company/create");
-                                        }}
-                                    >
-                                        Create Company
-                                    </Button>
-                                </span>
-                            </div>
                         </div>
                     </div>
                 </CardContent>

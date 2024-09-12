@@ -55,6 +55,8 @@ import { ActivityLogType } from "./pages/admin/ActivityLogType";
 import { Company } from "./pages/admin/Company";
 import { CompanyCreate } from "./pages/admin/CompanyCreate";
 import { CompanyEdit } from "./pages/admin/CompanyEdit";
+import { SubCompany } from "./pages/admin/SubCompany";
+import { SubCompanyCreate } from "./pages/admin/SubCompanyCreate";
 
 const router = createBrowserRouter([
     {
@@ -211,6 +213,23 @@ const router = createBrowserRouter([
                                     {
                                         path: "create",
                                         element: <CompanyCreate />
+                                    },
+                                    {
+                                        path: ":id/edit",
+                                        element: <CompanyEdit/>
+                                    },
+                                ]
+                            },
+                            {
+                                path: "sub-company",
+                                children: [
+                                    {
+                                        path: "",
+                                        element: <SubCompany />
+                                    },
+                                    {
+                                        path: "create",
+                                        element: <SubCompanyCreate />
                                     },
                                     {
                                         path: ":id/edit",
