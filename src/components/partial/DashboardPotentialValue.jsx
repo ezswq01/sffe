@@ -17,6 +17,7 @@ export const DashboardPotentialValue = () => {
                 dashboardDateFilter?.from,
                 dashboardDateFilter?.to
             ),
+            ...(!dashboardDateFilter.with_expired ? {is_not_expired: true} : {}),
             user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
             branch_ids: dashboardDateFilter?.branch_ids?.map((i) => i.value).join(",") || "",
             region_ids: dashboardDateFilter?.region_ids?.map((i) => i.value).join(",") || "",
