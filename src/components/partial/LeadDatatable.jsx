@@ -8,9 +8,11 @@ import {StatusMove} from "@/components/partial/KanbanStatusMove";
 import {is} from "@/helpers/h";
 import {DatatableClient} from "@/components/ui/datatable-client";
 import {useModal} from "@/store/modal";
+import { useNavigate } from "react-router-dom";
 
 export const LeadDatatable = ({lead, setLead}) => {
    const {open, close} = useModal();
+   const navigate = useNavigate();
    return (
       <DatatableClient
          lead={lead}
@@ -64,6 +66,16 @@ export const LeadDatatable = ({lead, setLead}) => {
                         is("business_development_and_commercial_director") ||
                         is("admin") ? (
                            <div className="flex gap-2">
+                              <Button
+                                 size="sm"
+                                 variant="default"
+                                 className="float-start"
+                                 onClick={(e) => {
+                                    navigate(`/admin/lead/${row?.original?.id}`);
+                                 }}
+                              >
+                                 <Trash2 className="w-4 h-4" />
+                              </Button>
                               <Button
                                  size="sm"
                                  variant="destructive"
