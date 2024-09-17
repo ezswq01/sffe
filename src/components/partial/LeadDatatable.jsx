@@ -73,7 +73,7 @@ export const LeadDatatable = ({lead, setLead}) => {
                                     open({
                                        title: "Delete Lead",
                                        description: "Are you sure want to delete this lead?",
-                                       html: <KanbanDeleteLead id={lead.id} />,
+                                       html: <KanbanDeleteLead id={row?.original?.id} />,
                                        state: true,
                                        width: "578"
                                     });
@@ -90,7 +90,7 @@ export const LeadDatatable = ({lead, setLead}) => {
                                     open({
                                        title: "Move Lead",
                                        description: "Move this lead to another status",
-                                       html: <StatusMove id={lead.id} />,
+                                       html: <StatusMove id={row?.original?.id} />,
                                        state: true,
                                        width: "578"
                                     });

@@ -8,6 +8,7 @@ import { DashboardPieChartVersionTwo } from "@/components/partial/DashboardPieCh
 import { DashboardPotentialValue } from "@/components/partial/DashboardPotentialValue";
 import { DashboardValueScoreCard } from "@/components/partial/DashboardValueScoreCard";
 import { DashboardSegmentRatio } from "@/components/partial/DashboardSegmentRatio";
+import { DashboardLineChartByMonth } from "@/components/partial/DashboardLineChartByMonth";
 
 export function Dashboard() {
     return (
@@ -15,6 +16,7 @@ export function Dashboard() {
             <DashboardFilter />
             <DashboardValueScoreCard />
             <DashboardLineChart />
+            <DashboardLineChartByMonth />
             <DashboardBarChart />
             <DashboardLead />
             <DashboardFunnelChart />
