@@ -1,6 +1,6 @@
 import moment from "moment";
 
-import {ChevronRight, Trash2} from "lucide-react";
+import {ChevronRight, Eye, Trash2} from "lucide-react";
 import {cx} from "class-variance-authority";
 import {Button} from "@/components/ui/button";
 import {KanbanDeleteLead} from "@/components/partial/KanbanDeleteLead";
@@ -74,7 +74,7 @@ export const LeadDatatable = ({lead, setLead}) => {
                                     navigate(`/admin/lead/${row?.original?.id}`);
                                  }}
                               >
-                                 <Trash2 className="w-4 h-4" />
+                                 <Eye className="w-4 h-4" />
                               </Button>
                               <Button
                                  size="sm"
