@@ -102,7 +102,7 @@ export const LeadByStatus = ({ status_id }) => {
     const { dashboardDateFilter } = useDataStore();
     const { data } = useFetch({
         url: "/leads/all?" + new URLSearchParams({
-            master_lead_status_id: status_id,
+            lead_master_status_ids: status_id,
             user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
             branch_ids: dashboardDateFilter?.branch_ids?.map((i) => i.value).join(",") || "",
             region_ids: dashboardDateFilter?.region_ids?.map((i) => i.value).join(",") || "",

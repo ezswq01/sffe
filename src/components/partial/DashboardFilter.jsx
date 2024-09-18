@@ -41,7 +41,7 @@ export const DashboardFilter = () => {
                   onCheckedChange={(e) => {
                      setDashboardDateFilter({
                         ...dashboardDateFilter,
-                        with_expired: e
+                        with_expired: e,
                      });
                   }}
                />
@@ -50,6 +50,26 @@ export const DashboardFilter = () => {
                   "peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                )}>
                   With Expired
+               </label>
+            </div>
+            <div className="inline-flex items-center space-x-2 p-2 border rounded-md">
+               <Checkbox
+                  id="near_expired"
+                  name="near_expired"
+                  checked={dashboardDateFilter.near_expired}
+                  onCheckedChange={(e) => {
+                     console.log(e);
+                     setDashboardDateFilter({
+                        ...dashboardDateFilter,
+                        near_expired: e,
+                     });
+                  }}
+               />
+               <label htmlFor="near_expired" className={cx(
+                  "text-sm font-medium leading-none",
+                  "peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+               )}>
+                  Near Expired
                </label>
             </div>
             <div className="flex px-2 py-1 border rounded-md gap-2 bg-white">

@@ -14,8 +14,8 @@ import { useLoading } from "@/store/global";
 import { useNavigate } from "react-router-dom";
 import { useDataStore } from "@/store/data";
 import { fetchApi } from "@/helpers/h";
-import { Checkbox } from "@/components/ui/checkbox";
-import { cx } from "class-variance-authority";
+import { CalendarIo } from "@/components/ui/calendar-io";
+import moment from "moment";
 
 export function LeadCreate(item) {
 
@@ -92,7 +92,11 @@ export function LeadCreate(item) {
             data: {
                 ...inputData,
                 lead_status_id: 1,
-                user_ids: [inputData.user_ids]
+                user_ids: [inputData.user_ids],
+                information: {
+                    ...inputData.information,
+                    expire_date: moment(inputData.information.expire_date).format("YYYY-MM-DD HH:mm:ss")
+                }
             }
         })
         postLoadingUnset();
@@ -345,6 +349,21 @@ export function LeadCreate(item) {
                                         service: {
                                             ...inputData.service,
                                             category: v?.value
+                                        }
+                                    });
+                                }}
+                            />
+                        </div>
+                        <div className="flex flex-col gap-4 mx-1">
+                            <Label className="required">Expire Date</Label>
+                            <CalendarIo
+                                selected={inputData?.information?.expire_date}
+                                onSelect={(date) => {
+                                    setInputData({
+                                        ...inputData,
+                                        information: {
+                                            ...inputData.information,
+                                            expire_date: date
                                         }
                                     });
                                 }}

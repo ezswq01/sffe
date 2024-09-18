@@ -17,9 +17,14 @@ export const LeadReportUser = () => {
             "/dashboards/leads/reporting/users?" +
             new URLSearchParams({
                 ...paramsFilterFormatter(reportingDataFilter),
+                ...(!reportingDataFilter.with_expired ? {is_not_expired: true} : {}),
+                ...(reportingDataFilter.near_expired ? {near_expired: true} : {}),
                 user_ids: reportingDataFilter?.user_ids?.map((i) => i.value).join(",") || "",
                 branch_ids: reportingDataFilter?.branch_ids?.map((i) => i.value).join(",") || "",
-                region_ids: reportingDataFilter?.region_ids?.map((i) => i.value).join(",") || ""
+                region_ids: reportingDataFilter?.region_ids?.map((i) => i.value).join(",") || "",
+                segment_ids: reportingDataFilter?.segment_ids?.map((i) => i.value).join(",") || "",
+                product_ids: reportingDataFilter?.product_ids?.map((i) => i.value).join(",") || "",
+                master_lead_status_ids: reportingDataFilter?.master_lead_status_ids?.map((i) => i.value).join(",") || "",
             }),
         method: "GET",
         dep: [rt]

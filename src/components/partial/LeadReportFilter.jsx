@@ -74,7 +74,7 @@ export const LeadReportFilter = ({date, setDate}) => {
 
    return (
       <div className={cn("flex lg:flex-row flex-col flex-wrap gap-2 items-center")}>
-         {dataFilter?.display_type === "monthly_summary" ||
+        {dataFilter?.display_type === "monthly_summary" ||
          dataFilter?.display_type === "monthly_detail" ? (
             <Select
                onValueChange={(v) => {
@@ -89,10 +89,7 @@ export const LeadReportFilter = ({date, setDate}) => {
                </SelectTrigger>
                <SelectContent>
                   {yearOptions.map((y) => (
-                     <SelectItem
-                        key={y.value}
-                        value={y.value}
-                     >
+                     <SelectItem key={y.value}value={y.value}>
                         {y.label}
                      </SelectItem>
                   ))}
@@ -117,6 +114,25 @@ export const LeadReportFilter = ({date, setDate}) => {
                      "peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                   )}>
                      With Expired
+                  </label>
+               </div>
+               <div className="inline-flex items-center space-x-2 p-2 border rounded-md">
+                  <Checkbox
+                     id="near_expired"
+                     name="near_expired"
+                     checked={dataFilter.near_expired}
+                     onCheckedChange={(e) => {
+                        setDataFilter({
+                           ...dataFilter,
+                           near_expired: e,
+                        });
+                     }}
+                  />
+                  <label htmlFor="near_expired" className={cx(
+                     "text-sm font-medium leading-none",
+                     "peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                  )}>
+                     Near Expired
                   </label>
                </div>
                <div className="flex px-2 py-1 border rounded-md gap-2">

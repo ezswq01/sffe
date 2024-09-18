@@ -36,6 +36,7 @@ export const LeadTabInformation = ({ lead }) => {
         target_deployment_quantity: lead.information?.target_deployment_quantity,
         actual_deployment_quantity: lead.information?.actual_deployment_quantity,
         unit_deployment_quantity: lead.information?.unit_deployment_quantity,
+        expire_date: lead?.information?.expire_date || ""
     });
 
     const {
@@ -85,6 +86,7 @@ export const LeadTabInformation = ({ lead }) => {
                     project_title: data.project_title,
                     quotation_number: data.quotation_number,
                     deployment_date: data.deployment_date ? moment(data.deployment_date).format("YYYY-MM-DD HH:mm:ss") : null,
+                    expire_date: data.expire_date ? moment(data.expire_date).format("YYYY-MM-DD HH:mm:ss") : null,
                     target_deployment_quantity: data.target_deployment_quantity,
                     actual_deployment_quantity: data.actual_deployment_quantity,
                     unit_deployment_quantity: data.unit_deployment_quantity,
@@ -280,6 +282,18 @@ export const LeadTabInformation = ({ lead }) => {
                             setData({
                                 ...data,
                                 deployment_date: date
+                            });
+                        }}
+                    />
+                </div>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md ">Expire Date</h4>
+                    <CalendarIo
+                        selected={data.expire_date}
+                        onSelect={(date) => {
+                            setData({
+                                ...data,
+                                expire_date: date
                             });
                         }}
                     />

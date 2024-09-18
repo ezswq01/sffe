@@ -231,10 +231,7 @@ export function paramDateFormatter(
 }
 
 export function paramsFilterFormatter(data) {
-    return {
-        ...data,
-        ...paramDateFormatter(data.from, data.to)
-    }
+    return {...paramDateFormatter(data.from, data.to)}
 }
 
 export function reportingOption() {

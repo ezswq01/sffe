@@ -15,7 +15,7 @@ export const DashboardFunnelChart = () => {
                 <CardTitle>Leads Funnel Chart</CardTitle>
             </CardHeader>
             <CardContent>
-                <div className="flex justify-center">
+                <div className="flex">
                     <ScoreCardLeads />
                 </div>
             </CardContent>
@@ -41,11 +41,9 @@ export function ScoreCardLeads() {
         data: dashboardLead,
     } = useFetch({
         url: "/dashboards/leads?" + new URLSearchParams({
-            ...paramDateFormatter(
-                dashboardDateFilter?.from,
-                dashboardDateFilter?.to
-            ),
+            ...paramDateFormatter(dashboardDateFilter?.from,dashboardDateFilter?.to),
             ...(!dashboardDateFilter.with_expired ? {is_not_expired: true} : {}),
+            ...(dashboardDateFilter.near_expired ? {near_expired: true} : {}),
             user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
             branch_ids: dashboardDateFilter?.branch_ids?.map((i) => i.value).join(",") || "",
             region_ids: dashboardDateFilter?.region_ids?.map((i) => i.value).join(",") || "",
