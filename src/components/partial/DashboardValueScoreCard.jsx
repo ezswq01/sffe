@@ -34,7 +34,7 @@ export const DashboardValueScoreCard = () => {
                     !data ? (
                         <Loader className="w-3 h-3 animate-spin" />
                     ) : (
-                        <div className="grid md:grid-cols-4 gap-4">
+                        <div className="grid md:grid-cols-3 gap-4">
                             <ScoreCardProduct data={data} />
                         </div>
                     )
