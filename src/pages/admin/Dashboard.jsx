@@ -10,11 +10,13 @@ import { DashboardValueScoreCard } from "@/components/partial/DashboardValueScor
 import { DashboardSegmentRatio } from "@/components/partial/DashboardSegmentRatio";
 import { DashboardLineChartByMonth } from "@/components/partial/DashboardLineChartByMonth";
 import { DashboardSegmentComp } from "@/components/partial/DashboardSegmentComp";
+import { DashboardExpireScoreCard } from "@/components/partial/DashboardExpireScoreCard";
 
 export function Dashboard() {
     return (
         <div className="grid xl:grid-cols-12 gap-4">
             <DashboardFilter />
+            <DashboardExpireScoreCard />
             <DashboardValueScoreCard />
             <DashboardLineChart />
             <DashboardLineChartByMonth />

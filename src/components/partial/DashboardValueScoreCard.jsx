@@ -8,7 +8,6 @@ import { Fragment } from "react";
 
 export const DashboardValueScoreCard = () => {
     const { dt, dashboardDateFilter } = useDataStore();
-
     const { data, setData } = useFetch({
         url: "/dashboards/products/value?" + new URLSearchParams({
             ...paramDateFormatter(dashboardDateFilter?.from,dashboardDateFilter?.to),
@@ -24,7 +23,7 @@ export const DashboardValueScoreCard = () => {
     });
     
     return (
-        <Card className="xl:col-span-12">
+        <Card className="xl:col-span-6">
             <CardHeader className="pb-2">
                 <CardTitle>
                     Account Value
