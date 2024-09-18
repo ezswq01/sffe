@@ -15,7 +15,7 @@ export const Lead = () => {
    const breadcrumb = useBreadcrumb((state) => state.lead);
 
    const {triggerLead} = useDataStore();
-   const [view, setView] = useState("table");
+   const [view, setView] = useState("kanban");
    const [withExpired, setWithExpired] = useState(false);
 
    const {data: lead, setData: setLead} = useFetch({
