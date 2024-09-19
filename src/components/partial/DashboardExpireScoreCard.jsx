@@ -11,7 +11,7 @@ export const DashboardExpireScoreCard = () => {
         <Card className="xl:col-span-6">
             <CardHeader className="pb-2">
                 <CardTitle>
-                    Expire Score Card
+                    Near Expire Leads
                 </CardTitle>
             </CardHeader>
             <CardContent>
