@@ -42,7 +42,7 @@ export function LeadDetails({ lead }) {
                     <div className="font-medium text-sm">Email</div>
                 </div>
                 <div className="font-bold text-sm">
-                    {lead.pic?.email || "--"}
+                    {lead.pic?.email || lead.email}
                 </div>
             </div>
         </div>

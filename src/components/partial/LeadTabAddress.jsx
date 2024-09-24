@@ -170,32 +170,32 @@ export const LeadTabAddress = ({ lead }) => {
                     />
                 </div>
             </div>
-                        <Separator className="my-6" />
-                        <div className="flex justify-end">
-                            <Button
-                                className="flex gap-2"
-                                onClick={handleSubmit}
-                                disabled={postLoading}
-                            >
-                                {postLoading ? (
-                                    <>
-                                        <Loader
-                                            strokeWidth="4"
-                                            className="animate-spin w-4 h-4"
-                                        />
-                                        Saving...
-                                    </>
-                                ) : (
-                                    <>
-                                        <Plus
-                                            strokeWidth="4"
-                                            className="w-4 h-4"
-                                        />
-                                        Save
-                                    </>
-                                )}
-                            </Button>
-                        </div>
+            <Separator className="my-6" />
+            <div className="flex justify-end">
+                <Button
+                    className="flex gap-2"
+                    onClick={handleSubmit}
+                    disabled={postLoading}
+                >
+                    {postLoading ? (
+                        <>
+                            <Loader
+                                strokeWidth="4"
+                                className="animate-spin w-4 h-4"
+                            />
+                            Saving...
+                        </>
+                    ) : (
+                        <>
+                            <Plus
+                                strokeWidth="4"
+                                className="w-4 h-4"
+                            />
+                            Save
+                        </>
+                    )}
+                </Button>
+            </div>
         </div>
     );
 };
