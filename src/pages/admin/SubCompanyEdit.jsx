@@ -40,7 +40,7 @@ export function DisqualifiedReasonEdit() {
         setData
     } = useFetch({
         method: "GET",
-        url: "/disqualified-reasons/" + params.id,
+        url: "/sub-companies/" + params.id,
         f: (data) => {
             setInputData({
                 ...inputData,
@@ -59,13 +59,13 @@ export function DisqualifiedReasonEdit() {
     const handleSubmit = async () => {
         postLoadingSet();
         const res = await fetchApi({
-            url: "/disqualified-reasons/" + params.id,
+            url: "/sub-companies/" + params.id,
             method: "PUT",
             data: inputData
         })
         postLoadingUnset();
         if (res?.data?.success) {
-            navigate("/admin/disqualified-reason");
+            navigate("/admin/sub-company");
         };
     };
 
@@ -76,7 +76,7 @@ export function DisqualifiedReasonEdit() {
             <BreadcrumbIo breadcrumbs={breadcrumb(params.id)} />
             <Card>
                 <CardHeader>
-                    <CardTitle>Edit Disqualified Reason</CardTitle>
+                    <CardTitle>Edit Sub Company</CardTitle>
                     <CardDescription>* Required</CardDescription>
                 </CardHeader>
                 <CardContent>
