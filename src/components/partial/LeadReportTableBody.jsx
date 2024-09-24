@@ -19,7 +19,7 @@ export const LeadReportTableBody = ({products, data}) => {
                                 key={index}
                                 className="px-3 py-1 font-normal border border-muted-foreground/50 text-end"
                             >
-                                {d.product_id == product.id ? d.lead_service?.product_reg_qty + d.lead_service?.product_adhoc_qty : "-"}
+                                {d.product_id == product.id ? (d.lead_service?.product_reg_qty || 0) + (d.lead_service?.product_adhoc_qty || 0) : "-"}
                             </td>
                         ))}
                         {products.map((product, index) => (
@@ -27,7 +27,7 @@ export const LeadReportTableBody = ({products, data}) => {
                                 key={index}
                                 className="px-3 py-1 font-normal border border-muted-foreground/50 text-end"
                             >
-                                {d.product_id === product.id ? rupiah(d.lead_service?.product_reg_val) : "-"}
+                                {d.product_id === product.id ? rupiah(d.lead_service?.product_reg_val || 0) : "-"}
                             </td>
                         ))}
                         {products.map((product, index) => (
@@ -35,31 +35,31 @@ export const LeadReportTableBody = ({products, data}) => {
                                 key={index}
                                 className="px-3 py-1 font-normal border border-muted-foreground/50 text-end"
                             >
-                                {d.product_id === product.id ? rupiah(d.lead_service?.product_adhoc_val) : "-"}
+                                {d.product_id === product.id ? rupiah(d.lead_service?.product_adhoc_val || 0) : "-"}
                             </td>
                         ))}
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
-                            {rupiah(d.lead_service?.product_reg_val)}
+                            {rupiah(d.lead_service?.product_reg_val || 0)}
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
-                            {rupiah(d.lead_service?.product_adhoc_val)}
+                            {rupiah(d.lead_service?.product_adhoc_val || 0)}
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
                             {rupiah(
-                                parseInt(d.lead_service?.product_adhoc_val) + parseInt(d.lead_service?.product_reg_val)
+                                parseInt(d.lead_service?.product_adhoc_val || 0) + parseInt(d.lead_service?.product_reg_val || 0)
                             )}
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
                             {moment(d.lead_information?.deployment_date).format("YYYY-MM-DD")}
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
-                            {rupiah(d.sales_budget)}
+                            {rupiah(d.sales_budget || 0)}
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
                             {d.probability.toFixed(2) || 0}%
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
-                            {((d.lead_service?.product_reg_margin + d.lead_service?.product_adhoc_margin) / 2).toFixed(2)}%
+                            {(((d.lead_service?.product_reg_margin || 0) + (d.lead_service?.product_adhoc_margin || 0)) / 2).toFixed(2)}%
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
                             {d.segment?.name || "-"}
