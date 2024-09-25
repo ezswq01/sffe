@@ -26,7 +26,10 @@ export const Lead = () => {
               new URLSearchParams({
                  ...(!withExpired ? {is_not_expired: true} : {})
               })
-            : "/leads/all",
+            : "/leads/all?" +
+              new URLSearchParams({
+                 ...(!withExpired ? {is_not_expired: true} : {})
+              }),
       dep: [triggerLead, view, withExpired]
    });
 
