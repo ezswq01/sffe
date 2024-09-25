@@ -49,7 +49,7 @@ export const DashboardFilter = () => {
                   "text-sm font-medium leading-none",
                   "peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                )}>
-                  With Expired
+                  Expired
                </label>
             </div>
             <div className="inline-flex items-center space-x-2 p-2 border rounded-md">

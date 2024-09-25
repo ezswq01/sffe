@@ -29,7 +29,6 @@ export function ScoreCardNearExpired() {
     const { data, setData } = useFetch({
         url: "/dashboards/leads/expiry?" + new URLSearchParams({
             ...paramDateFormatter(dashboardDateFilter?.from,dashboardDateFilter?.to),
-            is_not_expired: true,
             near_expired: true,
             user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
             branch_ids: dashboardDateFilter?.branch_ids?.map((i) => i.value).join(",") || "",
@@ -65,7 +64,6 @@ export function ScoreCardExpired() {
     const { data, setData } = useFetch({
         url: "/dashboards/leads/expiry?" + new URLSearchParams({
             ...paramDateFormatter(dashboardDateFilter?.from,dashboardDateFilter?.to),
-            // ...(!dashboardDateFilter.with_expired ? {is_not_expired: true} : {}),
             expired: true,
             user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
             branch_ids: dashboardDateFilter?.branch_ids?.map((i) => i.value).join(",") || "",

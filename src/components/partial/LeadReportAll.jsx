@@ -16,8 +16,9 @@ export const LeadReportAll = () => {
             "/dashboards/leads/reporting?" +
             new URLSearchParams({
                 ...paramsFilterFormatter(reportingDataFilter),
-                ...(!reportingDataFilter.with_expired ? {is_not_expired: true} : {}),
+                ...(!reportingDataFilter.with_expired && !reportingDataFilter.near_expired ? {is_not_expired: true} : {}),
                 ...(reportingDataFilter.near_expired ? {near_expired: true} : {}),
+                ...(reportingDataFilter.with_expired ? {with_expired: true} : {}),
                 user_ids: reportingDataFilter?.user_ids?.map((i) => i.value).join(",") || "",
                 branch_ids: reportingDataFilter?.branch_ids?.map((i) => i.value).join(",") || "",
                 region_ids: reportingDataFilter?.region_ids?.map((i) => i.value).join(",") || "",

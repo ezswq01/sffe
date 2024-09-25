@@ -17,15 +17,20 @@ export const Lead = () => {
      const {triggerLead} = useDataStore();
      const [view, setView] = useState("kanban");
      const [withExpired, setWithExpired] = useState(false);
+     const [withNearExpired, setWithNearExpired] = useState(false);
 
      const {data: lead, setData: setLead} = useFetch({
           method: "GET",
-          dep: [triggerLead, view, withExpired],
+          dep: [triggerLead, view, withExpired, withNearExpired],
           url: view == "kanban" ? "/leads/search?" +
                new URLSearchParams({
-                    ...(!withExpired ? {is_not_expired: true} : {})
+                    ...(!withExpired && !withNearExpired ? {is_not_expired: true} : {}),
+                    ...(withNearExpired ? {near_expired: true} : {}),
+                    ...(withExpired ? {with_expired: true} : {}),
                }) : "/leads/all?" + new URLSearchParams({
-               ...(!withExpired ? {is_not_expired: true} : {})
+               ...(!withExpired && !withNearExpired ? {is_not_expired: true} : {}),
+               ...(withNearExpired ? {near_expired: true} : {}),
+               ...(withExpired ? {with_expired: true} : {}),
           }),
      });
 
@@ -59,22 +64,41 @@ export const Lead = () => {
                                    <CalendarDays className="h-4 w-4" />
                               </ToggleGroupItem>
                          </ToggleGroup>
-                         <div className="flex items-center space-x-2">
-                              <Checkbox
-                                   id="with_expired"
-                                   name="with_expired"
-                                   checked={withExpired}
-                                   onCheckedChange={(e) => setWithExpired(e)}
-                              />
-                              <label
-                                   htmlFor="with_expired"
-                                   className={cx(
-                                        "text-sm font-medium leading-none",
-                                        "peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                                   )}
-                              >
-                                   With Expired
-                              </label>
+                         <div className="flex space-x-4">
+                              <div className="flex items-center space-x-2">
+                                   <Checkbox
+                                        id="with_expired"
+                                        name="with_expired"
+                                        checked={withExpired}
+                                        onCheckedChange={(e) => setWithExpired(e)}
+                                   />
+                                   <label
+                                        htmlFor="with_expired"
+                                        className={cx(
+                                             "text-sm font-medium leading-none",
+                                             "peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                                        )}
+                                   >
+                                        Expired
+                                   </label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                   <Checkbox
+                                        id="with_near_expired"
+                                        name="with_near_expired"
+                                        checked={withNearExpired}
+                                        onCheckedChange={(e) => setWithNearExpired(e)}
+                                   />
+                                   <label
+                                        htmlFor="with_near_expired"
+                                        className={cx(
+                                             "text-sm font-medium leading-none",
+                                             "peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                                        )}
+                                   >
+                                        Near Expired
+                                   </label>
+                              </div>
                          </div>
                     </CardHeader>
                     <CardContent>
