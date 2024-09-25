@@ -44,6 +44,15 @@ export function KanbanCard({lead}) {
                 <div className="bg-green-100/70 font-medium text-green-500 px-3 py-1 text-xs rounded-md">
                     {rupiah(lead.lead_service?.total ?? 0)}
                 </div>
+                <div className="bg-purple-100/70 font-medium text-purple-500 px-3 py-1 text-xs rounded-md">
+                    {lead.company?.name}
+                </div>
+                <div className="bg-purple-100/70 font-medium text-purple-500 px-3 py-1 text-xs rounded-md">
+                    {lead.sub_company?.name}
+                </div>
+                <div className="bg-purple-100/70 font-medium text-purple-500 px-3 py-1 text-xs rounded-md">
+                    {lead.product?.name}
+                </div>
             </div>
             {is('head_of_business_development') || is('business_development_and_commercial_director')  || is('admin') ? (
                     <div className="mt-5">

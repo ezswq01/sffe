@@ -12,96 +12,92 @@ import {ToggleGroup, ToggleGroupItem} from "@/components/ui/toggle-group";
 import {LeadDatatable} from "@/components/partial/LeadDatatable";
 
 export const Lead = () => {
-   const breadcrumb = useBreadcrumb((state) => state.lead);
+     const breadcrumb = useBreadcrumb((state) => state.lead);
 
-   const {triggerLead} = useDataStore();
-   const [view, setView] = useState("kanban");
-   const [withExpired, setWithExpired] = useState(false);
+     const {triggerLead} = useDataStore();
+     const [view, setView] = useState("kanban");
+     const [withExpired, setWithExpired] = useState(false);
 
-   const {data: lead, setData: setLead} = useFetch({
-      method: "GET",
-      url:
-         view == "kanban"
-            ? "/leads/search?" +
-              new URLSearchParams({
-                 ...(!withExpired ? {is_not_expired: true} : {})
-              })
-            : "/leads/all?" +
-              new URLSearchParams({
-                 ...(!withExpired ? {is_not_expired: true} : {})
-              }),
-      dep: [triggerLead, view, withExpired]
-   });
+     const {data: lead, setData: setLead} = useFetch({
+          method: "GET",
+          dep: [triggerLead, view, withExpired],
+          url: view == "kanban" ? "/leads/search?" +
+               new URLSearchParams({
+                    ...(!withExpired ? {is_not_expired: true} : {})
+               }) : "/leads/all?" + new URLSearchParams({
+               ...(!withExpired ? {is_not_expired: true} : {})
+          }),
+     });
 
-   return (
-      <Fragment>
-         <BreadcrumbIo breadcrumbs={breadcrumb} />
-         <Card>
-            <CardHeader className="flex justify-between md:flex-row flex-col gap-2">
-               <div className="flex flex-col">
-                  <CardTitle>Leads</CardTitle>
-                  <CardDescription>List of leads in our application</CardDescription>
-               </div>
-               <ToggleGroup
-                  type="single"
-                  value={view}
-                  onValueChange={(value) => {
-                     setLead(null);
-                     setView(value);
-                  }}
-               >
-                  <ToggleGroupItem
-                     value="table"
-                     aria-label="Toggle table"
-                  >
-                     <Table className="h-4 w-4" />
-                  </ToggleGroupItem>
-                  <ToggleGroupItem
-                     value="kanban"
-                     aria-label="Toggle kanban"
-                  >
-                     <CalendarDays className="h-4 w-4" />
-                  </ToggleGroupItem>
-               </ToggleGroup>
-               <div className="flex items-center space-x-2">
-                  <Checkbox
-                     id="with_expired"
-                     name="with_expired"
-                     checked={withExpired}
-                     onCheckedChange={(e) => setWithExpired(e)}
-                  />
-                  <label
-                     htmlFor="with_expired"
-                     className={cx(
-                        "text-sm font-medium leading-none",
-                        "peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                     )}
-                  >
-                     With Expired
-                  </label>
-               </div>
-            </CardHeader>
-            <CardContent>
-               {lead ? (
-                  <>
-                     {view == "kanban" && (
-                        <LeadKanban
-                           lead={lead}
-                           setLead={setLead}
-                        />
-                     )}
-                     {view == "table" && (
-                        <LeadDatatable
-                           lead={lead}
-                           setLead={setLead}
-                        />
-                     )}
-                  </>
-               ) : (
-                  <Loader className="animate-spin w-3 h-3" />
-               )}
-            </CardContent>
-         </Card>
-      </Fragment>
-   );
+     return (
+          <Fragment>
+               <BreadcrumbIo breadcrumbs={breadcrumb} />
+               <Card>
+                    <CardHeader className="flex justify-between md:flex-row flex-col gap-2">
+                         <div className="flex flex-col">
+                              <CardTitle>Leads</CardTitle>
+                              <CardDescription>List of leads in our application</CardDescription>
+                         </div>
+                         <ToggleGroup
+                              type="single"
+                              value={view}
+                              onValueChange={(value) => {
+                                   setLead(null);
+                                   setView(value);
+                              }}
+                         >
+                              <ToggleGroupItem
+                                   value="table"
+                                   aria-label="Toggle table"
+                              >
+                                   <Table className="h-4 w-4" />
+                              </ToggleGroupItem>
+                              <ToggleGroupItem
+                                   value="kanban"
+                                   aria-label="Toggle kanban"
+                              >
+                                   <CalendarDays className="h-4 w-4" />
+                              </ToggleGroupItem>
+                         </ToggleGroup>
+                         <div className="flex items-center space-x-2">
+                              <Checkbox
+                                   id="with_expired"
+                                   name="with_expired"
+                                   checked={withExpired}
+                                   onCheckedChange={(e) => setWithExpired(e)}
+                              />
+                              <label
+                                   htmlFor="with_expired"
+                                   className={cx(
+                                        "text-sm font-medium leading-none",
+                                        "peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                                   )}
+                              >
+                                   With Expired
+                              </label>
+                         </div>
+                    </CardHeader>
+                    <CardContent>
+                         {lead ? (
+                              <>
+                                   {view == "kanban" && (
+                                        <LeadKanban
+                                             lead={lead}
+                                             setLead={setLead}
+                                        />
+                                   )}
+                                   {view == "table" && (
+                                        <LeadDatatable
+                                             lead={lead}
+                                             setLead={setLead}
+                                        />
+                                   )}
+                              </>
+                         ) : (
+                              <Loader className="animate-spin w-3 h-3" />
+                         )}
+                    </CardContent>
+               </Card>
+          </Fragment>
+     );
 };

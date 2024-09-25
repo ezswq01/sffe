@@ -11,6 +11,7 @@ export function DatatableClient({ lead: data, setLead, columns }) {
    const [columnFilters, setColumnFilters] = React.useState([]);
    const [columnVisibility, setColumnVisibility] = React.useState({});
    const [rowSelection, setRowSelection] = React.useState({});
+   const [globalFilter, setGlobalFilter] = React.useState("");
 
    const table = useReactTable({
       data,
@@ -23,11 +24,13 @@ export function DatatableClient({ lead: data, setLead, columns }) {
       getFilteredRowModel: getFilteredRowModel(),
       onColumnVisibilityChange: setColumnVisibility,
       onRowSelectionChange: setRowSelection,
+      onGlobalFilterChange: setGlobalFilter,
       state: {
          sorting,
          columnFilters,
          columnVisibility,
-         rowSelection
+         rowSelection,
+         globalFilter,
       }
    });
 
@@ -35,10 +38,10 @@ export function DatatableClient({ lead: data, setLead, columns }) {
       <div className="w-full">
          <div className="flex items-center py-4">
             <Input
-               placeholder="Filter By Name"
-               value={table.getColumn("title")?.getFilterValue() ?? ""}
-               onChange={(event) => table.getColumn("title")?.setFilterValue(event.target.value)}
+               placeholder="Search..."
                className="max-w-sm"
+               value={globalFilter}
+               onChange={(e) => setGlobalFilter(e.target.value)}
             />
             <DropdownMenu>
                <DropdownMenuTrigger asChild>
