@@ -17,7 +17,6 @@ export const LeadReportIndividualDetail = () => {
             "/dashboards/leads/reporting/user-detail?" +
             new URLSearchParams({
                 ...paramsFilterFormatter(reportingDataFilter),
-                ...(!reportingDataFilter.with_expired && !reportingDataFilter.near_expired ? {is_not_expired: true} : {}),
                 ...(reportingDataFilter.near_expired ? {near_expired: true} : {}),
                 ...(reportingDataFilter.with_expired ? {with_expired: true} : {}),
                 user_ids: reportingDataFilter?.user_ids?.map((i) => i.value).join(",") || "",

@@ -24,11 +24,9 @@ export const Lead = () => {
           dep: [triggerLead, view, withExpired, withNearExpired],
           url: view == "kanban" ? "/leads/search?" +
                new URLSearchParams({
-                    ...(!withExpired && !withNearExpired ? {is_not_expired: true} : {}),
                     ...(withNearExpired ? {near_expired: true} : {}),
                     ...(withExpired ? {with_expired: true} : {}),
                }) : "/leads/all?" + new URLSearchParams({
-               ...(!withExpired && !withNearExpired ? {is_not_expired: true} : {}),
                ...(withNearExpired ? {near_expired: true} : {}),
                ...(withExpired ? {with_expired: true} : {}),
           }),

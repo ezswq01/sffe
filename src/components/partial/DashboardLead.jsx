@@ -26,7 +26,6 @@ export function ScoreCardLeads() {
     const { data: dashboardLead, setData: setDashboardLead } = useFetch({
         url: "/dashboards/leads/value?" + new URLSearchParams({
             ...paramDateFormatter(dashboardDateFilter?.from,dashboardDateFilter?.to),
-            ...(!dashboardDateFilter.with_expired && !dashboardDateFilter.near_expired ? {is_not_expired: true} : {}),
             ...(dashboardDateFilter.near_expired ? {near_expired: true} : {}),
             ...(dashboardDateFilter.with_expired ? {with_expired: true} : {}),
             user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
