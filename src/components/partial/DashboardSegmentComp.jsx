@@ -36,7 +36,7 @@ export function DashboardSegmentComp() {
    return (
       <Card className="xl:col-span-6">
          <CardHeader className="pb-5">
-            <CardTitle>Target vs Actual (Waiting Deployment Quantity)</CardTitle>
+            <CardTitle>Deployment Progress</CardTitle>
          </CardHeader>
          <CardContent className="h-full">
             {!data ? (
