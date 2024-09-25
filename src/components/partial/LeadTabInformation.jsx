@@ -24,6 +24,10 @@ export const LeadTabInformation = ({ lead }) => {
         data, 
         setData
     ] = useState({
+        title: lead.title || "",
+        first_name: lead.first_name || "",
+        last_name: lead.last_name || "",
+        email: lead.email || "",
         sub_client_name: lead.information?.sub_client_name || "",
         business_line: lead.information?.business_line || "",
         project_title: lead.information?.project_title || "",
@@ -72,7 +76,10 @@ export const LeadTabInformation = ({ lead }) => {
                 url: "/leads/" + params.id,
                 method: "PUT",
                 data: {
-                title: lead.title,
+                title: data.title,
+                first_name: data.first_name,
+                last_name: data.last_name,
+                email: data.email,
                 category_id: lead.category_id,
                 segment_id: data.segment_id,
                 product_id: data.product_id,
@@ -102,12 +109,64 @@ export const LeadTabInformation = ({ lead }) => {
     return (
         <div className="p-6 border mt-6 rounded-lg">
             <div className="grid md:grid-cols-2 grid-cols-1 gap-6">
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md ">Lead Title</h4>
+                    <Input 
+                        placeholder="Enter your lead title" 
+                        value={data.title}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                title: e.target.value
+                            });
+                        }}
+                    />
+                </div>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md ">First Name</h4>
+                    <Input 
+                        placeholder="Enter your first name"
+                        value={data.first_name}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                first_name: e.target.value
+                            });
+                        }}
+                    />
+                </div>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md ">Last Name</h4>
+                    <Input 
+                        placeholder="Enter your last name"
+                        value={data.last_name}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                last_name: e.target.value
+                            });
+                        }}
+                    />
+                </div>
+                <div className="flex flex-col gap-5">
+                    <h4 className="text-md ">Email</h4>
+                    <Input 
+                        placeholder="Enter your email"
+                        value={data.email}
+                        onChange={(e) => {
+                            setData({
+                                ...data,
+                                email: e.target.value
+                            });
+                        }}
+                    />
+                </div>
                 <div className="grid gap-4 mx-1">
-                    <h4 className="text-md">Company</h4>
+                    <h4 className="text-md">Client</h4>
                     <CustomSelect
                         options={toSelect(company)}
                         isClearable
-                        placeholder="Select company"
+                        placeholder="Select client"
                         menuPlacement="auto"
                         value={
                             company ? toSelect(company)?.find((s) => {
@@ -123,7 +182,7 @@ export const LeadTabInformation = ({ lead }) => {
                     />
                 </div>
                 <div className="grid gap-4 mx-1">
-                    <h4 className="text-md">Sub Company</h4>
+                    <h4 className="text-md">Sub Client</h4>
                     <CustomSelect
                         options={sub_company ? toSelect(sub_company) : []}
                         isClearable
@@ -177,19 +236,6 @@ export const LeadTabInformation = ({ lead }) => {
                             setData({
                                 ...data,
                                 segment_id: v?.value
-                            });
-                        }}
-                    />
-                </div>
-                <div className="flex flex-col gap-5">
-                    <h4 className="text-md ">Sub Client Name</h4>
-                    <Input 
-                        placeholder="Enter your sub client name" 
-                        value={data.sub_client_name}
-                        onChange={(e) => {
-                            setData({
-                                ...data,
-                                sub_client_name: e.target.value
                             });
                         }}
                     />
