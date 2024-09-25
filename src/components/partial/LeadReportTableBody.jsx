@@ -53,9 +53,6 @@ export const LeadReportTableBody = ({products, data}) => {
                             {moment(d.lead_information?.deployment_date).format("YYYY-MM-DD")}
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
-                            {rupiah(d.sales_budget || 0)}
-                        </td>
-                        <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
                             {d.probability.toFixed(2) || 0}%
                         </td>
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">

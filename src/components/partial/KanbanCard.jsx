@@ -42,13 +42,10 @@ export function KanbanCard({lead}) {
                     {lead.first_name} {lead.last_name}
                 </div>
                 <div className="bg-green-100/70 font-medium text-green-500 px-3 py-1 text-xs rounded-md">
-                    {rupiah(lead.value_price)}
+                    {rupiah(lead.lead_service?.total ?? 0)}
                 </div>
             </div>
-            {
-                is('head_of_business_development')                  ||
-                is('business_development_and_commercial_director')  ||
-                is('admin')                                         ? (
+            {is('head_of_business_development') || is('business_development_and_commercial_director')  || is('admin') ? (
                     <div className="mt-5">
                         <Button 
                             size="sm"

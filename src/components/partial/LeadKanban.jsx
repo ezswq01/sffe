@@ -149,11 +149,7 @@ export const LeadKanban = ({ lead: data, setLead: setData }) => {
                                           return is_title_contained || is_created_at_contained;
                                        })
                                        .map((lead) => (
-                                          <SortableItem
-                                             id={lead.id}
-                                             key={lead.id}
-                                             className="h-full"
-                                          >
+                                          <SortableItem id={lead.id} key={lead.id} className="h-full">
                                              <KanbanCard lead={lead} />
                                           </SortableItem>
                                        ))}
