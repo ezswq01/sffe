@@ -47,52 +47,51 @@ export const menu = [
     {
         title: "Masterdata",
         icon: <Server className="h-4 w-4" />,
-        isShow: is("admin"),
         children: [
             {
                 title: "Branch",
                 link: "/admin/branch",
-                isShow: true
+                isShow: is("admin")
             },
             {
                 title: "Activity Log Type",
                 link: "/admin/activity-log-type",
-                isShow: true
+                isShow: is("admin")
             },
             {
                 title: "Disqualified Reason",
                 link: "/admin/disqualified-reason",
-                isShow: true
+                isShow: is("admin")
             },
             {
                 title: "Region",
                 link: "/admin/region",
-                isShow: true
+                isShow: is("admin")
             },
             {
                 title: "Product",
                 link: "/admin/product",
-                isShow: true
+                isShow: is("admin")
             },
             {
                 title: "Segment",
                 link: "/admin/segment",
-                isShow: true
+                isShow: is("admin")
             },
             {
                 title: "All User",
                 link: "/admin/user",
-                isShow: true
+                isShow: is("admin")
             },
             {
                 title: "Sales Budget",
                 link: "/admin/sales-budget",
-                isShow: true
+                isShow: is("admin")
             },
             {
                 title: "Category",
                 link: "/admin/category",
-                isShow: true
+                isShow: is("admin")
             },
             {
                 title: "Company",

@@ -15,25 +15,19 @@ export const LeadDatatable = ({ lead, setLead }) => {
      const navigate = useNavigate();
      return (
           <>
-               {
-                  is("admin") ||
-                  is("head_of_business_development") ||
-                  is("business_development_and_commercial_director") ? (
-                     <div className="mb-5">
-                           <Button
-                                 size="md"
-                                 variant="default"
-                                 className="flex items-center gap-1 py-2 px-4"
-                                 onClick={() => {
-                                    navigate("/admin/lead/create");
-                                 }}
-                           >
-                                 <Plus className="w-[12px] md:w-[14px] aspect-square" />
-                                 Add New Lead
-                           </Button>
-                     </div>
-                  ) : null
-               }
+               <div className="mb-5">
+                    <Button
+                         size="md"
+                         variant="default"
+                         className="flex items-center gap-1 py-2 px-4"
+                         onClick={() => {
+                              navigate("/admin/lead/create");
+                         }}
+                    >
+                         <Plus className="w-[12px] md:w-[14px] aspect-square" />
+                         Add New Lead
+                    </Button>
+               </div>
                <DatatableClient
                     lead={lead}
                     setLead={setLead}

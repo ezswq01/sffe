@@ -46,25 +46,19 @@ export const LeadKanban = ({lead: data, setLead: setData}) => {
 
      return (
           <Fragment>
-               {
-                    is("admin") ||
-                    is("head_of_business_development") ||
-                    is("business_development_and_commercial_director") ? (
-                         <div className="mb-5">
-                              <Button
-                                   size="md"
-                                   variant="default"
-                                   className="flex items-center gap-1 py-2 px-4"
-                                   onClick={() => {
-                                        navigate("/admin/lead/create");
-                                   }}
-                              >
-                                   <Plus className="w-[12px] md:w-[14px] aspect-square" />
-                                   Add New Lead
-                              </Button>
-                         </div>
-                    ) : null
-               }
+               <div className="mb-5">
+                    <Button
+                         size="md"
+                         variant="default"
+                         className="flex items-center gap-1 py-2 px-4"
+                         onClick={() => {
+                              navigate("/admin/lead/create");
+                         }}
+                    >
+                         <Plus className="w-[12px] md:w-[14px] aspect-square" />
+                         Add New Lead
+                    </Button>
+               </div>
                <Input
                     className="w-full max-w-[400px] mb-5"
                     placeholder="Search leads"
