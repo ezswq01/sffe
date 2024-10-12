@@ -47,6 +47,7 @@ export const menu = [
     {
         title: "Masterdata",
         icon: <Server className="h-4 w-4" />,
+        isShow: true,
         children: [
             {
                 title: "Branch",
