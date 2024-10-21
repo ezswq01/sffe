@@ -271,7 +271,6 @@ export const LeadReportAll = () => {
             dataArr.push([
                 k + 1,
                 i.title,
-                (i.lead_service?.product_reg_margin + i.lead_service?.product_adhoc_margin) / 2,
                 i.user_lead_assigned?.at(0)?.name || "-",
                 moment(i.created_at).format("YYYY-MM-DD"),
                 ...product.map((j) => i.product_id == j.id ? i.lead_service?.product_reg_qty + i.lead_service?.product_adhoc_qty : "-"),
@@ -283,6 +282,7 @@ export const LeadReportAll = () => {
                 moment(i.lead_information?.deployment_date).format("YYYY-MM-DD"),
                 i.sales_budget,
                 i.probability || 0,
+                (i.lead_service?.product_reg_margin + i.lead_service?.product_adhoc_margin) / 2,
                 i.segment?.name || "-",
                 i.note || "-"
             ]);
