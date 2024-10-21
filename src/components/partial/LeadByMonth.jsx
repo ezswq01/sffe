@@ -106,7 +106,7 @@ export const LeadByMonth = ({ start, end }) => {
             user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
             branch_ids: dashboardDateFilter?.branch_ids?.map((i) => i.value).join(",") || "",
             region_ids: dashboardDateFilter?.region_ids?.map((i) => i.value).join(",") || "",
-            lead_master_status_ids: "5"
+            master_lead_status_ids: "5"
         }),
         method: "GET",
         dep: [start, end]

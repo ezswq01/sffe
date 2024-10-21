@@ -97,7 +97,7 @@ const columns = [
         accessor: "segment_name",
     },
 ]
-export const LeadBySegment = ({ segment_id, lead_master_status_ids }) => {
+export const LeadBySegment = ({ segment_id, master_lead_status_ids }) => {
     const { dashboardDateFilter } = useDataStore();
     const { data } = useFetch({
         url: "/leads/all?" + new URLSearchParams({
@@ -105,7 +105,7 @@ export const LeadBySegment = ({ segment_id, lead_master_status_ids }) => {
             user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
             branch_ids: dashboardDateFilter?.branch_ids?.map((i) => i.value).join(",") || "",
             region_ids: dashboardDateFilter?.region_ids?.map((i) => i.value).join(",") || "",
-            lead_master_status_ids: lead_master_status_ids
+            master_lead_status_ids: master_lead_status_ids
         }),
         method: "GET",
         dep: [segment_id]

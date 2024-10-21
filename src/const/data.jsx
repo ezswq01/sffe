@@ -114,7 +114,7 @@ export const menu = [
             {
                 title: "Setting",
                 link: "/admin/setting",
-                isShow: true
+                isShow: is("admin")
             },
             {
                 title: "Change Password",

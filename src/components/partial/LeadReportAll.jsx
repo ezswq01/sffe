@@ -1,7 +1,7 @@
 import { LeadReportTableBody } from "@/components/partial/LeadReportTableBody";
 import { LeadReportTableHead } from "@/components/partial/LeadReportTableHead";
 import { Button } from "@/components/ui/button";
-import { paramsFilterFormatter } from "@/helpers/h";
+import { is, paramsFilterFormatter } from "@/helpers/h";
 import { useFetch } from "@/hooks/useFetch";
 import { useDataStore } from "@/store/data";
 import { Loader, Upload } from "lucide-react";
@@ -61,6 +61,8 @@ export const LeadReportAll = () => {
                 "Sales Budget.", 
                 "WIN Probability (%)",
                 "Est. Margin (%)",
+                "Account Owner",
+                "Date Input",
                 "Segment",
                 "Remark",
             ]
@@ -238,6 +240,24 @@ export const LeadReportAll = () => {
                 r: 13,
                 c: (product.length + 2) + (product.length * 2 - 1) + 9
             }
+        }, {
+            s: {
+                r: 11, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 10
+            },
+            e: {
+                r: 13,
+                c: (product.length + 2) + (product.length * 2 - 1) + 10
+            }
+        }, {
+            s: {
+                r: 11, 
+                c: (product.length + 2) + (product.length * 2 - 1) + 11
+            },
+            e: {
+                r: 13,
+                c: (product.length + 2) + (product.length * 2 - 1) + 11
+            }
         }]
 
         /* add data */
@@ -257,8 +277,12 @@ export const LeadReportAll = () => {
                 i.sales_budget,
                 i.probability || 0,
                 (i.lead_service?.product_reg_margin + i.lead_service?.product_adhoc_margin) / 2,
+                ...(is('head_of_business_development') || is('business_development_and_commercial_director') || is('admin') ? [
+                    i.user_lead_assigned?.at(0)?.name || "-",
+                    moment(i.created_at).format("YYYY-MM-DD")
+                ] : []),
                 i.segment?.name || "-",
-                i.note
+                i.note || "-"
             ]);
         });
 

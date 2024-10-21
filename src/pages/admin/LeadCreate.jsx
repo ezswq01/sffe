@@ -323,7 +323,6 @@ export function LeadCreate(item) {
                                 placeholder="Select users"
                                 menuPlacement="bottom"
                                 onChange={(v) => {
-                                    console.log(v?.value);
                                     setInputData({
                                         ...inputData,
                                         user_ids: v?.value

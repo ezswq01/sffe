@@ -22,7 +22,7 @@ export function DashboardPieChartVersionTwo() {
             user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
             branch_ids: dashboardDateFilter?.branch_ids?.map((i) => i.value).join(",") || "",
             region_ids: dashboardDateFilter?.region_ids?.map((i) => i.value).join(",") || "",
-            lead_master_status_ids: "5"
+            master_lead_status_ids: "5"
         }),
         method: "GET",
         dep: [dt]
@@ -34,7 +34,7 @@ export function DashboardPieChartVersionTwo() {
         open({
             title: "Lead By Segment",
             description: "For segment: " + e?.dataPoint?.name,
-            html: <LeadBySegment segment_id={e?.dataPoint?.id} lead_master_status_ids={"5"} />,
+            html: <LeadBySegment segment_id={e?.dataPoint?.id} master_lead_status_ids={"5"} />,
             state: true,
             width: "1400"
         });

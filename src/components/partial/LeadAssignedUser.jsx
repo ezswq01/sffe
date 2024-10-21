@@ -11,6 +11,7 @@ import {useDataStore} from "@/store/data";
 import {CustomSelect} from "../ui/custom-select";
 import {fetchApi, is} from "@/helpers/h";
 import {menu} from "@/const/data";
+import toast from "react-hot-toast";
 
 export function LeadAssignedUser({lead}) {
      const {open} = useModal();
@@ -24,6 +25,9 @@ export function LeadAssignedUser({lead}) {
                               <div
                                    key={u.id}
                                    onClick={() => {
+                                        if (is("business_development_manager") || is("business_development_executive")) 
+                                        return toast.error("You are not allowed to change owner of this lead");
+
                                         return open({
                                              title: "Remove User",
                                              html: <AddUserForm lead_id={lead.id} user_id={u.id} />,
