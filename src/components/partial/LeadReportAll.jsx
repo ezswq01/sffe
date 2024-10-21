@@ -48,6 +48,8 @@ export const LeadReportAll = () => {
             [
                 "No", 
                 "Leads", 
+                "Account Owner",
+                "Date Input",
                 "Qty", 
                 ...product.map((i) => "").slice(0, -1),
                 "Potential Value", 
@@ -61,8 +63,6 @@ export const LeadReportAll = () => {
                 "Sales Budget.", 
                 "WIN Probability (%)",
                 "Est. Margin (%)",
-                "Account Owner",
-                "Date Input",
                 "Segment",
                 "Remark",
             ]
@@ -74,6 +74,8 @@ export const LeadReportAll = () => {
         });
 
         const header2 = [
+            "", 
+            "", 
             "", 
             "", 
             ...product.map((i) => ""), 
@@ -89,6 +91,8 @@ export const LeadReportAll = () => {
         });
 
         const header3 = [
+            "", 
+            "", 
             "", 
             "", 
             ...product.map((i) => i.name), 
@@ -108,20 +112,20 @@ export const LeadReportAll = () => {
         var merge = [{
             s: {
                 r: 12,
-                c: 7
+                c: 9
             },
             e: {
                 r: 12,
-                c: (product.length + 6)
+                c: (product.length + 8)
             }
         },{
             s: {
                 r: 12,
-                c: (product.length + 7)
+                c: (product.length + 9)
             },
             e: {
                 r: 12,
-                c: (product.length * 2 + 6)
+                c: (product.length * 2 + 8)
             }
         },{
             s: {
@@ -147,116 +151,116 @@ export const LeadReportAll = () => {
                 c: 2
             },
             e: {
+                r: 13,
+                c: 2
+            }
+        },{
+            s: {
+                r: 11, 
+                c: 3
+            },
+            e: {
+                r: 13,
+                c: 3
+            }
+        },{
+            s: {
+                r: 11, 
+                c: 4
+            },
+            e: {
                 r: 12,
-                c: product.length + 1
+                c: product.length + 3
             }
         },{
             s: {
                 r: 11, 
-                c: product.length + 2
+                c: product.length + 4
             },
             e: {
                 r: 11, 
-                c: (product.length + 2) + (product.length * 2 - 1)
+                c: (product.length + 4) + (product.length * 2 - 1)
             }
         },{
             s: {
                 r: 11, 
-                c: (product.length + 2) + (product.length * 2 - 1) + 1
+                c: (product.length + 4) + (product.length * 2 - 1) + 1
             },
             e: {
                 r: 13,
-                c: (product.length + 2) + (product.length * 2 - 1) + 1
+                c: (product.length + 4) + (product.length * 2 - 1) + 1
             }
         }, {
             s: {
                 r: 11, 
-                c: (product.length + 2) + (product.length * 2 - 1) + 2
+                c: (product.length + 4) + (product.length * 2 - 1) + 2
             },
             e: {
                 r: 13,
-                c: (product.length + 2) + (product.length * 2 - 1) + 2
+                c: (product.length + 4) + (product.length * 2 - 1) + 2
             }
         }, {
             s: {
                 r: 11, 
-                c: (product.length + 2) + (product.length * 2 - 1) + 3
+                c: (product.length + 4) + (product.length * 2 - 1) + 3
             },
             e: {
                 r: 13,
-                c: (product.length + 2) + (product.length * 2 - 1) + 3
+                c: (product.length + 4) + (product.length * 2 - 1) + 3
             }
         }, {
             s: {
                 r: 11, 
-                c: (product.length + 2) + (product.length * 2 - 1) + 4
+                c: (product.length + 4) + (product.length * 2 - 1) + 4
             },
             e: {
                 r: 13,
-                c: (product.length + 2) + (product.length * 2 - 1) + 4
+                c: (product.length + 4) + (product.length * 2 - 1) + 4
             }
         }, {
             s: {
                 r: 11, 
-                c: (product.length + 2) + (product.length * 2 - 1) + 5
+                c: (product.length + 4) + (product.length * 2 - 1) + 5
             },
             e: {
                 r: 13,
-                c: (product.length + 2) + (product.length * 2 - 1) + 5
+                c: (product.length + 4) + (product.length * 2 - 1) + 5
             }
         }, {
             s: {
                 r: 11, 
-                c: (product.length + 2) + (product.length * 2 - 1) + 6
+                c: (product.length + 4) + (product.length * 2 - 1) + 6
             },
             e: {
                 r: 13,
-                c: (product.length + 2) + (product.length * 2 - 1) + 6
+                c: (product.length + 4) + (product.length * 2 - 1) + 6
             }
         }, {
             s: {
                 r: 11, 
-                c: (product.length + 2) + (product.length * 2 - 1) + 7
+                c: (product.length + 4) + (product.length * 2 - 1) + 7
             },
             e: {
                 r: 13,
-                c: (product.length + 2) + (product.length * 2 - 1) + 7
+                c: (product.length + 4) + (product.length * 2 - 1) + 7
             }
         }, {
             s: {
                 r: 11, 
-                c: (product.length + 2) + (product.length * 2 - 1) + 8
+                c: (product.length + 4) + (product.length * 2 - 1) + 8
             },
             e: {
                 r: 13,
-                c: (product.length + 2) + (product.length * 2 - 1) + 8
+                c: (product.length + 4) + (product.length * 2 - 1) + 8
             }
         }, {
             s: {
                 r: 11, 
-                c: (product.length + 2) + (product.length * 2 - 1) + 9
+                c: (product.length + 4) + (product.length * 2 - 1) + 9
             },
             e: {
                 r: 13,
-                c: (product.length + 2) + (product.length * 2 - 1) + 9
-            }
-        }, {
-            s: {
-                r: 11, 
-                c: (product.length + 2) + (product.length * 2 - 1) + 10
-            },
-            e: {
-                r: 13,
-                c: (product.length + 2) + (product.length * 2 - 1) + 10
-            }
-        }, {
-            s: {
-                r: 11, 
-                c: (product.length + 2) + (product.length * 2 - 1) + 11
-            },
-            e: {
-                r: 13,
-                c: (product.length + 2) + (product.length * 2 - 1) + 11
+                c: (product.length + 4) + (product.length * 2 - 1) + 9
             }
         }]
 
@@ -267,6 +271,9 @@ export const LeadReportAll = () => {
             dataArr.push([
                 k + 1,
                 i.title,
+                (i.lead_service?.product_reg_margin + i.lead_service?.product_adhoc_margin) / 2,
+                i.user_lead_assigned?.at(0)?.name || "-",
+                moment(i.created_at).format("YYYY-MM-DD"),
                 ...product.map((j) => i.product_id == j.id ? i.lead_service?.product_reg_qty + i.lead_service?.product_adhoc_qty : "-"),
                 ...product.map((j) => i.product_id == j.id ? i.lead_service?.product_reg_val : "-"),
                 ...product.map((j) => i.product_id == j.id ? i.lead_service?.product_adhoc_val : "-"),
@@ -276,11 +283,6 @@ export const LeadReportAll = () => {
                 moment(i.lead_information?.deployment_date).format("YYYY-MM-DD"),
                 i.sales_budget,
                 i.probability || 0,
-                (i.lead_service?.product_reg_margin + i.lead_service?.product_adhoc_margin) / 2,
-                ...(is('head_of_business_development') || is('business_development_and_commercial_director') || is('admin') ? [
-                    i.user_lead_assigned?.at(0)?.name || "-",
-                    moment(i.created_at).format("YYYY-MM-DD")
-                ] : []),
                 i.segment?.name || "-",
                 i.note || "-"
             ]);

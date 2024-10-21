@@ -16,6 +16,18 @@ export const LeadReportTableHead = ({products}) => {
                 >
                     Leads
                 </th>
+                        <th
+                            className="px-3 py-1 font-normal border border-muted-foreground/50"
+                            rowSpan={3}
+                        >
+                            Account Owner
+                        </th>
+                        <th
+                            className="px-3 py-1 font-normal border border-muted-foreground/50"
+                            rowSpan={3}
+                        >
+                            Date Input
+                        </th>
                 <th
                     className="px-3 py-1 font-normal border border-muted-foreground/50"
                     rowSpan={2}
@@ -67,22 +79,6 @@ export const LeadReportTableHead = ({products}) => {
                 >
                     Est. Margin (%)
                 </th>
-                {is('head_of_business_development') || is('business_development_and_commercial_director') || is('admin') ? (
-                    <>
-                        <th
-                            className="px-3 py-1 font-normal border border-muted-foreground/50"
-                            rowSpan={3}
-                        >
-                            Account Owner
-                        </th>
-                        <th
-                            className="px-3 py-1 font-normal border border-muted-foreground/50"
-                            rowSpan={3}
-                        >
-                            Date Input
-                        </th>
-                    </>
-                ) : ""}
                 <th
                     className="px-3 py-1 font-normal border border-muted-foreground/50"
                     rowSpan={3}

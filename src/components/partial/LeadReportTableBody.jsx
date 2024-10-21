@@ -15,6 +15,12 @@ export const LeadReportTableBody = ({products, data}) => {
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50">
                             {d.title}
                         </td>
+                                <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
+                                    {d.user_lead_assigned?.at(0)?.name || "-"}
+                                </td>
+                                <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
+                                    {moment(d.created_at).format("YYYY-MM-DD")}
+                                </td>
                         {products.map((product, index) => (
                             <td
                                 key={index}
@@ -59,16 +65,6 @@ export const LeadReportTableBody = ({products, data}) => {
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
                             {(((d.lead_service?.product_reg_margin || 0) + (d.lead_service?.product_adhoc_margin || 0)) / 2).toFixed(2)}%
                         </td>
-                        {is('head_of_business_development') || is('business_development_and_commercial_director')  || is('admin') ? (
-                            <>
-                                <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
-                                    {d.user_lead_assigned?.at(0)?.name || "-"}
-                                </td>
-                                <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
-                                    {moment(d.created_at).format("YYYY-MM-DD")}
-                                </td>
-                            </>
-                        ) : ""}
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
                             {d.segment?.name || "-"}
                         </td>

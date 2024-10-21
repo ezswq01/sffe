@@ -1,13 +1,13 @@
 "use client";
 
 import CanvasJSReact from "@canvasjs/react-charts";
-import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
-import {useDataStore} from "@/store/data";
-import {paramDateFormatter} from "@/helpers/h";
-import {useFetch} from "@/hooks/useFetch";
-import {Loader} from "lucide-react";
-import {useModal} from "@/store/modal";
-import {LeadBySegment} from "./LeadBySegment";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useDataStore } from "@/store/data";
+import { paramDateFormatter } from "@/helpers/h";
+import { useFetch } from "@/hooks/useFetch";
+import { Loader } from "lucide-react";
+import { useModal } from "@/store/modal";
+import { LeadByDeploymentProgress } from "./LeadByDeploymentProgress";
 
 export function DashboardSegmentComp() {
      const {open} = useModal();
@@ -30,7 +30,18 @@ export function DashboardSegmentComp() {
           dep: [dt]
      });
 
-     const handleClick = (e) => {};
+     console.log(data);
+
+     const handleClick = (e) => {
+          console.log(e);
+          open({
+              title: "Lead By Deployement Progress",
+              description: "For type: " + e.dataPoint.label,
+              html: <LeadByDeploymentProgress type={e.dataPoint.type} />,
+              state: true,
+              width: "1400"
+          });
+     };
 
      var CanvasJS = CanvasJSReact.CanvasJS;
      var CanvasJSChart = CanvasJSReact.CanvasJSChart;
@@ -58,6 +69,7 @@ export function DashboardSegmentComp() {
                                                        // add on
                                                        id: d.id,
                                                        value: d.value,
+                                                       type: d.type,
 
                                                        // chart
                                                        label: d.name,
