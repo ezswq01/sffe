@@ -54,8 +54,7 @@ export const LeadReportAll = () => {
                 ...product.map((i) => "").slice(0, -1),
                 "Potential Value", 
                 ...product.map((i) => "").slice(0, -1),
-                "",
-                ...product.map((i) => "").slice(0, -1),
+                ...product.map((i) => ""),
                 "Total Reguler", 
                 "Total Ad Hoc", 
                 "Total Value", 
@@ -83,6 +82,14 @@ export const LeadReportAll = () => {
             ...product.map((i) => "").slice(0, -1), 
             "Ad Hoc",
             ...product.map((i) => "").slice(0, -1),
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
         ]
 
         utils.sheet_add_json(ws, [header2], {
@@ -98,6 +105,10 @@ export const LeadReportAll = () => {
             ...product.map((i) => i.name), 
             ...product.map((i) => i.name), 
             ...product.map((i) => i.name), 
+            "",
+            "",
+            "",
+            "",
             "", 
             "", 
             "",
@@ -110,24 +121,6 @@ export const LeadReportAll = () => {
         });
 
         var merge = [{
-            s: {
-                r: 12,
-                c: 9
-            },
-            e: {
-                r: 12,
-                c: (product.length + 8)
-            }
-        },{
-            s: {
-                r: 12,
-                c: (product.length + 9)
-            },
-            e: {
-                r: 12,
-                c: (product.length * 2 + 8)
-            }
-        },{
             s: {
                 r: 11, 
                 c: 0
@@ -261,6 +254,24 @@ export const LeadReportAll = () => {
             e: {
                 r: 13,
                 c: (product.length + 4) + (product.length * 2 - 1) + 9
+            }
+        },{
+            s: {
+                r: 12,
+                c: (product.length + 4)
+            },
+            e: {
+                r: 12,
+                c: (product.length + 4) + (product.length - 1)
+            }
+        },{
+            s: {
+                r: 12,
+                c: (product.length + 4) + (product.length)
+            },
+            e: {
+                r: 12,
+                c: (product.length + 4) + (product.length) + (product.length - 1)
             }
         }]
 
