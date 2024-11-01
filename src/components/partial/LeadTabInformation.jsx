@@ -269,7 +269,7 @@ export const LeadTabInformation = ({ lead }) => {
                 <div className="flex flex-col gap-5">
                     <h4 className="text-md ">Quotation Number</h4>
                     <Input 
-                        placeholder="Enter your project title" 
+                        placeholder="Enter your quotation number" 
                         value={data.quotation_number}
                         onChange={(e) => {
                             setData({
