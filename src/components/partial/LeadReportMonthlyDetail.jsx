@@ -245,7 +245,7 @@ export const LeadReportMonthlyDetail = () => {
         utils.book_append_sheet(wb, ws, "Sheet 1");
 
         /* generate file and download */
-        const wbout = writeFile(wb, "leads_detail_" + moment().format("YYYYMMDD") + ".xlsx", {
+        const wbout = writeFile(wb, "monthly_detail_" + moment().format("YYYYMMDD") + ".xlsx", {
             bookType: "xlsx", bookSST: false, type: "array"
         });
     };

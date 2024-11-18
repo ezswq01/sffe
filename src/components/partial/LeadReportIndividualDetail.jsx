@@ -195,7 +195,6 @@ export const LeadReportIndividualDetail = () => {
         const dataObj = leadReport;
         const dataArr = [];
         dataObj.map((i, k) => {
-            console.log(i);
             dataArr.push([
                 k + 1,
                 i.name,
@@ -223,7 +222,7 @@ export const LeadReportIndividualDetail = () => {
         utils.book_append_sheet(wb, ws, "Sheet 1");
 
         /* generate file and download */
-        const wbout = writeFile(wb, "leads_detail_" + moment().format("YYYYMMDD") + ".xlsx", {
+        const wbout = writeFile(wb, "individual_detail_" + moment().format("YYYYMMDD") + ".xlsx", {
             bookType: "xlsx", bookSST: false, type: "array"
         });
     };
