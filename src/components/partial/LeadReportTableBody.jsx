@@ -62,9 +62,15 @@ export const LeadReportTableBody = ({products, data}) => {
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
                             {d.probability.toFixed(2) || 0}%
                         </td>
-                        <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
-                            {(((d.lead_service?.product_reg_margin || 0) + (d.lead_service?.product_adhoc_margin || 0)) / 2).toFixed(2)}%
-                        </td>
+                        {d.lead_service?.category === "both" ? (
+                           <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
+                              {(((d.lead_service?.product_reg_margin || 0) + (d.lead_service?.product_adhoc_margin || 0)) / 2).toFixed(2)}%
+                           </td>
+                        ) : (
+                           <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
+                              {(d.lead_service?.product_reg_margin || 0) + (d.lead_service?.product_adhoc_margin || 0)}%
+                           </td>
+                        )}
                         <td className="px-3 py-1 font-normal border border-muted-foreground/50 text-end">
                             {d.segment?.name || "-"}
                         </td>

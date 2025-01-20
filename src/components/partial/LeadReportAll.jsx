@@ -279,6 +279,16 @@ export const LeadReportAll = () => {
         const dataObj = leadReport;
         const dataArr = [];
         dataObj.map((i, k) => {
+            let est_margin = 0;
+            if (i.lead_service?.category === "both") {
+               est_margin = (
+                  (i.lead_service?.product_reg_margin || 0) 
+                  + (i.lead_service?.product_adhoc_margin || 0)
+               ) / 2;
+            } else {
+               est_margin = (i.lead_service?.product_reg_margin || 0) 
+                  + (i.lead_service?.product_adhoc_margin || 0);
+            }
             dataArr.push([
                 k + 1,
                 i.title,
@@ -293,7 +303,7 @@ export const LeadReportAll = () => {
                 moment(i.lead_information?.deployment_date).format("YYYY-MM-DD"),
                 i.sales_budget,
                 i.probability || 0,
-                (i.lead_service?.product_reg_margin + i.lead_service?.product_adhoc_margin) / 2,
+                est_margin || 0,
                 i.segment?.name || "-",
                 i.note || "-"
             ]);
