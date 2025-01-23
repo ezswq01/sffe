@@ -29,6 +29,14 @@ export const Lead = () => {
             ...(withNearExpired ? { near_expired: true } : {}),
             ...(withExpired ? { with_expired: true } : {}),
         }),
+        dataKey: (res) => res?.data?.data?.map(
+            i => ({
+                ...i,
+                user_lead_assigned_string: i.user_lead_assigned?.map(
+                    j => j.name
+                )?.join(", "),
+            })
+        ) || null,
     });
 
     return (
