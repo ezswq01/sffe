@@ -14,7 +14,7 @@ import { LeadDatatable } from "@/components/partial/LeadDatatable";
 export const Lead = () => {
     const breadcrumb = useBreadcrumb((state) => state.lead);
 
-    const { triggerLead } = useDataStore();
+    const {triggerLead} = useDataStore();
     const [view, setView] = useState("kanban");
     const [withExpired, setWithExpired] = useState(false);
     const [withNearExpired, setWithNearExpired] = useState(false);
@@ -22,14 +22,19 @@ export const Lead = () => {
     const { data: lead, setData: setLead } = useFetch({
         method: "GET",
         dep: [triggerLead, view, withExpired, withNearExpired],
-        url: view == "kanban" ? "/leads/search?" +
-            new URLSearchParams({
-                ...(withNearExpired ? { near_expired: true } : {}),
-                ...(withExpired ? { with_expired: true } : {}),
-            }) : "/leads/all?" + new URLSearchParams({
-                ...(withNearExpired ? { near_expired: true } : {}),
-                ...(withExpired ? { with_expired: true } : {}),
-            }),
+        url: view == "kanban" ? "/leads/search?" + new URLSearchParams({
+            ...(withNearExpired ? { near_expired: true } : {}),
+            ...(withExpired ? { with_expired: true } : {}),
+        }) : "/leads/all?" + new URLSearchParams({
+            ...(withNearExpired ? { near_expired: true } : {}),
+            ...(withExpired ? { with_expired: true } : {}),
+        }),
+        dataKey: (res) => res?.data?.data?.map(
+            i => ({
+                ...i,
+                user_lead_assigned_string: i.user_lead_assigned?.join(", "),
+            })
+        ) || null,
     });
 
     return (

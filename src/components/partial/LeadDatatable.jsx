@@ -75,15 +75,8 @@ export const LeadDatatable = ({ lead, setLead }) => {
                         )
                     },
                     {
-                        accessorKey: "master_lead.name",
-                        header: "Status",
-                        cell: ({ row }) => (
-                            <div className="inline-block">
-                                {row?.original?.user_lead_assigned?.map(
-                                    ula => ula?.name
-                                )?.join(", ")}
-                            </div>
-                        )
+                        accessorKey: "user_lead_assigned_string",
+                        header: "Owners",
                     },
                     {
                         accessorKey: "created_at",
