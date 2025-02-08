@@ -49,7 +49,7 @@ export const InputFile = ({
                                 alt={filename}
                                 className="w-[100px] aspect-square object-contain rounded-md shadow-sm"
                                 onError={(e) => {
-                                    e.target.src = "https://via.placeholder.com/400x400";
+                                    e.target.src = "https://placehold.co/400x400";
                                 }}
                             />
                         ) : (
