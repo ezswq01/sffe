@@ -308,6 +308,38 @@ export const LeadReportAll = () => {
                 i.note || "-"
             ]);
         });
+        dataArr.push([
+            "",
+            "",
+            "",
+            "TOTAL",
+            ...product.map((j) => 
+                dataObj.reduce((acc, cur) => 
+                    cur.product_id == j.id ? acc + cur.lead_service?.product_reg_qty + cur.lead_service?.product_adhoc_qty : acc, 0
+                )
+            ),
+            ...product.map((j) => 
+                dataObj.reduce((acc, cur) => 
+                    cur.product_id == j.id ? acc + cur.lead_service?.product_reg_val : acc, 0
+                )
+            ),
+            ...product.map((j) => 
+                dataObj.reduce((acc, cur) => 
+                    cur.product_id == j.id ? acc + cur.lead_service?.product_adhoc_val : acc, 0
+                )
+            ),
+            dataObj.reduce((acc, cur) => acc + cur.lead_service?.product_reg_val, 0),
+            dataObj.reduce((acc, cur) => acc + cur.lead_service?.product_adhoc_val, 0),
+            dataObj.reduce((acc, cur) => acc + parseInt(cur.lead_service?.product_adhoc_val) + parseInt(cur.lead_service?.product_reg_val), 0),
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+        ])
 
         utils.sheet_add_json(ws, dataArr, {
             origin: "A15",
