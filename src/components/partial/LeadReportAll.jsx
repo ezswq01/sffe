@@ -300,7 +300,7 @@ export const LeadReportAll = () => {
                 i.lead_service?.product_reg_val,
                 i.lead_service?.product_adhoc_val,
                 parseInt(i.lead_service?.product_adhoc_val) + parseInt(i.lead_service?.product_reg_val),
-                moment(i.lead_information?.deployment_date).format("YYYY-MM-DD"),
+                i.lead_information?.deployment_date ? moment(i.lead_information?.deployment_date).format("YYYY-MM-DD") : "-",
                 i.sales_budget,
                 i.probability || 0,
                 est_margin || 0,
