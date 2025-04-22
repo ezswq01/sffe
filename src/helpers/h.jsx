@@ -213,8 +213,8 @@ export function is(role) {
 	return Cookies.get("user") && JSON.parse(Cookies.get("user")).user?.role === role;
 }
 
-export function isAllowedTo(permission) {
-	const myPermission = JSON.parse(Cookies.get("user")).user?.user_extra_permissions || [];
+export function isAllowedTo(permission = "") {
+	const myPermission = Cookies.get("user") ? JSON.parse(Cookies.get("user")).user?.user_extra_permissions : [];
 	return myPermission.map(p => p?.permission_name).includes(permission);
 }
 
