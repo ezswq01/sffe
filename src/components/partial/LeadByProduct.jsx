@@ -4,6 +4,7 @@ import { useFetch } from "@/hooks/useFetch";
 import moment from "moment";
 import { useDataStore } from "@/store/data";
 import { Badge } from "../ui/badge";
+import {rupiah} from "@/lib/utils";
 
 
 const columns = [
@@ -127,13 +128,13 @@ export const LeadByProduct = ({ product_id }) => {
             title: row.title || "-",
             product_name: row.product.name || "-",
             total_qty: (row.lead_service?.product_reg_qty || 0) + (row.lead_service?.product_adhoc_qty || 0),
-            total_val: (row.lead_service?.product_reg_val || 0) + (row.lead_service?.product_adhoc_val || 0) || "-",
+            total_val: rupiah((row.lead_service?.product_reg_val || 0) + (row.lead_service?.product_adhoc_val || 0)) || "-",
             deployment_date: row.deployment_date ? moment(row.deployment_date).format("YYYY-MM-DD") : "-",
             probability: row.probability || "-",
             product_reg_margin: row.lead_service?.product_reg_margin || "-",
             product_reg_adhoc: row.lead_service?.product_adhoc_margin || "-",
             segment_name: row.segment?.name || "-",
-            sales_budget: row.sales_budget || 0,
+            sales_budget: rupiah(row.sales_budget) || "-",
         }
     });
     return (
