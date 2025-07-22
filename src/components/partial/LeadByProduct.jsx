@@ -100,7 +100,7 @@ export const LeadByProduct = ({ product_id }) => {
     const { dashboardDateFilter } = useDataStore();
     const { data } = useFetch({
         url: "/leads/all?" + new URLSearchParams({
-            product_id,
+            product_ids: product_id,
             user_ids: dashboardDateFilter?.user_ids?.map((i) => i.value).join(",") || "",
             branch_ids: dashboardDateFilter?.branch_ids?.map((i) => i.value).join(",") || "",
             region_ids: dashboardDateFilter?.region_ids?.map((i) => i.value).join(",") || "",
